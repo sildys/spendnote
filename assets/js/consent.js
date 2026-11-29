@@ -2,7 +2,9 @@
 // Microsoft Advertising (UET) tag. Visitors in the EEA, UK and Switzerland get none of them
 // until they choose "Accept All"; elsewhere they load right away (Privacy Policy, Section 9).
 // Skipped entirely on the owner's own devices (sn.internal, set in supabase-config.js).
-// Clarity and UET never run inside the Android app. main.js reuses window.SpendNoteConsent.
+// Clarity and UET never run inside the Android app. Nothing loads and no banner shows inside
+// an iframe (receipt previews), so previews are not counted as receipt page views.
+// main.js reuses window.SpendNoteConsent.
 (function () {
     var STORAGE_KEY = 'spendnote.cookieConsent.v1';
     var GA_ID = 'G-QPFM30F86Q';
@@ -38,6 +40,7 @@
             || document.referrer.indexOf('android-app://') === 0
             || sessionStorage.getItem('sn.twa') === '1';
     }, false);
+    var framed = safe(function () { return window.self !== window.top; }, true);
 
     function readState() {
         return safe(function () {
@@ -83,7 +86,7 @@
 
     var loaded = false;
     function loadTags(strict) {
-        if (loaded || internal) return;
+        if (loaded || internal || framed) return;
         loaded = true;
 
         addScript('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
@@ -165,7 +168,7 @@
                     loadTags(self._state.regionMode === 'strict');
                     return self._state;
                 }
-                if (!self._state.pending) return self._state;
+                if (!self._state.pending || framed) return self._state;
 
                 await new Promise(function (resolve) {
                     showBanner(function (allow) {
