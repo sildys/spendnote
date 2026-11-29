@@ -132,11 +132,12 @@ export const renderWelcomeAccountCreatedTemplate = (args: {
         <li>Get an instant receipt you can print or share</li>
         <li>Every handoff is logged with who, when, and how much</li>
       </ul>
+      <p style="margin:0 0 14px;color:#374151;font-size:13px;">Your trial is free for 14 days, with every feature and no credit card. After that, SpendNote is a paid app: plans start at $19/month. <a href="https://spendnote.app/spendnote-pricing" style="color:${LINK_COLOR};">See pricing</a></p>
       <p style="margin:0;color:#6b7280;font-size:12px;">Need help? Visit our <a href="https://spendnote.app/spendnote-faq" style="color:${LINK_COLOR};">FAQ</a> or contact <a href="mailto:support@spendnote.app" style="color:${LINK_COLOR};">support@spendnote.app</a>.</p>
     `,
   );
 
-  const text = `${subject}\n\nHi ${args.fullName || "there"},\n\nWhenever cash changes hands, record it in SpendNote: who, when and how much. You get a receipt both sides can keep, and a running balance for every cash box.\n\nRecord your first transaction: ${args.loginUrl}\n\nNeed help? https://spendnote.app/spendnote-faq or support@spendnote.app`;
+  const text = `${subject}\n\nHi ${args.fullName || "there"},\n\nWhenever cash changes hands, record it in SpendNote: who, when and how much. You get a receipt both sides can keep, and a running balance for every cash box.\n\nRecord your first transaction: ${args.loginUrl}\n\nYour trial is free for 14 days, with every feature and no credit card. After that, SpendNote is a paid app: plans start at $19/month. See pricing: https://spendnote.app/spendnote-pricing\n\nNeed help? https://spendnote.app/spendnote-faq or support@spendnote.app`;
   return { subject, html, text };
 };
 
