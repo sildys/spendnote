@@ -890,7 +890,8 @@ window.SpendNoteStripe = {
             billingCycle: String(options?.billingCycle || '').trim().toLowerCase(),
             successUrl: String(options?.successUrl || `${window.location.origin}/spendnote-user-settings.html?billing=success`),
             cancelUrl: String(options?.cancelUrl || `${window.location.origin}/spendnote-pricing.html?billing=cancel`),
-            quantity: Number(options?.quantity) || 1
+            quantity: Number(options?.quantity) || 1,
+            extraSeats: Number(options?.extraSeats) || 0
         };
         return await this._invoke('create-checkout-session', payload, 'Could not start checkout');
     },
