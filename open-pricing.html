@@ -19,7 +19,7 @@
     <div class="card">
         <h1>SpendNote plans</h1>
         <p>Plans can't be bought inside the SpendNote Android app, so they open in Chrome.</p>
-        <a class="btn" id="openPlans" href="https://spendnote.app/pricing">Open plans in Chrome</a>
+        <a class="btn" id="openPlans" href="https://spendnote.app/spendnote-pricing">Open plans in Chrome</a>
         <p class="small">If Chrome asks, sign in with the same account. All your data is there.<br>You can also type <strong>spendnote.app/pricing</strong> into Chrome.</p>
     </div>
     <script>
@@ -27,11 +27,11 @@
     // Only spendnote.pages.dev reaches this page from emails: the Android app claims every
     // spendnote.app link, so a spendnote.app link would open the app, where plans are hidden.
     // On spendnote.app itself this page must never send app users out to Chrome.
-    var target = 'https://spendnote.app/pricing';
+    var target = 'https://spendnote.app/spendnote-pricing';
     var host = String(location.hostname || '');
-    if (!/\.pages\.dev$/.test(host)) { location.replace('/pricing'); return; }
+    if (!/\.pages\.dev$/.test(host)) { location.replace('/spendnote-pricing'); return; }
     if (!/Android/i.test(navigator.userAgent || '')) { location.replace(target); return; }
-    var intent = 'intent://spendnote.app/pricing#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='
+    var intent = 'intent://spendnote.app/spendnote-pricing#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='
         + encodeURIComponent(target) + ';end';
     document.getElementById('openPlans').setAttribute('href', intent);
 })();
