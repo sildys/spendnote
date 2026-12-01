@@ -22,6 +22,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 
+# Second hosts for the same site (Android app users buy plans here, because the app claims
+# spendnote.app links). Never index them next to spendnote.app.
+https://spendnote.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://go.spendnote.app/*
+  X-Robots-Tag: noindex
+
 # Not immutable: an edge copy fetched mid-deploy under a new ?v= key would otherwise stick for a year.
 /assets/*
   Cache-Control: public, max-age=3600

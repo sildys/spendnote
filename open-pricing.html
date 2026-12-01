@@ -8,12 +8,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <script>
 (function () {
-    // Emails link here on spendnote.pages.dev: the Android app claims every spendnote.app link
-    // and hides plans, so app users sign in and buy on this host instead. Login keeps returnTo
-    // and checkout returns to the current origin, so the whole flow stays here.
+    // Emails link here on go.spendnote.app: the Android app claims only spendnote.app links
+    // and hides plans there, so app users sign in and buy on this host instead. Login keeps
+    // returnTo and checkout returns to the current origin, so the whole flow stays here.
     // On spendnote.app this page must never send app users anywhere but the normal plans page.
-    var onPagesDev = /\.pages\.dev$/.test(String(location.hostname || ''));
-    location.replace(onPagesDev
+    var host = String(location.hostname || '');
+    var onSecondHost = host === 'go.spendnote.app' || /\.pages\.dev$/.test(host);
+    location.replace(onSecondHost
         ? '/spendnote-login.html?returnTo=' + encodeURIComponent('/spendnote-pricing.html')
         : '/spendnote-pricing');
 })();
