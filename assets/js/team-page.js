@@ -19,6 +19,7 @@ let selectedMemberForAccess = null;
 let currentOrgName = '';
 let seatLimit = 1;
 let subscriptionTier = 'preview';
+let billingCycle = '';
 
 const TRIAL_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -219,6 +220,24 @@ const renderTeamTable = () => {
             <td>${actionsHtml}</td>
         </tr>`;
     }).join('');
+};
+
+// ── Pro team full ──
+// In the Android app no payment path may be shown (Google Play policy). Yearly Pro has no
+// self-serve extra-user price, so support adds users by hand.
+
+const showProTeamFull = async (used) => {
+    const full = `Your team is full (${used} of ${seatLimit} users).`;
+    if (window.SpendNoteTWA) {
+        await showAlert(`${full} Remove a member or revoke an invite to free up a seat.`, { title: 'Team is full', iconType: 'info' });
+        return;
+    }
+    if (billingCycle === 'yearly') {
+        await showAlert(`${full} Your yearly plan includes 3 users. Need more? Email support@spendnote.app and we'll add them.`, { title: 'Team is full', iconType: 'info' });
+        return;
+    }
+    const ok = await showConfirm(`${full} Add more users for $5/month each. You pay only for the rest of this month.`, { title: 'Team is full', iconType: 'info', okLabel: 'Add users', cancelLabel: 'Not now' });
+    if (ok) window.location.href = '/spendnote-pricing?seats=1';
 };
 
 // ── Seat counter ──
@@ -521,12 +540,13 @@ const initTeamPage = async () => {
         if (user) {
             const { data: profile, error: profileErr } = await window.supabaseClient
                 .from('profiles')
-                .select('subscription_tier, seat_count')
+                .select('subscription_tier, seat_count, billing_cycle')
                 .eq('id', user.id)
                 .single();
             console.log('[team-page] profile for seats:', profile, profileErr);
             if (profile) {
                 subscriptionTier = String(profile.subscription_tier || 'preview').toLowerCase();
+                billingCycle = String(profile.billing_cycle || '').toLowerCase();
                 const sc = Number(profile.seat_count || 0);
                 if (subscriptionTier === 'pro') {
                     seatLimit = sc > 0 ? sc : 3;
@@ -590,6 +610,10 @@ const initTeamPage = async () => {
         // Preview: unlimited team invites in product terms — do not show Pro seat paywall.
         // Admins don't see the owner's seat count; the server enforces it on invite.
         if (subscriptionTier !== 'preview' && currentRole !== 'admin' && currentCount >= seatLimit) {
+            if (subscriptionTier === 'pro') {
+                await showProTeamFull(currentCount);
+                return;
+            }
             if (typeof window.SpendNoteUpgrade?.showSeatLimitUpgrade === 'function') {
                 window.SpendNoteUpgrade.showSeatLimitUpgrade(seatLimit);
             } else if (window.SpendNoteUpgrade?.showLockOverlay) {

@@ -1287,6 +1287,9 @@
                             const sel = document.getElementById('proSeatSelect');
                             if (sel) {
                                 sel.value = String(currentExtraSeats);
+                                if (new URLSearchParams(window.location.search).get('seats') === '1') {
+                                    try { sel.scrollIntoView({ behavior: 'smooth', block: 'center' }); sel.focus({ preventScroll: true }); } catch (_) {}
+                                }
                                 sel.addEventListener('change', () => {
                                     const btnWrap = sel.closest('.pricing-card')?.querySelector('.btn-get-started')?.parentElement;
                                     if (!btnWrap) return;
