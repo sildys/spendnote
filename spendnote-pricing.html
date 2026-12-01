@@ -333,7 +333,7 @@
         .pricing-best-for {
             font-size: 14px;
             color: var(--text-muted);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .pricing-card .price {
@@ -366,12 +366,12 @@
 
         .pricing-card ul {
             list-style: none;
-            margin-top: 1.5rem;
-            margin-bottom: 2rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .pricing-card li {
-            padding: 0.75rem 0;
+            padding: 0.35rem 0;
             font-size: 14px;
             display: flex;
             align-items: flex-start;
@@ -586,16 +586,59 @@
 
             .pricing-reassurance {
                 grid-template-columns: 1fr;
+                gap: 0.6rem;
+                max-width: 420px;
+                margin: 1.5rem auto;
+            }
+
+            .pricing-reassurance-item {
+                flex-direction: row;
+                text-align: left;
+                gap: 0.75rem;
+            }
+
+            .pricing-reassurance-item i {
+                font-size: 18px;
+                width: 22px;
+                text-align: center;
+                flex-shrink: 0;
             }
 
             .faq-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
         }
 
         @media (max-width: 768px) {
-            .section-header h2 {
+            .section-header {
+                margin-bottom: 1.5rem;
+            }
+
+            .section-header h1 {
                 font-size: 36px;
+            }
+
+            .pricing-toggle {
+                margin-bottom: 1.5rem;
+            }
+
+            .pricing-grid {
+                gap: 1.25rem;
+            }
+
+            .faq-section {
+                margin-top: 32px;
+                padding: 40px 0;
+            }
+
+            .faq-title {
+                font-size: 28px;
+                margin-bottom: 24px;
+            }
+
+            .faq-item {
+                padding: 18px;
             }
 
             nav {
@@ -609,7 +652,7 @@
         }
 
         @media (max-width: 480px) {
-            .section-header h2 {
+            .section-header h1 {
                 font-size: clamp(1.8rem, 9vw, 2.3rem);
             }
 
@@ -626,7 +669,7 @@
                 font-size: 40px;
             }
             .pricing-reassurance-item {
-                padding: 0.9rem;
+                padding: 0;
             }
         }
         </style>
