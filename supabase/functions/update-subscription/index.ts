@@ -101,6 +101,13 @@ Deno.serve(async (req: Request) => {
       return jsonError("Invalid newPlan or newBillingCycle", 400);
     }
 
+    if (extraSeats > 0 && newBillingCycle !== "monthly") {
+      return jsonError("Extra users are available on monthly billing only.", 400);
+    }
+    if (extraSeats > 0 && !extraSeatPriceId) {
+      return jsonError("Extra user price is not configured.", 500);
+    }
+
     const newPriceId = priceMap[newPlan]?.[newBillingCycle] || "";
     if (!newPriceId) {
       return jsonError(`Price ID not configured for ${newPlan}/${newBillingCycle}`, 500);
@@ -132,7 +139,7 @@ Deno.serve(async (req: Request) => {
     }
 
     // Find the main plan item (not extra seat item)
-    const mainItem = subscription.items.data.find((item) => {
+    const mainItem = subscription.items.data.find((item: Stripe.SubscriptionItem) => {
       const pid = String(item.price?.id || "");
       // It's the main item if it matches any base plan price
       for (const plan of Object.values(priceMap)) {
@@ -149,7 +156,7 @@ Deno.serve(async (req: Request) => {
 
     // Find existing extra seat item (if any)
     const existingSeatItem = extraSeatPriceId
-      ? subscription.items.data.find((item) => String(item.price?.id || "") === extraSeatPriceId)
+      ? subscription.items.data.find((item: Stripe.SubscriptionItem) => String(item.price?.id || "") === extraSeatPriceId)
       : null;
 
     // Build update items array

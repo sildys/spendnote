@@ -136,6 +136,19 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    if (extraSeats > 0 && billingCycle !== "monthly") {
+      return new Response(JSON.stringify({ error: "Extra users are available on monthly billing only." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (extraSeats > 0 && !extraSeatPriceId) {
+      return new Response(JSON.stringify({ error: "Extra user price is not configured." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const priceId = priceMap[plan][billingCycle];
     if (!priceId) {
       return new Response(JSON.stringify({ error: `Price ID not configured for ${plan}/${billingCycle}` }), {

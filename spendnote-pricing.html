@@ -765,7 +765,7 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">How does the Pro plan user pricing work?</div>
-                    <div class="faq-answer">Pro includes 3 users for $29/month. Each additional user is $5/month. You can add or remove users anytime from Team Settings, and billing adjusts automatically.</div>
+                    <div class="faq-answer">Pro includes 3 users. On monthly billing you can add more users for $5/month each: choose your team size on the Pro plan on this page. Yearly Pro includes 3 users; for a bigger team, choose monthly billing. If you add users mid-month, you pay only for the rest of the month; if you remove users, the unused part is credited to your next invoice.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">What payment methods do you accept?</div>
@@ -872,7 +872,7 @@
                     features: [
                         'Customizable text & labels (localization)',
                         '3 users included',
-                        '+$5/mo per additional user',
+                        'More users on monthly billing',
                         'Unlimited Cash Boxes',
                         'Unlimited transactions',
                         'Email receipts directly, signed PDF attached',
@@ -946,7 +946,7 @@
 
             const isCurrent = currentPlan === planKey;
             if (isCurrent) {
-                if (planKey === 'pro') {
+                if (planKey === 'pro' && (isYearly ? 'yearly' : 'monthly') === currentCycle) {
                     const selectedExtra = getProExtraSeats();
                     if (selectedExtra !== currentExtraSeats) {
                         return `<button type="button" class="btn btn-get-started" id="proActionBtn" onclick="startPlanSwitch('pro')">Update Seats</button>`;
@@ -969,6 +969,9 @@
 
         function getSeatSelectorHTML(planKey) {
             if (planKey !== 'pro') return '';
+            if (isYearly) {
+                return `<div class="pro-seat-selector" style="margin:12px 0 8px;padding:10px 12px;background:var(--surface-alt,#f8f9fa);border-radius:8px;font-size:0.9rem;text-align:center;">3 users included. Need more? <a href="#" onclick="setBilling('monthly'); return false;">Choose monthly billing</a>.</div>`;
+            }
             return `
                 <div class="pro-seat-selector" style="margin:12px 0 8px;padding:10px 12px;background:var(--surface-alt,#f8f9fa);border-radius:8px;font-size:0.9rem;">
                     <label style="display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;">
@@ -1041,6 +1044,7 @@
 
         function getProExtraSeats() {
             try {
+                if (isYearly) return 0;
                 const sel = document.getElementById('proSeatSelect');
                 return sel ? Number(sel.value) || 0 : 0;
             } catch (_) { return 0; }
@@ -1107,7 +1111,18 @@
             const cycle = isYearly ? 'yearly' : 'monthly';
             const extraSeats = plan === 'pro' ? getProExtraSeats() : 0;
 
-            const confirmMsg = `Switch to ${plan.charAt(0).toUpperCase() + plan.slice(1)} (${cycle})? The change takes effect at the end of your current billing period.`;
+            const planName = plan.charAt(0).toUpperCase() + plan.slice(1);
+            const rank = { standard: 1, pro: 2 };
+            const isSeatChange = plan === currentPlan;
+            const isDowngrade = (rank[plan] || 0) < (rank[currentPlan] || 0);
+            let confirmMsg;
+            if (isSeatChange) {
+                confirmMsg = `Change your team to ${3 + extraSeats} users? This takes effect now. Added users are charged for the rest of this month; removed users are credited to your next invoice.`;
+            } else if (isDowngrade) {
+                confirmMsg = `Switch to ${planName} (${cycle})? The change takes effect at the end of your current billing period.`;
+            } else {
+                confirmMsg = `Switch to ${planName} (${cycle})? This takes effect now. You pay only the difference for the rest of your current billing period.`;
+            }
             if (typeof window.showConfirm === 'function') {
                 const ok = await window.showConfirm(confirmMsg);
                 if (!ok) return;
@@ -1126,10 +1141,14 @@
                 return;
             }
 
-            const periodEnd = result?.data?.currentPeriodEnd;
+            if (!result?.data?.deferred) {
+                showBillingAlert(isSeatChange ? `Done! Your team now has ${3 + extraSeats} users.` : `Done! You're now on ${planName}.`, 'success');
+                return;
+            }
+            const periodEnd = result?.data?.effectiveDate || result?.data?.currentPeriodEnd;
             const dateStr = periodEnd ? new Date(periodEnd).toLocaleDateString() : '';
             showBillingAlert(
-                `Plan change scheduled! Your ${plan.charAt(0).toUpperCase() + plan.slice(1)} plan will activate ${dateStr ? 'on ' + dateStr : 'at the end of your current billing period'}.`,
+                `Plan change scheduled! Your ${planName} plan will activate ${dateStr ? 'on ' + dateStr : 'at the end of your current billing period'}.`,
                 'success'
             );
         }
