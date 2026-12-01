@@ -3,6 +3,7 @@ import {
   renderOnboardingNudgeDay1Template,
   renderOnboardingNudgeDay3Template,
   renderTrialExpiryWarningTemplate,
+  PLANS_URL,
 } from "../_shared/email-templates.ts";
 
 type Body = {
@@ -56,7 +57,7 @@ const render = (type: EmailType, c: Pick<Candidate, "full_name" | "signup_at" | 
   return renderTrialExpiryWarningTemplate({
     fullName: c.full_name,
     daysLeft,
-    pricingUrl: "https://spendnote.app/spendnote-pricing",
+    pricingUrl: PLANS_URL,
     txCount: Number(c.tx_count || 0),
   });
 };

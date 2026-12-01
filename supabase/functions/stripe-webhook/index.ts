@@ -9,6 +9,7 @@ import {
   renderUpgradeConfirmedTemplate,
   renderPaymentFailedTemplate,
   renderSubscriptionCanceledTemplate,
+  PLANS_URL,
 } from "../_shared/email-templates.ts";
 
 const corsHeaders: Record<string, string> = {
@@ -426,7 +427,7 @@ const sendSubscriptionCanceledEmail = async (
       fullName: profile?.full_name || "",
       plan: capitalize(tier),
       periodEndDate: endDate,
-      pricingUrl: "https://spendnote.app/spendnote-pricing",
+      pricingUrl: PLANS_URL,
     });
 
     await fetch("https://api.resend.com/emails", {

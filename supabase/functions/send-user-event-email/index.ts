@@ -8,6 +8,7 @@ import {
   renderUpgradeConfirmedTemplate,
   renderWelcomeAccountCreatedTemplate,
   renderWelcomeInvitedMemberTemplate,
+  PLANS_URL,
 } from "../_shared/email-templates.ts";
 
 type EventBody = {
@@ -446,7 +447,7 @@ Deno.serve(async (req: Request) => {
       const rendered = renderTrialExpiryWarningTemplate({
         fullName: userName,
         daysLeft,
-        pricingUrl: "https://spendnote.app/spendnote-pricing",
+        pricingUrl: PLANS_URL,
         txCount,
       });
       const data = await sendViaResend([userEmail], rendered.subject, rendered.html, rendered.text);
