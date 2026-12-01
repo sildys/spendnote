@@ -37,7 +37,7 @@
     var internal = safe(function () { return localStorage.getItem('sn.internal') === '1'; }, false);
     var inApp = safe(function () {
         return /[?&]source=twa(&|$)/.test(location.search)
-            || document.referrer.indexOf('android-app://') === 0
+            || /^android-app:\/\/app\.spendnote(\/|$)/.test(document.referrer)
             || sessionStorage.getItem('sn.twa') === '1';
     }, false);
     var framed = safe(function () { return window.self !== window.top; }, true);

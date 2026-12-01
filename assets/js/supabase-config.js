@@ -17,12 +17,23 @@ try {
 // outside Play Billing inside the app, so all purchase UI is hidden there. The TWA launches
 // /dashboard?source=twa; the flag lives in sessionStorage because the TWA shares Chrome's
 // localStorage, and a persistent flag would hide billing in the regular browser too.
+// Only our own package counts: Gmail and other apps open links in Chrome Custom Tabs with an
+// android-app://<their package> referrer, and those visitors must still see plans.
+// Android + standalone also counts, so a deep link that opens the app is never missed.
+window.SpendNoteIsTwaLaunch = () => {
+    try {
+        if (new URLSearchParams(window.location.search).get('source') === 'twa') return true;
+        if (/^android-app:\/\/app\.spendnote(\/|$)/.test(String(document.referrer || ''))) return true;
+        return /Android/i.test(navigator.userAgent || '')
+            && Boolean(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    } catch (_) {
+        return false;
+    }
+};
 window.SpendNoteTWA = (() => {
     const KEY = 'sn.twa';
     try {
-        const params = new URLSearchParams(window.location.search);
-        const fromTwa = params.get('source') === 'twa'
-            || String(document.referrer || '').startsWith('android-app://');
+        const fromTwa = window.SpendNoteIsTwaLaunch();
         if (fromTwa) sessionStorage.setItem(KEY, '1');
         return sessionStorage.getItem(KEY) === '1';
     } catch (_) {
@@ -39,8 +50,10 @@ window.SpendNoteTWA = (() => {
         const params = new URLSearchParams(window.location.search);
         const rawRef = String(document.referrer || '');
         let ref = '';
-        if (rawRef.startsWith('android-app://')) {
+        if (/^android-app:\/\/app\.spendnote(\/|$)/.test(rawRef)) {
             ref = 'android-app';
+        } else if (rawRef.startsWith('android-app://')) {
+            ref = rawRef.slice('android-app://'.length).split('/')[0].slice(0, 100);
         } else if (rawRef) {
             try {
                 const h = new URL(rawRef).hostname.toLowerCase();
@@ -54,7 +67,7 @@ window.SpendNoteTWA = (() => {
         });
         if (params.get('gclid')) touch.paid = 'google';
         else if (params.get('msclkid')) touch.paid = 'microsoft';
-        if (params.get('source') === 'twa' || ref === 'android-app') touch.twa = true;
+        if (window.SpendNoteIsTwaLaunch()) touch.twa = true;
         sessionStorage.setItem('sn.firstTouch', JSON.stringify(touch));
     } catch (_) {}
 })();
