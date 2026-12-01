@@ -10,6 +10,7 @@ import {
   renderPaymentFailedTemplate,
   renderSubscriptionCanceledTemplate,
   PLANS_URL,
+  BILLING_URL,
 } from "../_shared/email-templates.ts";
 
 const corsHeaders: Record<string, string> = {
@@ -379,7 +380,7 @@ const sendPaymentFailedEmail = async (
     const tpl = renderPaymentFailedTemplate({
       fullName: profile.full_name || "",
       plan: capitalize(String(profile.subscription_tier || "Standard")),
-      portalUrl: "https://spendnote.app/spendnote-user-settings",
+      portalUrl: BILLING_URL,
     });
 
     await fetch("https://api.resend.com/emails", {

@@ -61,6 +61,7 @@ export const appCard = (title: string, subtitle: string, bodyHtml: string): stri
 // app claims spendnote.app links and hides plans. On Android this page keeps sign-in and
 // checkout on go.spendnote.app; everywhere else it forwards to spendnote.app pricing.
 export const PLANS_URL = "https://go.spendnote.app/open-pricing";
+export const BILLING_URL = "https://go.spendnote.app/open-billing";
 
 const CTA_STYLE = "display:inline-block;background-color:#059669;color:#ffffff;text-decoration:none;padding:13px 26px;border-radius:8px;font-weight:700;font-size:15px;";
 const LINK_COLOR = "#047857";
@@ -451,7 +452,7 @@ export const renderPaymentFailedTemplate = (args: {
 }): BaseEmailTemplate => {
   const name = esc(String(args.fullName || "there").trim() || "there");
   const plan = esc(String(args.plan || "your").trim());
-  const portalUrl = esc(args.portalUrl || "https://spendnote.app/spendnote-user-settings");
+  const portalUrl = esc(args.portalUrl || BILLING_URL);
   const subject = `Action required: your SpendNote payment failed`;
 
   const html = appCard(
@@ -474,7 +475,7 @@ export const renderPaymentFailedTemplate = (args: {
     `,
   );
 
-  const text = `Action required: your SpendNote payment failed\n\nHi ${args.fullName || "there"},\n\nWe couldn't process your payment for SpendNote ${args.plan || "your plan"}.\n\nIf not resolved, your subscription will be canceled and your plan will change to Free.\n\nUpdate payment method: ${args.portalUrl}\n\nYour existing data stays safe.`;
+  const text = `Action required: your SpendNote payment failed\n\nHi ${args.fullName || "there"},\n\nWe couldn't process your payment for SpendNote ${args.plan || "your plan"}.\n\nIf not resolved, your subscription will be canceled and your plan will change to Free.\n\nUpdate payment method: ${args.portalUrl || BILLING_URL}\n\nYour existing data stays safe.`;
   return { subject, html, text };
 };
 
@@ -517,7 +518,7 @@ export const renderSubscriptionCanceledTemplate = (args: {
     `,
   );
 
-  const text = `Your SpendNote ${args.plan} subscription has been canceled\n\nHi ${args.fullName || "there"},\n\nYour ${args.plan} plan stays active until ${args.periodEndDate || "the end of your billing period"}. After that, you won't be able to record new transactions or receipts. Nothing is deleted: your existing records stay in your account.\n\nChanged your mind? Resubscribe: ${args.pricingUrl}`;
+  const text = `Your SpendNote ${args.plan} subscription has been canceled\n\nHi ${args.fullName || "there"},\n\nYour ${args.plan} plan stays active until ${args.periodEndDate || "the end of your billing period"}. After that, you won't be able to record new transactions or receipts. Nothing is deleted: your existing records stay in your account.\n\nChanged your mind? Resubscribe: ${args.pricingUrl || PLANS_URL}`;
   return { subject, html, text };
 };
 

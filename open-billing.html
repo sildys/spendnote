@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>SpendNote billing</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <script>
+(function () {
+    // Every billing link in emails comes here on go.spendnote.app, for the same reason as
+    // open-pricing.html: the Android app claims spendnote.app links and hides billing there.
+    // Settings is behind the auth guard, so sign-in on this host returns to it.
+    var host = String(location.hostname || '');
+    var onSecondHost = host === 'go.spendnote.app' || /\.pages\.dev$/.test(host);
+    var android = /Android/i.test(navigator.userAgent || '');
+    if (!onSecondHost) location.replace('/spendnote-user-settings');
+    else if (android) location.replace('/spendnote-user-settings.html');
+    else location.replace('https://spendnote.app/spendnote-user-settings');
+})();
+    </script>
+</head>
+<body>
+    <p style="font-family: system-ui, sans-serif; text-align: center; margin-top: 40px;"><a href="/spendnote-user-settings">SpendNote billing</a></p>
+</body>
+</html>
