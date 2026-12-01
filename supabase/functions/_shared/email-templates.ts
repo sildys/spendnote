@@ -315,7 +315,7 @@ export const renderTrialExpiryWarningTemplate = (args: {
       <div style="margin:18px 0 16px;">
         <a href="${pricingUrl}" style="${CTA_STYLE}">Choose a plan &rarr;</a>
       </div>
-      <p style="margin:0 0 14px;color:#374151;font-size:13px;"><strong>Using the SpendNote Android app?</strong> Plans can't be bought inside the app, and the button above may open the app instead of the plans page. <a href="https://spendnote.pages.dev/open-pricing" style="color:${LINK_COLOR};">Open plans in Chrome</a>, or type <strong>spendnote.app/pricing</strong> into Chrome and sign in with the same account.</p>
+      <p style="margin:0 0 14px;color:#374151;font-size:13px;"><strong>Using the SpendNote Android app?</strong> Plans can't be bought inside the app, and the button above may open the app instead of the plans page. <a href="https://spendnote.pages.dev/open-pricing" style="color:${LINK_COLOR};">Open plans in your browser</a> and sign in with the same account.</p>
       <p style="margin:0 0 6px;color:#374151;font-size:13px;"><strong>Plans start at $19/month:</strong></p>
       <ul style="margin:0 0 14px;padding-left:18px;color:#374151;font-size:13px;">
         <li><strong>Standard</strong> &mdash; 2 Cash Boxes, printable receipts, CSV export</li>
@@ -328,7 +328,7 @@ export const renderTrialExpiryWarningTemplate = (args: {
   const txText = txCount > 0
     ? `You've recorded ${txCount} transaction${txCount === 1 ? "" : "s"}. After expiry, you can't add new ones.`
     : "You haven't recorded a transaction yet, so there's still time to try it.";
-  const text = `Your SpendNote trial ${urgency}\n\nHi ${args.fullName || "there"},\n\nYour trial ${urgency}.\n${txText}\n\nChoose a plan: ${args.pricingUrl}\n\nUsing the SpendNote Android app? Plans can't be bought inside the app. Open plans in Chrome: https://spendnote.pages.dev/open-pricing`;
+  const text = `Your SpendNote trial ${urgency}\n\nHi ${args.fullName || "there"},\n\nYour trial ${urgency}.\n${txText}\n\nChoose a plan: ${args.pricingUrl}\n\nUsing the SpendNote Android app? Plans can't be bought inside the app. Open plans in your browser and sign in with the same account: https://spendnote.pages.dev/open-pricing`;
   return { subject, html, text };
 };
 

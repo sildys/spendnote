@@ -6,35 +6,20 @@
     <meta name="robots" content="noindex, nofollow">
     <title>SpendNote plans</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <style>
-        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f8fafc; margin: 0; font-family: Inter, system-ui, sans-serif; }
-        .card { max-width: 420px; margin: 16px; padding: 28px 24px; text-align: center; background: #fff; border-radius: 14px; border: 1px solid #e5e7eb; box-shadow: 0 10px 40px rgba(15,23,42,0.08); }
-        h1 { font-size: 1.15rem; margin: 0 0 10px; color: #111827; }
-        p { margin: 0 0 14px; color: #6b7280; font-size: 0.95rem; line-height: 1.5; }
-        .btn { display: inline-block; margin: 6px 0 16px; padding: 12px 20px; border-radius: 10px; background: #059669; color: #fff; font-weight: 700; text-decoration: none; }
-        .small { font-size: 0.85rem; margin: 0; }
-    </style>
-</head>
-<body>
-    <div class="card">
-        <h1>SpendNote plans</h1>
-        <p>Plans can't be bought inside the SpendNote Android app, so they open in Chrome.</p>
-        <a class="btn" id="openPlans" href="https://spendnote.app/spendnote-pricing">Open plans in Chrome</a>
-        <p class="small">If Chrome asks, sign in with the same account. All your data is there.<br>You can also type <strong>spendnote.app/pricing</strong> into Chrome.</p>
-    </div>
     <script>
 (function () {
-    // Only spendnote.pages.dev reaches this page from emails: the Android app claims every
-    // spendnote.app link, so a spendnote.app link would open the app, where plans are hidden.
-    // On spendnote.app itself this page must never send app users out to Chrome.
-    var target = 'https://spendnote.app/spendnote-pricing';
-    var host = String(location.hostname || '');
-    if (!/\.pages\.dev$/.test(host)) { location.replace('/spendnote-pricing'); return; }
-    if (!/Android/i.test(navigator.userAgent || '')) { location.replace(target); return; }
-    var intent = 'intent://spendnote.app/spendnote-pricing#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='
-        + encodeURIComponent(target) + ';end';
-    document.getElementById('openPlans').setAttribute('href', intent);
+    // Emails link here on spendnote.pages.dev: the Android app claims every spendnote.app link
+    // and hides plans, so app users sign in and buy on this host instead. Login keeps returnTo
+    // and checkout returns to the current origin, so the whole flow stays here.
+    // On spendnote.app this page must never send app users anywhere but the normal plans page.
+    var onPagesDev = /\.pages\.dev$/.test(String(location.hostname || ''));
+    location.replace(onPagesDev
+        ? '/spendnote-login.html?returnTo=' + encodeURIComponent('/spendnote-pricing.html')
+        : '/spendnote-pricing');
 })();
     </script>
+</head>
+<body>
+    <p style="font-family: system-ui, sans-serif; text-align: center; margin-top: 40px;"><a href="/spendnote-pricing">SpendNote plans</a></p>
 </body>
 </html>
