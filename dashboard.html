@@ -1914,7 +1914,7 @@
                 if (textEl) textEl.textContent = d <= 1 ? 'Your free trial ends within a day' : `Your free trial ends in ${d} days`;
                 if (window.SpendNoteTWA) {
                     const subEl = document.getElementById('trialBannerSub');
-                    if (subEl) subEl.textContent = 'Your records stay in your account.';
+                    if (subEl) subEl.textContent = 'Choose a plan on the spendnote.app website. Your records stay in your account.';
                 }
                 banner.style.display = 'flex';
                 if (typeof gtag === 'function') gtag('event', 'trial_warning_shown', { days_left: d });
