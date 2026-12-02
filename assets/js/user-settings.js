@@ -199,6 +199,7 @@ const scheduleAvatarPersistence = (options = {}) => {
 
 // State
 let currentProfile = null;
+let signupAt = '';
 /** Source object for Receipt Identity fields (owner row for org user/admin; else same as profile). */
 let currentReceiptIdentityProfile = null;
 let teamMembers = [];
@@ -331,6 +332,23 @@ const renderBillingSummary = (billingState) => {
         if (status === 'preview' || tier === 'preview') {
             const cap = Number(state.preview_transaction_cap) || 200;
             lines.push(`Preview full access. Transaction cap: ${cap}.`);
+        } else if (tier === 'free' && status !== 'past_due' && status !== 'canceled') {
+            const trialEndMs = Date.parse(signupAt) + 14 * 24 * 60 * 60 * 1000;
+            if (Number.isFinite(trialEndMs)) {
+                const msLeft = trialEndMs - Date.now();
+                if (msLeft > 0) {
+                    const daysLeft = Math.ceil(msLeft / (24 * 60 * 60 * 1000));
+                    const left = daysLeft <= 1 ? 'less than a day left' : `${daysLeft} days left`;
+                    lines.push(`Free trial: <strong>${left}</strong> (ends ${formatBillingDate(new Date(trialEndMs).toISOString())}).`);
+                    if (!window.SpendNoteTWA) lines.push('Upgrade anytime.');
+                } else {
+                    lines.push(window.SpendNoteTWA
+                        ? 'Free trial ended. Your records are all still here.'
+                        : 'Free trial ended. Choose a plan to keep adding transactions.');
+                }
+            } else if (!window.SpendNoteTWA) {
+                lines.push('Free plan — upgrade anytime.');
+            }
         } else if (status === 'trialing') {
             lines.push(trialEnds ? `Trial active until ${trialEnds}.` : 'Trial active.');
         } else if (status === 'active' || status === 'incomplete') {
@@ -346,8 +364,8 @@ const renderBillingSummary = (billingState) => {
             lines.push('<span style="color:var(--danger)"><i class="fas fa-exclamation-circle" style="font-size:11px"></i> Payment past due</span> — update your payment method.');
         } else if (status === 'canceled') {
             lines.push(periodEnds ? `Canceled. Access until ${periodEnds}.` : 'Subscription canceled.');
-        } else if (status === 'free') {
-            if (!window.SpendNoteTWA) lines.push('Free plan — upgrade anytime.');
+        } else if (status === 'free' && !window.SpendNoteTWA) {
+            lines.push('Free plan — upgrade anytime.');
         }
 
         if (pendingTier && pendingDate && !cancelAtEnd) {
@@ -518,6 +536,7 @@ const loadProfile = async () => {
 
     try {
         authUser = await window.auth?.getCurrentUser?.({ force: true });
+        signupAt = String(authUser?.created_at || '');
         const meta = (authUser?.user_metadata && typeof authUser.user_metadata === 'object') ? authUser.user_metadata : null;
         if (meta) {
             if (!mergedProfile) mergedProfile = {};

@@ -184,7 +184,6 @@ if (window.SpendNoteTWA) {
         'html.sn-twa #changePlanBtn',
         'html.sn-twa #manageBillingBtn',
         'html.sn-twa #cancelSubscriptionBtn',
-        'html.sn-twa #trialExpiryBanner',
         'html.sn-twa #tierCashBoxModalTeamWarn span',
         'html.sn-twa .billing-plan-price'
     ].join(',') + '{display:none !important;}'

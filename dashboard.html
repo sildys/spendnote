@@ -125,7 +125,7 @@
                 <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                     <span style="font-size:13px;color:#92400e;font-weight:600;" id="trialBannerText">Your free trial ends in 3 days</span>
-                    <span style="font-size:12px;color:#b45309;">Upgrade to keep adding transactions without interruption</span>
+                    <span style="font-size:12px;color:#b45309;" id="trialBannerSub">Upgrade to keep adding transactions without interruption</span>
                 </div>
                 <a href="/spendnote-pricing?ref=trial-warning" style="font-size:12px;font-weight:600;color:#d97706;text-decoration:none;white-space:nowrap;">Upgrade now →</a>
                 <button type="button" onclick="this.parentElement.style.display='none';try{localStorage.setItem('sn.trialBannerDismissed',new Date().toDateString())}catch(_){}" style="appearance:none;border:none;background:none;color:#d97706;cursor:pointer;padding:2px;line-height:1;opacity:0.6;" title="Dismiss">
@@ -1685,7 +1685,7 @@
 
     <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/supabase-config.js?v=20261201-seats2"></script>
+    <script src="assets/js/supabase-config.js?v=20261202-trial"></script>
     <script src="assets/js/auth-guard.js?v=20260223-1949"></script>
     <script src="assets/js/modal-dialogs.js?v=20260208-1900"></script>
     <script src="assets/js/nav-loader.js?v=20261113-play-install"></script>
@@ -1911,7 +1911,11 @@
                 const textEl = document.getElementById('trialBannerText');
                 if (!banner) return;
                 const d = Math.ceil(daysLeft);
-                if (textEl) textEl.textContent = d <= 1 ? 'Your trial ends tomorrow' : `Your free trial ends in ${d} days`;
+                if (textEl) textEl.textContent = d <= 1 ? 'Your free trial ends within a day' : `Your free trial ends in ${d} days`;
+                if (window.SpendNoteTWA) {
+                    const subEl = document.getElementById('trialBannerSub');
+                    if (subEl) subEl.textContent = 'Your records stay in your account.';
+                }
                 banner.style.display = 'flex';
                 if (typeof gtag === 'function') gtag('event', 'trial_warning_shown', { days_left: d });
                 // The trial-ending email is sent once by the daily send-onboarding-emails job.
