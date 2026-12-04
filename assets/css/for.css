@@ -1,0 +1,203 @@
+/* Cold email landing pages (/for/*). Loaded after main.css, lp.css and free-receipt.css; reuses their hero, sections, price card, FAQ and final CTA. */
+
+/* ---------- Hero: two phones with real app screens ---------- */
+.for-hero .eyebrow .pill { background: var(--orange-soft); color: #b45309; }
+.for-hero h1 { font-size: clamp(2.3rem, 5vw, 4rem); }
+.for-stage { position: relative; min-height: 580px; container-type: inline-size; }
+.ph {
+    position: absolute;
+    width: 44%;
+    padding: 2.2cqw;
+    background: #0f172a;
+    border-radius: 7cqw;
+    box-shadow: var(--shadow-lg);
+}
+.ph::before {
+    content: '';
+    position: absolute;
+    top: 3.2cqw;
+    left: 50%;
+    width: 22%;
+    height: 1.4cqw;
+    border-radius: 999px;
+    background: #1e293b;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+.ph img { display: block; width: 100%; height: auto; border-radius: 5cqw; background: #fff; }
+.ph-back { left: 3%; top: 7%; transform: rotate(-7deg); animation: phBack 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ph-front { right: 5%; top: 0; transform: rotate(4deg); animation: phFront 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; z-index: 1; }
+@keyframes phBack { from { opacity: 0; transform: translateY(30px) rotate(-12deg); } to { opacity: 1; transform: rotate(-7deg); } }
+@keyframes phFront { from { opacity: 0; transform: translateY(40px) rotate(9deg); } to { opacity: 1; transform: rotate(4deg); } }
+.for-stage .chip-1 { top: 10%; right: -2%; }
+.for-stage .chip-2 { bottom: 4%; left: -2%; }
+.for-stage .chip-3 { top: 46%; right: -6%; }
+
+/* ---------- "Sound familiar?" conversation ---------- */
+.talk { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center; }
+.talk-thread { display: grid; gap: 0.9rem; }
+.bubble {
+    max-width: 88%;
+    padding: 0.95rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    box-shadow: var(--shadow-md);
+}
+.bubble small { display: block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; opacity: 0.7; }
+.bubble-them { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; color: var(--ink-2); }
+.bubble-you { justify-self: end; background: #fff7e6; border: 1px solid #fde7c2; border-bottom-right-radius: 6px; color: #6b4a1e; }
+.bubble-q { justify-self: center; max-width: 100%; background: none; box-shadow: none; padding: 0.2rem 0; color: var(--muted); font-style: italic; font-weight: 700; }
+.talk-fix {
+    background: linear-gradient(160deg, #ecfdf5, #fff 70%);
+    border: 1px solid #a7f3d0;
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-md);
+}
+.talk-fix .kicker { margin-bottom: 0.5rem; }
+.talk-fix h3 { margin: 0 0 0.7rem; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.2; }
+.talk-fix p { margin: 0 0 1rem; color: var(--ink-2); }
+.talk-fix .rcpt {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    font-size: 0.9rem;
+    display: grid;
+    gap: 0.35rem;
+}
+.rcpt-row { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.rcpt-row b { color: var(--ink); text-align: right; }
+.rcpt-sig { display: flex; align-items: center; gap: 0.45rem; color: var(--g-dark); font-weight: 800; border-top: 1px dashed var(--line); padding-top: 0.5rem; margin-top: 0.2rem; }
+
+/* ---------- Money trail ---------- */
+.trail { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 0; position: relative; }
+.trail-step { position: relative; text-align: center; padding: 0 0.8rem; }
+.trail-step::after {
+    content: '';
+    position: absolute;
+    top: 34px;
+    left: calc(50% + 40px);
+    right: calc(-50% + 40px);
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--g2) 0 10px, transparent 10px 18px);
+}
+.trail-step:last-child::after { display: none; }
+.trail-ic {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 1rem;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--g), var(--g2));
+    box-shadow: 0 14px 30px -10px rgba(5, 150, 105, 0.65);
+    position: relative;
+    z-index: 1;
+}
+.trail-step:nth-child(2) .trail-ic { background: linear-gradient(135deg, #3b82f6, #60a5fa); box-shadow: 0 14px 30px -10px rgba(59, 130, 246, 0.6); }
+.trail-step:nth-child(3) .trail-ic { background: linear-gradient(135deg, var(--orange), #fbbf24); box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.6); }
+.trail-step:nth-child(4) .trail-ic { background: linear-gradient(135deg, #8b5cf6, #a78bfa); box-shadow: 0 14px 30px -10px rgba(139, 92, 246, 0.6); }
+.trail-step h3 { margin: 0 0 0.4rem; font-size: 1.1rem; letter-spacing: -0.02em; }
+.trail-step p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.trail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--g-soft);
+    color: var(--g-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+/* ---------- Phone gallery ---------- */
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 980px; margin: 0 auto; }
+.pg { margin: 0; text-align: center; container-type: inline-size; }
+.pg .ph { position: relative; width: 78%; margin: 0 auto 1.3rem; padding: 3.6cqw; border-radius: 11cqw; transform: none; animation: none; }
+.pg .ph::before { top: 5.2cqw; height: 2.2cqw; }
+.pg .ph img { border-radius: 8cqw; }
+.pg:nth-child(2) .ph { transform: translateY(-14px); }
+.pg figcaption strong { display: block; font-size: 1.1rem; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+.pg figcaption span { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Which plan fits ---------- */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; max-width: 880px; margin: 2.5rem auto 0; }
+.fit-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem 1.7rem; }
+.fit-card h3 { margin: 0 0 0.25rem; font-size: 1.15rem; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.fit-card h3 span { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+.fit-card .fit-who { margin: 0 0 0.9rem; font-weight: 700; color: var(--g-dark); }
+.fit-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.fit-card li { display: flex; gap: 0.55rem; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; }
+.fit-card li i { color: var(--g); margin-top: 0.25rem; flex: 0 0 auto; }
+.fit-card.fit-pick { border-color: #a7f3d0; box-shadow: var(--shadow-md); background: linear-gradient(160deg, #f0fdf8, #fff 60%); }
+
+/* ---------- Founder note ---------- */
+.founder {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.6rem;
+    align-items: start;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 2.2rem;
+    box-shadow: var(--shadow-md);
+}
+.founder-av {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, var(--g-dark), var(--g2));
+}
+.founder p { margin: 0 0 0.9rem; color: var(--ink-2); font-size: 1.05rem; }
+.founder .sign { font-family: 'Segoe Script', 'Bradley Hand', 'Brush Script MT', cursive; font-size: 1.7rem; color: #1d4ed8; margin: 0.4rem 0 0; line-height: 1.2; }
+.founder .role { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+
+/* ---------- Free tool section tweaks ---------- */
+.for-tool .fr-head .kicker i { margin-right: 0.35rem; }
+
+.final h2 { color: #fff; }
+
+/* ---------- Minimal footer ---------- */
+.for-foot { border-top: 1px solid var(--line); padding: 2rem 0 2.4rem; font-size: 0.9rem; color: var(--muted); }
+.for-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; align-items: center; }
+.for-foot nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
+.for-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+.for-foot a:hover { color: var(--ink); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+    .for-stage { min-height: 0; aspect-ratio: 1 / 1.02; width: 100%; max-width: 520px; margin: 0 auto; }
+    .talk { grid-template-columns: 1fr; }
+    .trail { grid-template-columns: 1fr 1fr; row-gap: 2.2rem; }
+    .trail-step::after { display: none; }
+}
+@media (max-width: 720px) {
+    .for-stage { aspect-ratio: 1 / 1.08; margin-bottom: 1.5rem; }
+    .for-stage .chip-3 { display: none; }
+    .for-stage .chip-1 { top: 2%; right: 0; }
+    .for-stage .chip-2 { bottom: 0; left: 0; }
+    .phones { grid-template-columns: 1fr; gap: 2.4rem; max-width: 340px; }
+    .pg:nth-child(2) .ph { transform: none; }
+    .trail { grid-template-columns: 1fr; }
+    .fit { grid-template-columns: 1fr; }
+    .founder { grid-template-columns: 1fr; padding: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ph-back { transform: rotate(-7deg) !important; opacity: 1 !important; }
+    .ph-front { transform: rotate(4deg) !important; opacity: 1 !important; }
+}

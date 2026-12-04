@@ -57,6 +57,15 @@
             '</div>' +
         '</div>';
 
+    [['from', 'fr-from'], ['to', 'fr-to'], ['for', 'fr-for']].forEach(function (p) {
+        var v = root.getAttribute('data-ph-' + p[0]);
+        if (v) document.getElementById(p[1]).placeholder = v;
+    });
+    var upsellTitle = root.getAttribute('data-upsell-title');
+    var upsellText = root.getAttribute('data-upsell-text');
+    if (upsellTitle) document.getElementById('frUpsellTitle').textContent = upsellTitle;
+    if (upsellText) document.querySelector('#frUpsell p').textContent = upsellText;
+
     var form = document.getElementById('frForm');
     var preview = document.getElementById('frPreview');
     var f = form.elements;

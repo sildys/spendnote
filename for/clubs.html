@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="/assets/js/twa-guard.js?v=20261201-twa"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title>SpendNote for Studios, Gyms & Clubs: Cash Dues Receipts, Signed at the Desk</title>
+    <meta name="description" content="The free dues receipt maker from our email, plus SpendNote: record cash dues and class fees on a phone or tablet and the member signs on screen. 14 days free, no credit card.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+
+    <script src="/assets/js/consent.js?v=20261201-twa"></script>
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261107-footer">
+    <link rel="stylesheet" href="/assets/css/lp.css?v=19">
+    <link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">
+    <link rel="stylesheet" href="/assets/css/for.css?v=1">
+</head>
+<body data-lp="for-club">
+
+<nav class="site-nav">
+    <div class="nav-container">
+        <a href="/" class="logo">
+            <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+            <span>SpendNote</span>
+        </a>
+        <button class="nav-hamburger" id="landingNavHamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="landingNavLinks">
+            <li><a href="#tool">Free receipt maker</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/spendnote-login" class="btn btn-secondary">Log in</a></li>
+            <li><a href="/spendnote-signup" class="btn btn-primary" data-cta="nav">Start free trial</a></li>
+        </ul>
+    </div>
+</nav>
+<script>
+(function() {
+    var btn = document.getElementById('landingNavHamburger');
+    var links = document.getElementById('landingNavLinks');
+    if (!btn || !links) return;
+    function close() {
+        links.classList.remove('nav-open');
+        btn.classList.remove('nav-hamburger--open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = links.classList.toggle('nav-open');
+        btn.classList.toggle('nav-hamburger--open', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.site-nav') && links.classList.contains('nav-open')) close();
+    });
+    links.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', close); });
+})();
+</script>
+
+<main>
+<section class="hero for-hero">
+    <div class="wrap">
+        <div>
+            <div class="eyebrow"><span class="pill">Studios &amp; clubs</span> Dues and class fees paid in cash</div>
+            <h1>
+                <span class="kw">For studios, gyms &amp; clubs</span>
+                Cash dues at the desk. <span class="mark">Signed for.</span>
+            </h1>
+            <p class="hero-lead">When a member pays dues or a class fee in cash, write the receipt on your phone or tablet and <strong>the member signs on screen</strong>. Every payment is saved by name and date, so &ldquo;I already paid&rdquo; is settled in one search.</p>
+            <div class="hero-cta">
+                <a href="#tool" class="btn btn-go btn-big" data-cta="hero-tool">Open the free dues receipt <i class="fas fa-arrow-down"></i></a>
+                <a href="/spendnote-signup" class="btn btn-ghost btn-big" data-cta="hero">Start the 14-day free trial</a>
+            </div>
+            <div class="micro">
+                <span><i class="fas fa-check-circle"></i> Free tool, no sign-up</span>
+                <span><i class="fas fa-check-circle"></i> 14 days free</span>
+                <span><i class="fas fa-check-circle"></i> No credit card</span>
+            </div>
+        </div>
+
+        <div class="for-stage">
+            <div class="ph ph-back"><img src="/assets/images/for/phone-signed-pdf.webp" alt="SpendNote on a phone: signed PDF cash receipt showing who handed over the cash, who received it and when each person signed" width="560" height="1091" decoding="async"></div>
+            <div class="ph ph-front"><img src="/assets/images/for/phone-sign-on-screen.webp" alt="SpendNote on a phone: the person receiving the cash signs with a finger on screen" width="560" height="1091" fetchpriority="high" decoding="async"></div>
+            <div class="chip chip-1"><span class="ic"><i class="fas fa-signature"></i></span><span>Member signs on screen<small>at the front desk</small></span></div>
+            <div class="chip chip-2"><span class="ic"><i class="fas fa-cash-register"></i></span><span>The drawer matches<small>daily cash report</small></span></div>
+            <div class="chip chip-3"><span class="ic"><i class="fas fa-magnifying-glass"></i></span><span>&ldquo;I already paid&rdquo;<small>settled in one search</small></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="fr-sec for-tool" id="tool">
+    <div class="wrap">
+        <div class="fr-head">
+            <span class="kicker"><i class="fas fa-envelope-open-text"></i> From my email &middot; free, no sign-up</span>
+            <h2>Write a dues receipt right now</h2>
+            <p>The free receipt maker from my email: it prints two copies on one page, one for the member and one for you, with &ldquo;Paid by&rdquo; and &ldquo;Received by&rdquo; lines. Or save it as a PDF. No sign-up.</p>
+        </div>
+        <div id="freeReceipt" data-title="Dues Payment Receipt" data-ph-from="e.g. Alex Rivera" data-ph-to="e.g. Summit Martial Arts" data-ph-for="e.g. Monthly dues, April" data-upsell-title="Front desk taking cash every day?" data-upsell-text="SpendNote saves each receipt with the member’s signature and closes the day with a cash report, so the drawer and the record match."></div>
+        <noscript><p style="text-align:center">Turn on JavaScript to use the free receipt maker.</p></noscript>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Sound familiar?</span>
+            <h2>Cash is quick. Proving it later isn&rsquo;t.</h2>
+        </div>
+        <div class="talk">
+            <div class="talk-thread rv">
+                <div class="bubble bubble-them"><small>Member</small>&ldquo;I paid April in cash, at the desk.&rdquo;</div>
+                <div class="bubble bubble-you"><small>Owner</small>&ldquo;There&rsquo;s nothing in the book for April&hellip;&rdquo;</div>
+                <div class="bubble bubble-q">Never paid, or never written down?</div>
+            </div>
+            <div class="talk-fix rv">
+                <span class="kicker">With SpendNote</span>
+                <h3>The receipt shows who took it, and when.</h3>
+                <p>Search the member&rsquo;s name: April&rsquo;s payment, the amount, who was at the desk, and the member&rsquo;s signature.</p>
+                <div class="rcpt">
+                        <div class="rcpt-row"><span>Received from</span><b>Alex Rivera</b></div>
+                        <div class="rcpt-row"><span>For</span><b>Monthly dues, April</b></div>
+                        <div class="rcpt-row"><span>Amount</span><b>$120.00</b></div>
+                        <div class="rcpt-row"><span>Date</span><b>Apr 3, 2026</b></div>
+                    <div class="rcpt-sig"><i class="fas fa-signature"></i> Member signed on screen</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="how">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">How it works</span>
+            <h2>From the member to the bank, nothing goes missing.</h2>
+            <p>Every cash payment at the desk leaves a signed trail.</p>
+        </div>
+        <div class="trail">
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-id-card"></i></div><h3>Member pays</h3><p>Dues, a class pack or a drop-in fee, in cash.</p><span class="trail-badge"><i class="fas fa-check"></i> Signed</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-tablet-screen-button"></i></div><h3>Receipt at the desk</h3><p>Name, amount and what it&rsquo;s for; the member signs.</p><span class="trail-badge"><i class="fas fa-check"></i> Signed</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-cash-register"></i></div><h3>Into the drawer</h3><p>The cash box balance updates when you save.</p><span class="trail-badge"><i class="fas fa-check"></i> Live balance</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-file-lines"></i></div><h3>Close the day</h3><p>The daily cash report shows what should be in the drawer.</p><span class="trail-badge"><i class="fas fa-check"></i> Report</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">On your phone</span>
+            <h2>Record it, sign it, done.</h2>
+            <p>Real SpendNote screens. It works in the browser on any phone, tablet or computer, and there&rsquo;s an Android app.</p>
+        </div>
+        <div class="phones">
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-new-transaction.webp" alt="SpendNote on a phone: the new transaction screen with cash in or out, cash box and contact name" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>Record the payment</strong><span>Member, amount and what it&rsquo;s for, in a few taps.</span></figcaption></figure>
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-sign-on-screen.webp" alt="SpendNote on a phone: the person receiving the cash signs with a finger on screen" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>The member signs</strong><span>With a finger, at the desk. A saved signature can&rsquo;t be changed.</span></figcaption></figure>
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-signed-print.webp" alt="SpendNote on a phone: print view with two copies of the signed receipt on one page" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>Their copy</strong><span>Print two copies on one page, or download the signed PDF.</span></figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt">
+    <div class="wrap show">
+        <div class="rv">
+            <span class="kicker">17-second demo</span>
+            <h2>See the whole thing once.</h2>
+            <p>From the cash box to a new entry, signing on screen, and the signed receipt with your logo.</p>
+            <ul class="ticks">
+                <li><i class="fas fa-check-circle"></i> Sign on screen at the handoff, or print and sign on paper</li>
+                <li><i class="fas fa-check-circle"></i> Every receipt numbered and saved</li>
+                <li><i class="fas fa-check-circle"></i> A running balance for every cash box</li>
+            </ul>
+            <a href="/spendnote-signup" class="btn btn-go" data-cta="demo">Try it free for 14 days <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="lp-clip rv"><video class="lp-video" muted loop playsinline preload="none" width="1152" height="720" poster="/assets/video/spendnote-hero-poster.jpg" data-src="/assets/video/spendnote-hero.mp4" aria-label="SpendNote in 17 seconds: a shared cash box, a new transaction, signing on screen and a signed cash receipt with your logo"></video></div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">What you get</span>
+            <h2>Made for the cash you actually handle.</h2>
+        </div>
+        <div class="bento">
+            <div class="tile rv"><div class="ti t-green"><i class="fas fa-users"></i></div><h3>Every member in one place</h3><p>Save members as contacts and see all their payments together.</p></div>
+            <div class="tile rv"><div class="ti t-blue"><i class="fas fa-calendar-day"></i></div><h3>Daily cash report</h3><p>Opening balance, cash in, cash out and the expected closing balance.</p></div>
+            <div class="tile rv"><div class="ti t-orange"><i class="fas fa-box-archive"></i></div><h3>Separate cash boxes</h3><p>Keep the front desk apart from events, gear or a tournament fund.</p></div>
+            <div class="tile rv"><div class="ti t-violet"><i class="fas fa-magnifying-glass"></i></div><h3>Find any payment</h3><p>Search by name, amount or date across the whole year.</p></div>
+            <div class="tile rv"><div class="ti t-pink"><i class="fas fa-file-csv"></i></div><h3>CSV export</h3><p>Hand every cash payment to your bookkeeper in one file.</p></div>
+            <div class="tile rv"><div class="ti t-green"><i class="fas fa-user-shield"></i></div><h3>Desk staff, their own login</h3><p>On Pro, each staff member records their own payments, with permissions.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="pricing">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Pricing</span>
+            <h2>Try everything. Pay nothing for 14 days.</h2>
+            <p>No credit card to start. After the trial, pick the plan that fits, or just walk away.</p>
+        </div>
+        <div class="price-card rv">
+            <div class="price-free">
+                <div>Free trial</div>
+                <div class="big">$0</div>
+                <p>14 days, every feature.<br>No credit card needed.</p>
+                <a href="/spendnote-signup" class="btn btn-white" data-cta="pricing">Start free <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="price-after">
+                <h3>Then, if it helps</h3>
+                <div class="big">$19 <small>/ month</small></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited receipts</li>
+                    <li><i class="fas fa-check"></i> On-screen signing, both sides</li>
+                    <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
+                    <li><i class="fas fa-check"></i> Daily cash report</li>
+                </ul>
+                <div class="note">Or $15.83/month billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
+            </div>
+        </div>
+        <div class="fit">
+            <div class="fit-card fit-pick rv"><h3>Standard <span>$19/month, or $15.83/month billed yearly</span></h3><p class="fit-who">You run the desk yourself</p><ul><li><i class="fas fa-check"></i> 2 cash boxes, for example the desk and an events fund</li><li><i class="fas fa-check"></i> 1 user</li><li><i class="fas fa-check"></i> Unlimited receipts</li><li><i class="fas fa-check"></i> On-screen signing, both sides</li><li><i class="fas fa-check"></i> Print two copies or download the signed PDF</li><li><i class="fas fa-check"></i> Daily cash report and CSV export</li><li><i class="fas fa-check"></i> Your logo on every receipt</li></ul></div>
+            <div class="fit-card rv"><h3>Pro <span>$29/month, or $24.17/month billed yearly</span></h3><p class="fit-who">Several staff take cash at the desk</p><ul><li><i class="fas fa-check"></i> 3 users included, each with their own login</li><li><i class="fas fa-check"></i> Unlimited cash boxes</li><li><i class="fas fa-check"></i> Email receipts directly, signed PDF attached</li><li><i class="fas fa-check"></i> Role-based permissions</li><li><i class="fas fa-check"></i> Everything in Standard</li></ul></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Questions</span>
+            <h2>Quick answers.</h2>
+        </div>
+        <div class="faq">
+            <details>
+                <summary>Can my front desk staff use it?</summary>
+                <p>Yes, on Pro: 3 users are included, each with their own login and permissions, and more can be added on monthly billing.</p>
+            </details>
+            <details>
+                <summary>Do members need an account?</summary>
+                <p>No. They sign with a finger on your phone or tablet. Only you need a SpendNote account.</p>
+            </details>
+            <details>
+                <summary>Is this a membership or billing system?</summary>
+                <p>No. SpendNote documents cash that changes hands. It doesn&rsquo;t manage memberships, class schedules or card billing.</p>
+            </details>
+            <details>
+                <summary>We still like paper. Is that OK?</summary>
+                <p>Yes. Print two copies on one page and both sides sign by hand, or sign on screen and print. On-screen signatures print too.</p>
+            </details>
+            <details>
+                <summary>Does it work on an iPhone?</summary>
+                <p>Yes. SpendNote runs in the browser on any phone, tablet or computer. There is also an Android app.</p>
+            </details>
+            <details>
+                <summary>What happens after the 14 days?</summary>
+                <p>Nothing automatic. We never asked for your card. If SpendNote is useful, pick a plan from $19/month. If not, just walk away.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt">
+    <div class="wrap">
+        <div class="founder rv">
+            <div class="founder-av" aria-hidden="true">S</div>
+            <div>
+                <p>Hi, I&rsquo;m Sild. I build SpendNote at Sildsys, a small software company. I wrote to you because a lot of dues and class fees are still paid in cash at the desk, and &ldquo;I already paid&rdquo; is hard to answer without a signed record.</p>
+                <p>Use the free receipt maker as often as you like. If you&rsquo;d rather have every handoff signed on a phone and saved, try SpendNote free for 14 days, no credit card. And if something is missing for the way you work, just reply to my email. I read every one.</p>
+                <p class="sign">Sild</p>
+                <span class="role">Founder, SpendNote</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="wrap rv">
+        <h2>Every cash payment at the desk, signed for.</h2>
+        <p>Set up in two minutes. Your first signed receipt in thirty seconds.</p>
+        <a href="/spendnote-signup" class="btn btn-white btn-big" data-cta="final">Start my free trial <i class="fas fa-arrow-right"></i></a>
+        <div class="micro">
+            <span><i class="fas fa-star"></i> 14 days free</span>
+            <span><i class="fas fa-star"></i> No credit card</span>
+            <span><i class="fas fa-star"></i> Cancel anytime</span>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="for-foot">
+    <div class="wrap">
+        <span>&copy; 2026 Sildsys, LLC &middot; SpendNote. Cash handoff documentation only. Not a tax or accounting tool.</span>
+        <nav aria-label="Footer">
+            <a href="/spendnote-pricing">Pricing</a>
+            <a href="/spendnote-faq">FAQ</a>
+            <a href="/spendnote-terms">Terms</a>
+            <a href="/spendnote-privacy">Privacy</a>
+        </nav>
+    </div>
+</footer>
+
+<div class="m-cta" id="mCta"><a href="/spendnote-signup" class="btn btn-go btn-big" data-cta="sticky">Start the 14-day free trial</a></div>
+
+<script src="/assets/js/free-receipt.js?v=4" defer></script>
+<script src="/assets/js/lp.js?v=3" defer></script>
+</body>
+</html>

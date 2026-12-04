@@ -30,6 +30,10 @@ https://spendnote.pages.dev/*
 https://go.spendnote.app/*
   X-Robots-Tag: noindex
 
+# Cold email landing pages: reached only from our emails.
+/for/*
+  X-Robots-Tag: noindex
+
 # Not immutable: an edge copy fetched mid-deploy under a new ?v= key would otherwise stick for a year.
 /assets/*
   Cache-Control: public, max-age=3600

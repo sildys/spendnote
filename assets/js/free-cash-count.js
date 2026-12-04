@@ -87,6 +87,16 @@
             '</div>' +
         '</div>';
 
+    var defaultTitle = root.getAttribute('data-title') || 'Cash Count Sheet';
+    [['biz', 'cc-biz'], ['box', 'cc-box'], ['by', 'cc-by'], ['notes', 'cc-notes']].forEach(function (p) {
+        var v = root.getAttribute('data-ph-' + p[0]);
+        if (v) document.getElementById(p[1]).placeholder = v;
+    });
+    var upsellTitle = root.getAttribute('data-upsell-title');
+    var upsellText = root.getAttribute('data-upsell-text');
+    if (upsellTitle) document.getElementById('frUpsellTitle').textContent = upsellTitle;
+    if (upsellText) document.querySelector('#frUpsell p').textContent = upsellText;
+
     var form = document.getElementById('ccForm');
     var preview = document.getElementById('frPreview');
     var f = form.elements;
@@ -230,7 +240,7 @@
 
         var top = el('div', 'fr-r-top');
         var titleBox = el('div');
-        titleBox.appendChild(el('div', 'fr-r-title', d.title || 'Cash Count Sheet'));
+        titleBox.appendChild(el('div', 'fr-r-title', d.title || defaultTitle));
         var sub = [d.biz, d.box].filter(Boolean).join(' \u00b7 ');
         if (sub) titleBox.appendChild(el('div', 'cr-r-sub', sub));
         top.appendChild(titleBox);
@@ -317,7 +327,7 @@
         var s = null;
         try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (_) {}
         var sameDay = s && s.date === today();
-        f.title.value = (s && s.title) || 'Cash Count Sheet';
+        f.title.value = (s && s.title) || defaultTitle;
         f.date.value = today();
         f.biz.value = (s && s.biz) || '';
         f.box.value = (s && s.box) || '';
