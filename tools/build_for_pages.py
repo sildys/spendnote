@@ -876,6 +876,12 @@ def page(s):
 
 <script src="{tool_js}" defer></script>
 <script src="/assets/js/lp.js?v=3" defer></script>
+<script>
+window.addEventListener('load', function() {{
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) t.scrollIntoView();
+}});
+</script>
 </body>
 </html>
 '''
