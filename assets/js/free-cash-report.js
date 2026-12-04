@@ -4,6 +4,9 @@
 
     var lp = document.body.getAttribute('data-lp') || 'unknown';
     var STORE = 'sn_free_cash_report_v1';
+    var defaultTitle = root.getAttribute('data-title') || 'Daily Cash Report';
+    var phIn = root.getAttribute('data-ph-in') || 'e.g. Cash sales';
+    var phOut = root.getAttribute('data-ph-out') || 'e.g. Office supplies';
     var MIN_PRINT_ROWS = 5;
 
     function track(name, params) {
@@ -75,6 +78,15 @@
     var f = form.elements;
     var lists = { in: document.getElementById('crIn'), out: document.getElementById('crOut') };
 
+    [['biz', 'cr-biz'], ['box', 'cr-box'], ['by', 'cr-by'], ['notes', 'cr-notes']].forEach(function (p) {
+        var v = root.getAttribute('data-ph-' + p[0]);
+        if (v) document.getElementById(p[1]).placeholder = v;
+    });
+    var upsellTitle = root.getAttribute('data-upsell-title');
+    var upsellText = root.getAttribute('data-upsell-text');
+    if (upsellTitle) document.getElementById('frUpsellTitle').textContent = upsellTitle;
+    if (upsellText) document.querySelector('#frUpsell p').textContent = upsellText;
+
     function parseAmount(v) {
         var s = String(v || '').replace(/[^0-9.,-]/g, '');
         if (!s || s === '-') return null;
@@ -110,7 +122,7 @@
         d.type = 'text';
         d.maxLength = 60;
         d.className = 'cr-desc';
-        d.placeholder = kind === 'in' ? 'e.g. Cash sales' : 'e.g. Office supplies';
+        d.placeholder = kind === 'in' ? phIn : phOut;
         d.setAttribute('aria-label', kind === 'in' ? 'Cash in description' : 'Cash out description');
         d.value = desc || '';
         var a = el('input');
@@ -213,7 +225,7 @@
 
         var top = el('div', 'fr-r-top');
         var titleBox = el('div');
-        titleBox.appendChild(el('div', 'fr-r-title', d.title || 'Daily Cash Report'));
+        titleBox.appendChild(el('div', 'fr-r-title', d.title || defaultTitle));
         var sub = [d.biz, d.box].filter(Boolean).join(' \u00b7 ');
         if (sub) titleBox.appendChild(el('div', 'cr-r-sub', sub));
         top.appendChild(titleBox);
@@ -298,7 +310,7 @@
         var s = null;
         try { s = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (_) {}
         var sameDay = s && s.date === today();
-        f.title.value = (s && s.title) || 'Daily Cash Report';
+        f.title.value = (s && s.title) || defaultTitle;
         f.date.value = today();
         f.biz.value = (s && s.biz) || '';
         f.box.value = (s && s.box) || '';

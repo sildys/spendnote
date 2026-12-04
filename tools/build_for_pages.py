@@ -395,6 +395,100 @@ SEGMENTS = [
         'founder': 'I wrote to you because many families still pay for lessons in cash, and once there&rsquo;s more than one teacher, it&rsquo;s easy to lose track of who collected what.',
         'final': ('Every lesson payment, signed and easy to find.', 'Set up in two minutes. Your first signed receipt in thirty seconds.'),
     },
+    {
+        'slug': 'fireworks-stands', 'utm': 'fireworks', 'hero_back': 'report',
+        'title': 'SpendNote for Fireworks Stands: End-of-Day Cash Sheet and Signed Night Pickups',
+        'desc': 'The free end-of-day cash sheet from our email, plus SpendNote: the starting cash, shift changes and the night pickup from every stand, signed on screen by both people. 14 days free.',
+        'pill': 'Fireworks stands', 'eyebrow': 'New Year&rsquo;s week, cash all day',
+        'kw': 'For fireworks stands &amp; tents',
+        'h1': 'Cash all day at the stand. <span class="mark">Signed at night.</span>',
+        'lead': 'You don&rsquo;t have to record every sale. Record the moments the cash moves between people: the starting cash, the shift change, the night pickup. <strong>Both people sign on a phone</strong>, so on the busiest week of the year you always know who has the cash, at every stand.',
+        'tool': {'type': 'report', 'btn': 'Open the free cash sheet', 'h2': 'Close the night at each stand',
+                 'p': 'The free end-of-day cash sheet from my email: the opening cash, what came in and what went out, and the count at close. It works out the difference and prints with &ldquo;Prepared by&rdquo; and &ldquo;Verified by&rdquo; lines. One sheet per stand, no sign-up.',
+                 'attrs': {'data-title': 'Stand Cash Report', 'data-ph-biz': 'e.g. Boomtown Fireworks', 'data-ph-box': 'e.g. Stand 2, Route 9',
+                           'data-ph-by': 'e.g. Jake (evening shift)', 'data-ph-in': 'e.g. Cash sales', 'data-ph-out': 'e.g. Ice and bags',
+                           'data-ph-notes': 'e.g. Counted twice, pickup at 11 pm',
+                           'data-upsell-title': 'Running more than one stand?',
+                           'data-upsell-text': 'SpendNote gives every stand its own cash box with a running balance, and records the starting cash, shift changes and the night pickup, each signed on screen by both people.'}},
+        'chips': [('fa-signature', 'Night pickup, signed', 'by the stand and by you'), ('fa-store', 'A cash box per stand', 'each with its own balance'), ('fa-right-left', 'Shift change', 'counted and signed over')],
+        'talk': {'them': ('Stand lead, at 11 pm', '&ldquo;Here&rsquo;s tonight&rsquo;s cash: $3,860.&rdquo;'),
+                 'you': ('You, the next morning', '&ldquo;The afternoon shift counted $3,940&hellip;&rdquo;'),
+                 'q': 'Who had the $80, and when?',
+                 'h3': 'Every handoff has the amount and two signatures.',
+                 'p': 'The afternoon shift hands over to the evening shift, the evening shift hands over to you. Each handoff is one receipt with the amount and the time, so a difference points to one step, not to everyone.',
+                 'rows': [('From', 'Stand 2, evening shift (Jake)'), ('To', 'Owner pickup'), ('Amount', '$3,860.00'), ('Date', 'Dec 30, 11:05 pm')],
+                 'sig': 'Both signed on screen'},
+        'trail': {'h2': 'From the cash box to your pocket, every handoff signed.', 'p': 'You don&rsquo;t log every sale. You log the moments the cash changes hands.',
+                  'steps': [('fa-box-open', 'Starting cash', 'You hand each stand its float in the morning. The stand lead signs.', 'Signed'),
+                            ('fa-fire', 'Selling all day', 'Sales go in the box as usual. SpendNote doesn&rsquo;t replace your register.', 'No extra work'),
+                            ('fa-right-left', 'Shift change', 'Counted and handed to the next shift, both sign.', 'Signed'),
+                            ('fa-moon', 'Night pickup', 'The stand hands the day&rsquo;s cash to you. Both sign on screen.', 'Signed')]},
+        'gallery': [('new', 'Record the handoff', 'Stand, amount and who hands it to whom, in a few taps.'),
+                    ('sign', 'Both people sign', 'With a finger, at the stand. A saved signature can&rsquo;t be changed.'),
+                    ('report', 'Close each stand', 'Opening, cash in, cash out and the expected closing balance for the day.')],
+        'tiles': [('fa-store', 't-green', 'A cash box per stand', 'Each stand or tent has its own running balance, so you know what each one should be holding.'),
+                  ('fa-calendar-day', 't-blue', 'Daily cash report', 'Opening balance, cash in, cash out and the expected closing balance, stand by stand.'),
+                  ('fa-users', 't-orange', 'Stand leads, their own login', 'On Pro, each stand lead records handoffs on their own phone; you see them all.'),
+                  ('fa-magnifying-glass', 't-violet', 'Find any night', 'Search by stand, amount, date or name when the numbers don&rsquo;t add up.'),
+                  ('fa-file-csv', 't-pink', 'CSV export', 'The whole season in one file for whoever does your books.'),
+                  ('fa-mobile-screen', 't-green', 'Works on any phone', 'In the browser, nothing to install for your seasonal staff. There&rsquo;s an Android app too.')],
+        'fit': {'pick': 'pro',
+                'standard': ('One or two stands, and you do the pickups yourself', ['2 cash boxes, one per stand', '1 user; stand leads sign on your phone']),
+                'pro': ('Three or more stands, or stand leads who record their own handoffs', [])},
+        'faq': [('Do I have to record every sale?', 'No. SpendNote isn&rsquo;t a register. You record the cash that moves between people: the starting cash, shift changes, the night pickup and anything paid out of the box.'),
+                ('Do my seasonal workers need an account?', 'No. They sign with a finger on your phone when the cash changes hands. On Pro, stand leads can also get their own login to record handoffs themselves.'),
+                ('Is this for sales tax or permits?', 'No. SpendNote documents cash handoffs. It isn&rsquo;t accounting software and doesn&rsquo;t keep tax or permit records.'),
+                ('Can I start right before the season?', 'Yes. Setup takes a few minutes: add a cash box per stand and you&rsquo;re ready. If you start a few days before you open, the 14 free days cover the whole New Year week.')],
+        'founder': 'I wrote to you because New Year&rsquo;s week is when a stand takes in the most cash in the fewest days, often with seasonal help, and the night count is where questions start.',
+        'final': ('Know who has the cash, every night of the season.', 'Start a few days before you open, and the 14 free days cover the whole New Year week.'),
+    },
+    {
+        'slug': 'multi-location', 'utm': 'multi', 'hero_back': 'report',
+        'title': 'SpendNote for Businesses with More Than One Location: Every Cash Handoff, Signed',
+        'desc': 'The free end-of-day cash sheet from our email, plus SpendNote: a cash box per location, every handoff from the drawer to the bank run signed on screen, every balance on one screen. 14 days free.',
+        'pill': 'More than one location', 'eyebrow': 'For owners who can&rsquo;t be everywhere',
+        'kw': 'For owners with two or more locations',
+        'h1': 'You can&rsquo;t be at every location. <span class="mark">The record is.</span>',
+        'lead': 'Your register knows the sales. It doesn&rsquo;t know who took the deposit bag to the bank, what went out of the drawer for change and supplies, or what the manager handed over at close. SpendNote gives <strong>each location its own cash box</strong>: every handoff is recorded on a phone, both people sign on screen, and you see every balance from wherever you are.',
+        'tool': {'type': 'report', 'btn': 'Open the free cash sheet', 'h2': 'Close the day at each location',
+                 'p': 'The free end-of-day cash sheet from my email: the opening cash, what came in and what went out, and the count at close. It works out the difference and prints with &ldquo;Prepared by&rdquo; and &ldquo;Verified by&rdquo; lines. One sheet per location, no sign-up.',
+                 'attrs': {'data-title': 'Daily Cash Report', 'data-ph-biz': 'e.g. Bean & Leaf, Elm St.', 'data-ph-box': 'e.g. Front register',
+                           'data-ph-by': 'e.g. Ana (store manager)', 'data-ph-in': 'e.g. Cash sales', 'data-ph-out': 'e.g. Change run, cleaning supplies',
+                           'data-ph-notes': 'e.g. Deposit bag #214 to the bank',
+                           'data-upsell-title': 'Doing this at every location?',
+                           'data-upsell-text': 'SpendNote gives every location its own cash box, records each handoff with both signatures, and shows you every balance on one screen.'}},
+        'chips': [('fa-store', 'A cash box per location', 'each with its own balance'), ('fa-building-columns', 'Drawer to bank', 'every handoff signed'), ('fa-eye', 'Every balance', 'on one screen, anywhere')],
+        'talk': {'them': ('Store manager', '&ldquo;I put $1,200 in the deposit bag Friday night.&rdquo;'),
+                 'you': ('You, on Monday', '&ldquo;The bank shows $1,150&hellip;&rdquo;'),
+                 'q': 'Was it the count, the bag, or the bank run?',
+                 'h3': 'Every step from the drawer to the bank, signed.',
+                 'p': 'The count at close, the handoff to whoever makes the bank run, and the deposit itself: each one a receipt with the amount, the time and both signatures.',
+                 'rows': [('From', 'Elm St. store (Ana R.)'), ('To', 'Bank run (Marco D.)'), ('Amount', '$1,200.00'), ('For', 'Deposit bag #214, Fri close')],
+                 'sig': 'Both signed on screen'},
+        'trail': {'h2': 'Every dollar that leaves the drawer, on record.', 'p': 'Your register keeps the sales. SpendNote keeps the cash that moves between people.',
+                  'steps': [('fa-cart-shopping', 'Paid out', 'Change runs, supplies, a staff payout: each one a receipt from that location&rsquo;s cash box.', 'Signed'),
+                            ('fa-calculator', 'Close the day', 'The daily cash report shows what the drawer should hold.', 'Report'),
+                            ('fa-building-columns', 'Bank run or pickup', 'The manager hands the cash over; both sign on screen.', 'Signed'),
+                            ('fa-eye', 'You see it all', 'Every location&rsquo;s balance on one screen, wherever you are.', 'Live balance')]},
+        'gallery': [('new', 'Record the handoff', 'Location, amount and who hands it to whom, in a few taps.'),
+                    ('sign', 'Both people sign', 'With a finger, at the handoff. A saved signature can&rsquo;t be changed.'),
+                    ('report', 'Close each location', 'Opening, cash in, cash out and the expected closing balance for the day.')],
+        'tiles': [('fa-store', 't-green', 'A cash box per location', 'Each location has its own running balance. Pro has unlimited cash boxes.'),
+                  ('fa-users', 't-blue', 'Managers, their own login', 'On Pro, each manager records handoffs on their own phone, with role-based permissions.'),
+                  ('fa-calendar-day', 't-orange', 'Daily cash report', 'Opening balance, cash in, cash out and the expected closing balance for every location.'),
+                  ('fa-magnifying-glass', 't-violet', 'Find any handoff', 'Search by location, amount, date or name when a number looks wrong.'),
+                  ('fa-cash-register', 't-pink', 'Works next to your register', 'SpendNote doesn&rsquo;t replace your POS. It records the cash that leaves the drawer.'),
+                  ('fa-file-csv', 't-green', 'CSV export', 'Every location&rsquo;s cash in one file for your bookkeeper.')],
+        'fit': {'pick': 'pro',
+                'standard': ('Two locations, and you do the pickups yourself', ['2 cash boxes, one per location', '1 user']),
+                'pro': ('Three or more locations, or managers who record their own handoffs', [])},
+        'faq': [('Does it replace our POS or register?', 'No. Your register keeps the sales. SpendNote records the cash that moves between people: paid-outs, the count at close, bank runs and pickups.'),
+                ('Do my managers need an account?', 'On Pro, yes: 3 users are included, each with their own login, and more are $5/month each on monthly billing. On Standard, one person uses the account and others sign on that phone.'),
+                ('Our techs collect cash in the field. Does it fit?', 'Yes. The tech records the payment on a phone and the customer signs on screen; the cash handed in at the office is a signed handoff too. On Pro, each tech can have their own login.'),
+                ('Is this accounting software?', 'No. SpendNote documents cash handoffs. It doesn&rsquo;t do bookkeeping, payroll or taxes, but you can export everything to CSV for whoever does.')],
+        'founder': 'I wrote to you because when a business has more than one location, the owner is rarely the one counting the cash, and the gap between the register and the bank is where questions start.',
+        'final': ('See every location&rsquo;s cash, without driving there.', 'Set up in a few minutes: one cash box per location, and your managers are ready.'),
+    },
 ]
 
 
@@ -402,14 +496,24 @@ def attrs(d):
     return ' '.join('%s="%s"' % (k, html.escape(v, quote=True)) for k, v in d.items())
 
 
+TOOLS = {
+    'receipt': {'id': 'freeReceipt', 'js': '/assets/js/free-receipt.js?v=4', 'css': [], 'name': 'receipt maker'},
+    'count': {'id': 'freeCashCount', 'js': '/assets/js/free-cash-count.js?v=2',
+              'css': ['/assets/css/free-cash-report.css?v=1', '/assets/css/free-cash-count.css?v=1'], 'name': 'count sheet'},
+    'report': {'id': 'freeCashReport', 'js': '/assets/js/free-cash-report.js?v=2',
+               'css': ['/assets/css/free-cash-report.css?v=1'], 'name': 'end-of-day cash sheet', 'nav': 'cash sheet'},
+}
+
+
 def page(s):
     tool = s['tool']
-    is_count = tool['type'] == 'count'
-    tool_css = ('<link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">\n'
-                + ('    <link rel="stylesheet" href="/assets/css/free-cash-report.css?v=1">\n    <link rel="stylesheet" href="/assets/css/free-cash-count.css?v=1">\n' if is_count else ''))
-    tool_js = '/assets/js/free-cash-count.js?v=2' if is_count else '/assets/js/free-receipt.js?v=4'
-    tool_div = ('<div id="freeCashCount" %s></div>' if is_count else '<div id="freeReceipt" %s></div>') % attrs(tool['attrs'])
-    noscript = 'the free count sheet' if is_count else 'the free receipt maker'
+    t_def = TOOLS[tool['type']]
+    tool_css = '<link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">\n' + ''.join(
+        '    <link rel="stylesheet" href="%s">\n' % c for c in t_def['css'])
+    tool_js = t_def['js']
+    tool_div = '<div id="%s" %s></div>' % (t_def['id'], attrs(tool['attrs']))
+    tool_name = t_def['name']
+    noscript = 'the free ' + tool_name
     lp = 'for-' + s['utm']
 
     chips = '\n'.join(
@@ -486,7 +590,7 @@ def page(s):
             <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="landingNavLinks">
-            <li><a href="#tool">Free {'count sheet' if is_count else 'receipt maker'}</a></li>
+            <li><a href="#tool">Free {t_def.get('nav', tool_name)}</a></li>
             <li><a href="#how">How it works</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="/spendnote-login" class="btn btn-secondary">Log in</a></li>
@@ -539,7 +643,7 @@ def page(s):
         </div>
 
         <div class="for-stage">
-            <div class="ph ph-back"><img src="{PHONES['pdf'][0]}" alt="{PHONES['pdf'][1]}" width="560" height="1091" decoding="async"></div>
+            <div class="ph ph-back"><img src="{PHONES[s.get('hero_back', 'pdf')][0]}" alt="{PHONES[s.get('hero_back', 'pdf')][1]}" width="560" height="1091" decoding="async"></div>
             <div class="ph ph-front"><img src="{PHONES['sign'][0]}" alt="{PHONES['sign'][1]}" width="560" height="1091" fetchpriority="high" decoding="async"></div>
 {chips}
         </div>
@@ -688,7 +792,7 @@ def page(s):
             <div class="founder-av" aria-hidden="true">S</div>
             <div>
                 <p>Hi, I&rsquo;m Sild. I build SpendNote at Sildsys, a small software company. {s['founder']}</p>
-                <p>Use the free {'count sheet' if is_count else 'receipt maker'} as often as you like. If you&rsquo;d rather have every handoff signed on a phone and saved, try SpendNote free for 14 days, no credit card. And if something is missing for the way you work, just reply to my email. I read every one.</p>
+                <p>Use the free {tool_name} as often as you like. If you&rsquo;d rather have every handoff signed on a phone and saved, try SpendNote free for 14 days, no credit card. And if something is missing for the way you work, just reply to my email. I read every one.</p>
                 <p class="sign">Sild</p>
                 <span class="role">Founder, SpendNote</span>
             </div>
