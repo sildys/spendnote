@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="/assets/js/twa-guard.js?v=20261201-twa"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <title>SpendNote for Junk Removal & Pest Control: Cash Your Techs Collect, Signed on Site</title>
+    <meta name="description" content="The free receipt maker from our email, plus SpendNote: the tech writes the receipt on a phone, the customer signs on screen, and the cash handed in at the office is signed for too. 14 days free.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+
+    <script src="/assets/js/consent.js?v=20261201-twa"></script>
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/assets/css/main.css?v=20261107-footer">
+    <link rel="stylesheet" href="/assets/css/lp.css?v=19">
+    <link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">
+    <link rel="stylesheet" href="/assets/css/for.css?v=1">
+</head>
+<body data-lp="for-field">
+
+<nav class="site-nav">
+    <div class="nav-container">
+        <a href="/" class="logo">
+            <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+            <span>SpendNote</span>
+        </a>
+        <button class="nav-hamburger" id="landingNavHamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="landingNavLinks">
+            <li><a href="#tool">Free receipt maker</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/spendnote-login" class="btn btn-secondary">Log in</a></li>
+            <li><a href="/spendnote-signup" class="btn btn-primary" data-cta="nav">Start free trial</a></li>
+        </ul>
+    </div>
+</nav>
+<script>
+(function() {
+    var btn = document.getElementById('landingNavHamburger');
+    var links = document.getElementById('landingNavLinks');
+    if (!btn || !links) return;
+    function close() {
+        links.classList.remove('nav-open');
+        btn.classList.remove('nav-hamburger--open');
+        btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isOpen = links.classList.toggle('nav-open');
+        btn.classList.toggle('nav-hamburger--open', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.site-nav') && links.classList.contains('nav-open')) close();
+    });
+    links.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', close); });
+})();
+</script>
+
+<main>
+<section class="hero for-hero">
+    <div class="wrap">
+        <div>
+            <div class="eyebrow"><span class="pill">Junk removal &amp; pest control</span> Techs who collect cash on site</div>
+            <h1>
+                <span class="kw">For junk removal &amp; pest control companies</span>
+                Your techs take the cash. <span class="mark">You see it.</span>
+            </h1>
+            <p class="hero-lead">When a customer pays the crew in cash, the tech writes the receipt on their phone and <strong>the customer signs on screen</strong>. The payment shows up in your account right away, and the cash handed in at the end of the day is signed for too. Tech logins are on the Pro plan.</p>
+            <div class="hero-cta">
+                <a href="#tool" class="btn btn-go btn-big" data-cta="hero-tool">Open the free receipt maker <i class="fas fa-arrow-down"></i></a>
+                <a href="/spendnote-signup" class="btn btn-ghost btn-big" data-cta="hero">Start the 14-day free trial</a>
+            </div>
+            <div class="micro">
+                <span><i class="fas fa-check-circle"></i> Free tool, no sign-up</span>
+                <span><i class="fas fa-check-circle"></i> 14 days free</span>
+                <span><i class="fas fa-check-circle"></i> No credit card</span>
+            </div>
+        </div>
+
+        <div class="for-stage">
+            <div class="ph ph-back"><img src="/assets/images/for/phone-signed-pdf.webp" alt="SpendNote on a phone: signed PDF cash receipt showing who handed over the cash, who received it and when each person signed" width="560" height="1091" decoding="async"></div>
+            <div class="ph ph-front"><img src="/assets/images/for/phone-sign-on-screen.webp" alt="SpendNote on a phone: the person receiving the cash signs with a finger on screen" width="560" height="1091" fetchpriority="high" decoding="async"></div>
+            <div class="chip chip-1"><span class="ic"><i class="fas fa-signature"></i></span><span>Customer signs<small>on the tech&rsquo;s phone</small></span></div>
+            <div class="chip chip-2"><span class="ic"><i class="fas fa-truck"></i></span><span>A cash box per truck<small>or per branch</small></span></div>
+            <div class="chip chip-3"><span class="ic"><i class="fas fa-right-left"></i></span><span>Cash handed in<small>signed at the office</small></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="fr-sec for-tool" id="tool">
+    <div class="wrap">
+        <div class="fr-head">
+            <span class="kicker"><i class="fas fa-envelope-open-text"></i> From my email &middot; free, no sign-up</span>
+            <h2>Write a job receipt right now</h2>
+            <p>The free receipt maker from my email: fill it in on a phone or computer, print two copies on one page so the customer and the tech both sign (&ldquo;Paid by&rdquo; and &ldquo;Received by&rdquo;), or save it as a PDF. No sign-up.</p>
+        </div>
+        <div id="freeReceipt" data-title="Cash Payment Receipt" data-ph-from="e.g. Linda Harris" data-ph-to="e.g. Haul Pros, North branch" data-ph-for="e.g. Garage cleanout, 2 loads" data-upsell-title="Crews collecting cash every day?" data-upsell-text="SpendNote saves every receipt with the customer’s signature, keeps a cash box per truck or branch, and records the cash each tech hands in."></div>
+        <noscript><p style="text-align:center">Turn on JavaScript to use the free receipt maker.</p></noscript>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Sound familiar?</span>
+            <h2>Cash is quick. Proving it later isn&rsquo;t.</h2>
+        </div>
+        <div class="talk">
+            <div class="talk-thread rv">
+                <div class="bubble bubble-them"><small>Customer</small>&ldquo;I paid your guy $400 in cash for the cleanout.&rdquo;</div>
+                <div class="bubble bubble-you"><small>Office</small>&ldquo;The crew handed in $350&hellip;&rdquo;</div>
+                <div class="bubble bubble-q">A different price on site, or cash that never made it back?</div>
+            </div>
+            <div class="talk-fix rv">
+                <span class="kicker">With SpendNote</span>
+                <h3>The receipt was signed on site.</h3>
+                <p>The tech writes the receipt when the customer pays, the customer signs, and the payment shows up in your account right away. What the tech hands in at night is a signed handoff too.</p>
+                <div class="rcpt">
+                        <div class="rcpt-row"><span>Received from</span><b>Linda Harris</b></div>
+                        <div class="rcpt-row"><span>For</span><b>Garage cleanout, 2 loads</b></div>
+                        <div class="rcpt-row"><span>Amount</span><b>$400.00</b></div>
+                        <div class="rcpt-row"><span>Received by</span><b>Truck 3, Dave</b></div>
+                    <div class="rcpt-sig"><i class="fas fa-signature"></i> Customer signed on screen</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="how">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">How it works</span>
+            <h2>From the customer to the office, on record.</h2>
+            <p>Cash on a job never travels without a receipt.</p>
+        </div>
+        <div class="trail">
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-house"></i></div><h3>On site</h3><p>The customer pays the tech in cash.</p><span class="trail-badge"><i class="fas fa-check"></i> Signed</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-mobile-screen"></i></div><h3>Receipt on the phone</h3><p>The tech writes it; the customer signs on screen.</p><span class="trail-badge"><i class="fas fa-check"></i> Signed</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-eye"></i></div><h3>You see it</h3><p>The payment shows up in your account right away (Pro).</p><span class="trail-badge"><i class="fas fa-check"></i> Live balance</span></div>
+            <div class="trail-step rv"><div class="trail-ic"><i class="fas fa-building"></i></div><h3>Cash handed in</h3><p>At the end of the day the tech hands the cash to the office; both sign.</p><span class="trail-badge"><i class="fas fa-check"></i> Signed</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">On your phone</span>
+            <h2>Record it, sign it, done.</h2>
+            <p>Real SpendNote screens. It works in the browser on any phone, tablet or computer, and there&rsquo;s an Android app.</p>
+        </div>
+        <div class="phones">
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-new-transaction.webp" alt="SpendNote on a phone: the new transaction screen with cash in or out, cash box and contact name" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>Record the payment</strong><span>Customer, amount and the job, in a few taps.</span></figcaption></figure>
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-sign-on-screen.webp" alt="SpendNote on a phone: the person receiving the cash signs with a finger on screen" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>The customer signs</strong><span>With a finger, on site. A saved signature can&rsquo;t be changed.</span></figcaption></figure>
+            <figure class="pg rv"><div class="ph"><img src="/assets/images/for/phone-signed-pdf.webp" alt="SpendNote on a phone: signed PDF cash receipt showing who handed over the cash, who received it and when each person signed" width="560" height="1091" loading="lazy" decoding="async"></div><figcaption><strong>Their copy</strong><span>A PDF that shows who paid, who received, and when each one signed.</span></figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt">
+    <div class="wrap show">
+        <div class="rv">
+            <span class="kicker">17-second demo</span>
+            <h2>See the whole thing once.</h2>
+            <p>From the cash box to a new entry, signing on screen, and the signed receipt with your logo.</p>
+            <ul class="ticks">
+                <li><i class="fas fa-check-circle"></i> Sign on screen at the handoff, or print and sign on paper</li>
+                <li><i class="fas fa-check-circle"></i> Every receipt numbered and saved</li>
+                <li><i class="fas fa-check-circle"></i> A running balance for every cash box</li>
+            </ul>
+            <a href="/spendnote-signup" class="btn btn-go" data-cta="demo">Try it free for 14 days <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="lp-clip rv"><video class="lp-video" muted loop playsinline preload="none" width="1152" height="720" poster="/assets/video/spendnote-hero-poster.jpg" data-src="/assets/video/spendnote-hero.mp4" aria-label="SpendNote in 17 seconds: a shared cash box, a new transaction, signing on screen and a signed cash receipt with your logo"></video></div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">What you get</span>
+            <h2>Made for the cash you actually handle.</h2>
+        </div>
+        <div class="bento">
+            <div class="tile rv"><div class="ti t-green"><i class="fas fa-truck"></i></div><h3>A cash box per truck</h3><p>Or per branch. Each has its own running balance, so you know who&rsquo;s holding what.</p></div>
+            <div class="tile rv"><div class="ti t-blue"><i class="fas fa-users"></i></div><h3>Tech logins</h3><p>On Pro, techs record payments on their own phones, with role-based permissions; you see them all.</p></div>
+            <div class="tile rv"><div class="ti t-orange"><i class="fas fa-magnifying-glass"></i></div><h3>Paid or not?</h3><p>Search by customer, amount or date across every truck.</p></div>
+            <div class="tile rv"><div class="ti t-violet"><i class="fas fa-calendar-day"></i></div><h3>Daily cash report</h3><p>Opening balance, cash in, cash out and the expected closing balance.</p></div>
+            <div class="tile rv"><div class="ti t-pink"><i class="fas fa-file-csv"></i></div><h3>CSV export</h3><p>Every cash payment in one file for your bookkeeper.</p></div>
+            <div class="tile rv"><div class="ti t-green"><i class="fas fa-image"></i></div><h3>Your logo on receipts</h3><p>Customers get a receipt with your company name and logo.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt" id="pricing">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Pricing</span>
+            <h2>Try everything. Pay nothing for 14 days.</h2>
+            <p>No credit card to start. After the trial, pick the plan that fits, or just walk away.</p>
+        </div>
+        <div class="price-card rv">
+            <div class="price-free">
+                <div>Free trial</div>
+                <div class="big">$0</div>
+                <p>14 days, every feature.<br>No credit card needed.</p>
+                <a href="/spendnote-signup" class="btn btn-white" data-cta="pricing">Start free <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="price-after">
+                <h3>Then, if it helps</h3>
+                <div class="big">$19 <small>/ month</small></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited receipts</li>
+                    <li><i class="fas fa-check"></i> On-screen signing, both sides</li>
+                    <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
+                    <li><i class="fas fa-check"></i> Daily cash report</li>
+                </ul>
+                <div class="note">Or $15.83/month billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
+            </div>
+        </div>
+        <div class="fit">
+            <div class="fit-card rv"><h3>Standard <span>$19/month, or $15.83/month billed yearly</span></h3><p class="fit-who">One crew, and you collect the cash yourself</p><ul><li><i class="fas fa-check"></i> 2 cash boxes</li><li><i class="fas fa-check"></i> 1 user</li><li><i class="fas fa-check"></i> Unlimited receipts</li><li><i class="fas fa-check"></i> On-screen signing, both sides</li><li><i class="fas fa-check"></i> Print two copies or download the signed PDF</li><li><i class="fas fa-check"></i> Daily cash report and CSV export</li><li><i class="fas fa-check"></i> Your logo on every receipt</li></ul></div>
+            <div class="fit-card fit-pick rv"><h3>Pro <span>$29/month, or $24.17/month billed yearly</span></h3><p class="fit-who">Several trucks or branches with techs who take cash</p><ul><li><i class="fas fa-check"></i> 3 users included, each with their own login</li><li><i class="fas fa-check"></i> Unlimited cash boxes</li><li><i class="fas fa-check"></i> Email receipts directly, signed PDF attached</li><li><i class="fas fa-check"></i> Role-based permissions</li><li><i class="fas fa-check"></i> Everything in Standard</li></ul></div>
+        </div>
+    </div>
+</section>
+
+<section class="sec">
+    <div class="wrap">
+        <div class="sec-head rv">
+            <span class="kicker">Questions</span>
+            <h2>Quick answers.</h2>
+        </div>
+        <div class="faq">
+            <details>
+                <summary>Can my techs use it on their own phones?</summary>
+                <p>Yes, on Pro: 3 users are included, each with their own login, and more users are $5/month each on monthly billing.</p>
+            </details>
+            <details>
+                <summary>Does the customer need an account?</summary>
+                <p>No. They sign with a finger on the tech&rsquo;s phone. Only your team needs SpendNote accounts.</p>
+            </details>
+            <details>
+                <summary>What if the customer isn&rsquo;t there to sign?</summary>
+                <p>Write the receipt when the cash is picked up. The customer&rsquo;s signature can be skipped, and the tech is on record as the one who received it.</p>
+            </details>
+            <details>
+                <summary>Is this invoicing or dispatch software?</summary>
+                <p>No. SpendNote documents cash that changes hands. It doesn&rsquo;t send invoices, schedule jobs or take card payments.</p>
+            </details>
+            <details>
+                <summary>Does it work on an iPhone?</summary>
+                <p>Yes. SpendNote runs in the browser on any phone, tablet or computer. There is also an Android app.</p>
+            </details>
+            <details>
+                <summary>What happens after the 14 days?</summary>
+                <p>Nothing automatic. We never asked for your card. If SpendNote is useful, pick a plan from $19/month. If not, just walk away.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="sec sec-alt">
+    <div class="wrap">
+        <div class="founder rv">
+            <div class="founder-av" aria-hidden="true">S</div>
+            <div>
+                <p>Hi, I&rsquo;m Sild. I build SpendNote at Sildsys, a small software company. I wrote to you because when techs collect cash on site, the office only sees what comes back at night, and the gap between the two is where questions start.</p>
+                <p>Use the free receipt maker as often as you like. If you&rsquo;d rather have every handoff signed on a phone and saved, try SpendNote free for 14 days, no credit card. And if something is missing for the way you work, just reply to my email. I read every one.</p>
+                <p class="sign">Sild</p>
+                <span class="role">Founder, SpendNote</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="wrap rv">
+        <h2>Know every cash payment your crews take.</h2>
+        <p>Set up in a few minutes: one cash box per truck or branch, and your techs are ready.</p>
+        <a href="/spendnote-signup" class="btn btn-white btn-big" data-cta="final">Start my free trial <i class="fas fa-arrow-right"></i></a>
+        <div class="micro">
+            <span><i class="fas fa-star"></i> 14 days free</span>
+            <span><i class="fas fa-star"></i> No credit card</span>
+            <span><i class="fas fa-star"></i> Cancel anytime</span>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="for-foot">
+    <div class="wrap">
+        <span>&copy; 2026 Sildsys, LLC &middot; SpendNote. Cash handoff documentation only. Not a tax or accounting tool.</span>
+        <nav aria-label="Footer">
+            <a href="/spendnote-pricing">Pricing</a>
+            <a href="/spendnote-faq">FAQ</a>
+            <a href="/spendnote-terms">Terms</a>
+            <a href="/spendnote-privacy">Privacy</a>
+        </nav>
+    </div>
+</footer>
+
+<div class="m-cta" id="mCta"><a href="/spendnote-signup" class="btn btn-go btn-big" data-cta="sticky">Start the 14-day free trial</a></div>
+
+<script src="/assets/js/free-receipt.js?v=4" defer></script>
+<script src="/assets/js/lp.js?v=3" defer></script>
+</body>
+</html>
