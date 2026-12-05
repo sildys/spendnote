@@ -622,7 +622,7 @@ def page(s):
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="/assets/css/main.css?v=20261107-footer">
     <link rel="stylesheet" href="/assets/css/lp.css?v=19">
-    {tool_css}    <link rel="stylesheet" href="/assets/css/for.css?v=1">
+    {tool_css}    <link rel="stylesheet" href="/assets/css/for.css?v=2">
 </head>
 <body data-lp="{lp}">
 
@@ -795,28 +795,20 @@ def page(s):
             <h2>Try everything. Pay nothing for 14 days.</h2>
             <p>No credit card to start. After the trial, pick the plan that fits, or just walk away.</p>
         </div>
-        <div class="price-card rv">
+        <div class="price-card price-solo rv">
             <div class="price-free">
-                <div>Free trial</div>
-                <div class="big">$0</div>
-                <p>14 days, every feature.<br>No credit card needed.</p>
+                <div>
+                    <div>Free trial</div>
+                    <div class="big">$0</div>
+                    <p>14 days, every feature.<br>No credit card needed.</p>
+                </div>
                 <a href="/spendnote-signup" class="btn btn-white" data-cta="pricing">Start free <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="price-after">
-                <h3>Then, if it helps</h3>
-                <div class="big">$19 <small>/ month</small></div>
-                <ul>
-                    <li><i class="fas fa-check"></i> Unlimited receipts</li>
-                    <li><i class="fas fa-check"></i> On-screen signing, both sides</li>
-                    <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
-                    <li><i class="fas fa-check"></i> Daily cash report</li>
-                </ul>
-                <div class="note">Or $15.83/month billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
             </div>
         </div>
         <div class="fit">
             {fit_html}
         </div>
+        <p class="fit-note">Cancel anytime. <a href="/spendnote-pricing">All plans</a></p>
     </div>
 </section>
 

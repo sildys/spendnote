@@ -136,6 +136,11 @@
 .fit-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
 .fit-card li { display: flex; gap: 0.55rem; color: var(--ink-2); font-weight: 600; font-size: 0.95rem; }
 .fit-card li i { color: var(--g); margin-top: 0.25rem; flex: 0 0 auto; }
+.price-card.price-solo { grid-template-columns: 1fr; max-width: 880px; }
+.price-solo .price-free { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.price-solo .price-free p { margin: 0; }
+.fit-note { text-align: center; margin: 1.25rem 0 0; font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+.fit-note a { color: var(--g-dark); font-weight: 700; }
 .fit-card.fit-pick { border-color: #a7f3d0; box-shadow: var(--shadow-md); background: linear-gradient(160deg, #f0fdf8, #fff 60%); }
 
 /* ---------- Founder note ---------- */
