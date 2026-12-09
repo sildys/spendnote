@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/assets/js/twa-guard.js?v=20261201-twa"></script>
+    <meta charset="UTF-8">
+    <script src="/assets/js/consent.js?v=20261201-twa"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <link rel="canonical" href="https://spendnote.app/cash-advance-reconciliation">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spendnote.app/cash-advance-reconciliation">
+    <meta property="og:title" content="Cash Advance Reconciliation: Settlement Sheet You Can Print">
+    <meta property="og:description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <meta property="og:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://spendnote.app/cash-advance-reconciliation">
+    <meta property="twitter:title" content="Cash Advance Reconciliation: Settlement Sheet You Can Print">
+    <meta property="twitter:description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <meta property="twitter:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+    <title>Cash Advance Reconciliation: Settlement Sheet You Can Print</title>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cash Advance Settlement Sheet",
+      "url": "https://spendnote.app/cash-advance-reconciliation",
+      "description": "Fill in the advance, what was spent and the cash handed back. The sheet shows whether it is settled, short or owed to the person who held the cash. Print it or save a PDF. No sign-up.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Advance amount, purchases and cash handed back on one sheet",
+        "Shows settled, not accounted for, or owed to the holder",
+        "Signature lines for the person handing back and the person receiving",
+        "Print or save as PDF from the print window",
+        "Choice of currency",
+        "No sign-up required"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "SpendNote",
+        "url": "https://spendnote.app"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Cash Advance Reconciliation: Settlement Sheet You Can Print",
+      "description": "When you hand someone cash to spend for you, settle it in one sheet: the advance, what was spent, the cash that came back, and both signatures.",
+      "image": [
+        "https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp"
+      ],
+      "datePublished": "2026-12-09T14:00:00+00:00",
+      "dateModified": "2026-12-09T14:00:00+00:00",
+      "author": {
+        "@type": "Organization",
+        "name": "SpendNote"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SpendNote",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://spendnote.app/assets/images/spendnote-logo-horizontal-1024.png"
+        }
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is cash advance reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is either missing cash or money the person paid out of their own pocket."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if they spent more than the advance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then nothing comes back and the result is money owed to the person who held the cash. Write the amount on the sheet, pay it back, and give them a receipt for that payment too, so the advance closes at zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a receipt is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "List the purchase anyway with its amount and a note such as \"receipt lost, confirmed by the producer\". The person who approves it signs the sheet. A missing receipt you agreed on is fine; an amount nobody can explain is what the \"not accounted for\" line is there to show."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who signs when the cash comes back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both people: the one handing the cash back and the one receiving it. Each keeps a copy. That way the person who held the cash can prove they returned it, and you can prove what came back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this an expense report or a tax document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The sheet and SpendNote record the cash that was handed over, what was spent and what came back, with signatures. They are not an expense report in the accounting sense, a tax document or an official accounting record. How the spending is booked, and any tax treatment, is for your accountant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from petty cash reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Petty cash reconciliation checks a cash box that stays in the office and gets topped up. An advance goes with one person for one job, a shoot, an event or a trip, and is closed when that job is done."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the person holding the cash log purchases from their own phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on the Pro plan, which includes 3 users. They log each purchase as they go, and you see the balance of their cash box from wherever you are."
+          }
+        }
+      ]
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261107-footer">
+    <style>
+        body { background: var(--bg); min-height: 100vh; }
+        .seo-content { max-width: 700px; margin: 0 auto; padding: 2.5rem var(--page-gutter); }
+        .seo-content h2 { font-size: 1.625rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+        .seo-content h2:first-of-type { margin-top: 0; }
+        .seo-content p { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 1.25rem; color: var(--text-muted); }
+        .seo-content ul { margin: 1.5rem 0; padding-left: 1.5rem; }
+        .seo-content li { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 0.75rem; color: var(--text-muted); }
+        .seo-content strong { color: var(--text); font-weight: 600; }
+        .seo-content a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .seo-content a:hover { text-decoration: underline; }
+        .use-case-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; }
+        .use-case-box h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text); }
+        .use-case-box p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+        .receipt-showcase { margin: 2rem 0 2.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+        .receipt-showcase img { display: block; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1); }
+        .receipt-showcase figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+        .settle-formula { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin: 1.5rem 0; font-weight: 700; color: var(--text); text-align: center; font-size: 1.05rem; }
+        .ex-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.98rem; }
+        .ex-table th, .ex-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; color: var(--text-muted); }
+        .ex-table th { color: var(--text); font-weight: 700; }
+        .ex-table td.num, .ex-table th.num { text-align: right; white-space: nowrap; }
+        .ex-table tr.total td { font-weight: 800; color: var(--text); border-top: 2px solid var(--text); }
+        .top-disclaimer { background: #fffbeb; border: 2px solid #f59e0b; border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin: 0 0 2rem 0; }
+        .top-disclaimer h3 { margin: 0 0 .5rem 0; font-size: 1rem; font-weight: 800; color: #78350f; display: flex; align-items: center; gap: 8px; }
+        .top-disclaimer h3 i { color: #f59e0b; }
+        .top-disclaimer p { font-size: .95rem; line-height: 1.65; color: #92400e; margin: 0; }
+        .top-disclaimer strong { color: #78350f; }
+        .cta-box { background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-radius: var(--radius-xl); padding: 2rem; text-align: center; margin: 2.5rem 0; color: white; }
+        .cta-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.75rem; color: white; }
+        .cta-box p { font-size: 1rem; margin-bottom: 1.25rem; opacity: 0.95; color: white; }
+        .cta-box .btn { background: white; color: var(--primary); font-weight: 700; padding: 0.875rem 2rem; font-size: 1rem; border-radius: var(--radius-lg); border: none; cursor: pointer; transition: all 0.2s; display: inline-block; text-decoration: none; }
+        .cta-box .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+        .disclaimer-box { background: #fffbeb; border: 1px solid #f59e0b; border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin: 2rem 0; }
+        .disclaimer-box p { font-size: 0.95rem; line-height: 1.6; color: #92400e; margin: 0; }
+        .disclaimer-box strong { color: #78350f; }
+        .faq-section { margin-top: 2.5rem; }
+        .faq-section h2 { margin-bottom: 1.5rem; }
+        .faq-item { margin-bottom: 1.5rem; }
+        .faq-item h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+        .faq-item p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+        .as-r-who { margin: 0 0 0.7rem; }
+        @media (max-width: 768px) {
+            .seo-content { padding: 2rem var(--page-gutter); }
+            .cta-box { padding: 1.75rem 1.25rem; }
+        }
+        @media (max-width: 480px) {
+            .seo-content { padding: 1.5rem 1rem; }
+            .cta-box { padding: 1.25rem 1rem; }
+            .cta-box .btn { width: 100%; text-align: center; }
+            .ex-table { font-size: 0.9rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/css/lp.css?v=19">
+    <link rel="stylesheet" href="/assets/css/seo-lp.css?v=1">
+    <link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">
+    <link rel="stylesheet" href="/assets/css/free-cash-report.css?v=1">
+</head>
+<body class="seo-x" data-lp="seo-cash-advance-reconciliation">
+
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+                <span>SpendNote</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/spendnote-pricing">Pricing</a></li>
+                <li><a href="/spendnote-faq">FAQ</a></li>
+                <li><a href="/spendnote-login" class="btn btn-secondary">Log in</a></li>
+                <li><a href="/spendnote-signup" class="btn btn-primary">Sign up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <h1>Cash Advance Reconciliation: What Was Spent, What Came Back</h1>
+            <p class="hero-lead">You hand someone cash for a shoot, an event or a day of errands. They spend some of it and bring back the rest. Fill in the sheet below and you see in seconds whether it adds up. Then you both sign.</p>
+            <div class="hero-cta">
+                <a href="#maker" class="btn btn-go btn-big" data-cta="hero-maker">Settle an advance now <i class="fas fa-arrow-down"></i></a>
+                <a href="/spendnote-signup" class="btn btn-ghost btn-big" data-cta="hero">Try SpendNote free</a>
+            </div>
+            <div class="micro">
+                <span><i class="fas fa-check-circle"></i> Free sheet, no sign-up</span>
+                <span><i class="fas fa-check-circle"></i> No spreadsheet</span>
+                <span><i class="fas fa-check-circle"></i> Works on your phone</span>
+            </div>
+        </div>
+        <div class="seo-visual">
+            <figure class="seo-shot">
+                <img src="assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp" alt="Signed cash receipt in two copies, one for each side of the handoff" fetchpriority="high">
+                <figcaption>When the leftover cash comes back, both sides sign and keep a copy.</figcaption>
+            </figure>
+            <div class="seo-chip seo-chip-1"><span class="ic"><i class="fas fa-scale-balanced"></i></span><span>Settled or not<small>the sheet does the math</small></span></div>
+            <div class="seo-chip seo-chip-2"><span class="ic"><i class="fas fa-gift"></i></span><span>Free settlement sheet<small>right below, no sign-up</small></span></div>
+        </div>
+    </div>
+</section>
+<section class="fr-sec" id="maker">
+    <div class="wrap">
+        <div class="fr-head">
+            <span class="kicker">Free tool &middot; no sign-up</span>
+            <h2>Settle a cash advance right now</h2>
+            <p>Enter the advance, list what was spent, and type in the cash that came back. Print it for both signatures or save it as a PDF.</p>
+        </div>
+        <div id="freeAdvanceSettlement"></div>
+        <noscript><p style="text-align:center">Turn on JavaScript to use the settlement sheet.</p></noscript>
+    </div>
+</section>
+
+    <div class="seo-content">
+
+        <div class="top-disclaimer">
+            <h3><i class="fas fa-triangle-exclamation"></i> Read this first: what SpendNote does and does not do</h3>
+            <p>SpendNote records <strong>cash handed over, what was spent and what came back</strong>, with signatures from both sides. It is <strong>not an expense report system, not accounting software and not a tax tool.</strong> How the spending is booked, and any tax question about it, is for your accountant.</p>
+        </div>
+
+        <h2>What Is Cash Advance Reconciliation?</h2>
+
+        <p><strong>Cash advance reconciliation means checking that money you handed out is fully accounted for: every dollar was either spent, with a receipt or a note, or came back as cash.</strong> When the numbers meet, the advance is settled and nobody owes anyone anything.</p>
+
+        <div class="settle-formula">Advance &minus; what was spent &minus; cash handed back = 0</div>
+
+        <p>If the result is more than zero, some cash is not accounted for. If it is less than zero, the person who held the cash paid the difference out of their own pocket, and you owe it to them.</p>
+
+        <h2>Example: A $1,000 Float for a Shoot Day</h2>
+
+        <p>The line producer gives the production assistant $1,000 in the morning for props, food and parking. At wrap, the assistant hands over the receipts and the leftover cash:</p>
+
+        <table class="ex-table">
+            <thead>
+                <tr><th>What was spent</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Props, hardware store</td><td class="num">$142.60</td></tr>
+                <tr><td>Craft services, grocery run</td><td class="num">$218.35</td></tr>
+                <tr><td>Parking, two lots</td><td class="num">$64.00</td></tr>
+                <tr><td>Ice and water</td><td class="num">$37.80</td></tr>
+                <tr><td>Gaffer tape and batteries</td><td class="num">$88.75</td></tr>
+                <tr><td>Lunch for 12, taqueria</td><td class="num">$262.00</td></tr>
+                <tr class="total"><td>Total spent</td><td class="num">$813.50</td></tr>
+            </tbody>
+        </table>
+
+        <p>$1,000 minus $813.50 means <strong>$186.50 should come back</strong>. The assistant hands back $186.50, both sign, and the advance is settled.</p>
+
+        <p>If only $176.50 comes back, the sheet shows <strong>$10.00 not accounted for</strong>. Usually that is a taxi with no receipt. Write it on the sheet with a note, and the producer signs off on it. If the day ran over and the assistant spent $1,040, the sheet shows <strong>$40.00 owed to the assistant</strong>, so they get it back instead of quietly absorbing it.</p>
+
+        <h2>Who Hands Out Cash Like This</h2>
+
+        <div class="use-case-box">
+            <h3>Film, Video &amp; Commercial Shoots</h3>
+            <p>A float goes out with a production assistant or the art department every shoot day. Small purchases, many stores, receipts in a pocket. The float is settled at wrap or the next morning, before the next one goes out.</p>
+        </div>
+
+        <div class="use-case-box">
+            <h3>Event Crews</h3>
+            <p>The organizer gives the on-site lead cash for last-minute supplies, ice, tips and parking. After the event, the lead brings back the receipts and what is left, and the next event starts clean.</p>
+        </div>
+
+        <div class="use-case-box">
+            <h3>An Assistant Running Errands for the Owner</h3>
+            <p>The owner hands over $1,400 to set up a staff apartment: a mattress, a clothes rail, cleaning supplies, takeout for the movers. Each purchase is noted as it happens. At the end, the balance shows exactly what should be left.</p>
+        </div>
+
+        <div class="use-case-box">
+            <h3>Job Sites &amp; Field Crews</h3>
+            <p>The crew lead takes cash for materials, fuel or a cash-only supplier. Back at the office, receipts plus leftover cash close the advance.</p>
+        </div>
+
+        <div class="use-case-box">
+            <h3>Trips &amp; Client Visits</h3>
+            <p>Cash for transport, meals and parking on the road. After the trip: receipts, the leftover cash, two signatures.</p>
+        </div>
+
+        <h2>Where Settling an Advance Goes Wrong</h2>
+
+        <ul>
+            <li><strong>&ldquo;I&rsquo;ll bring the change tomorrow.&rdquo;</strong> Tomorrow there is a new advance, and the two blur together. Settle one before the next goes out.</li>
+            <li><strong>Receipts in a pocket, amounts in someone&rsquo;s head.</strong> Writing each purchase down when it happens takes seconds; rebuilding the day from memory at night takes much longer.</li>
+            <li><strong>Nobody signs when the cash comes back.</strong> A week later the person who returned it has nothing to show, and the person who received it isn&rsquo;t sure of the amount.</li>
+            <li><strong>Out-of-pocket spending goes unrecorded.</strong> When the advance runs out and someone pays the rest themselves, write it down, or they end up quietly paying for your shoot.</li>
+        </ul>
+
+        <h2>How It Works in SpendNote</h2>
+
+        <p><strong>Step 1:</strong> Create a cash box for the advance, for example <em>&ldquo;Shoot float, Maria&rdquo;</em>. Log the advance going in. Both of you sign on screen, so the handoff itself is on record.</p>
+        <p><strong>Step 2:</strong> Each purchase is logged as cash out with a short note: <em>Props, hardware store</em>, <em>Lunch for 12</em>. The box keeps a running balance, which is the cash that should still be in hand.</p>
+        <p><strong>Step 3:</strong> When the leftover comes back, log it as cash out of the box, signed by both. The balance goes to zero, and the advance is settled.</p>
+
+        <figure class="receipt-showcase">
+            <img src="assets/images/seo/spendnote-new-transaction-modal-petty-cash-entry.webp" alt="Logging a purchase from a cash advance in SpendNote: amount, note and contact" loading="lazy">
+            <figcaption>Logging a purchase from the advance: amount, a short note, done.</figcaption>
+        </figure>
+
+        <p>On the Pro plan, which includes 3 users, the person holding the cash logs each purchase from their own phone, and you see the balance of their cash box from wherever you are. No end-of-day reconstruction.</p>
+
+        <figure class="receipt-showcase">
+            <img src="assets/images/seo/spendnote-cash-boxes-overview-multiple-funds.webp" alt="Several cash boxes in SpendNote, one per person or float, each with its own balance" loading="lazy">
+            <figcaption>One cash box per float, each with its own balance.</figcaption>
+        </figure>
+
+        <div class="cta-box">
+            <h3>Hand Out the Next Advance with a Signature</h3>
+            <p>The advance, every purchase and the cash that comes back, signed and in one place. 14 days free, no credit card.</p>
+            <a href="/spendnote-signup" class="btn">Sign Your First Cash Handoff</a>
+        </div>
+
+        <div class="disclaimer-box">
+            <p><strong>Important:</strong> The settlement sheet and SpendNote document cash that was handed over, spent and returned. They are not an expense report in the accounting sense, a tax document or an official accounting record. How the spending is booked is your accountant&rsquo;s job.</p>
+        </div>
+
+        <h2>This Is Not an Expense Report or an Accounting Record</h2>
+        <ul>
+            <li><strong>It is:</strong> a signed record of how much cash someone received, what they spent it on, and how much they handed back.</li>
+            <li><strong>It is not:</strong> an expense report system, a payroll tool, a tax document, or a replacement for your bookkeeping.</li>
+        </ul>
+        <p>The sheet settles the cash between two people. Booking the spending, and anything tax-related, happens afterwards with your accountant.</p>
+
+        <h2>Related Pages</h2>
+
+        <p>This page is about <strong>settling cash handed out for spending</strong>. For a different moment in the same story:</p>
+
+        <ul>
+            <li><strong>The moment you hand the advance over</strong> &rarr; <a href="/employee-cash-advance-receipt">employee cash advance receipt</a>.</li>
+            <li><strong>Someone paid with their own money and you pay them back</strong> &rarr; <a href="/office-expense-reimbursement-form">office expense reimbursement form</a>.</li>
+            <li><strong>Checking the office cash box, not a single advance</strong> &rarr; <a href="/petty-cash-reconciliation">petty cash reconciliation</a>.</li>
+            <li><strong>Handing a cash box to another person</strong> &rarr; <a href="/cash-handoff-receipt">cash handover form</a>.</li>
+        </ul>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>What is cash advance reconciliation?</h3>
+                <p>It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is either missing cash or money the person paid out of their own pocket.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What if they spent more than the advance?</h3>
+                <p>Then nothing comes back and the result is money owed to the person who held the cash. Write the amount on the sheet, pay it back, and give them a receipt for that payment too, so the advance closes at zero.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What if a receipt is missing?</h3>
+                <p>List the purchase anyway with its amount and a note such as &ldquo;receipt lost, confirmed by the producer&rdquo;. The person who approves it signs the sheet. A missing receipt you agreed on is fine; an amount nobody can explain is what the &ldquo;not accounted for&rdquo; line is there to show.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Who signs when the cash comes back?</h3>
+                <p>Both people: the one handing the cash back and the one receiving it. Each keeps a copy. That way the person who held the cash can prove they returned it, and you can prove what came back.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Is this an expense report or a tax document?</h3>
+                <p>No. The sheet and SpendNote record the cash that was handed over, what was spent and what came back, with signatures. They are not an expense report in the accounting sense, a tax document or an official accounting record. How the spending is booked, and any tax treatment, is for your accountant.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How is this different from petty cash reconciliation?</h3>
+                <p>Petty cash reconciliation checks a cash box that stays in the office and gets topped up. An advance goes with one person for one job, a shoot, an event or a trip, and is closed when that job is done.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can the person holding the cash log purchases from their own phone?</h3>
+                <p>Yes, on the Pro plan, which includes 3 users. They log each purchase as they go, and you see the balance of their cash box from wherever you are.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem;">Also see: <a href="/employee-cash-advance-receipt">Employee cash advance receipt</a>, <a href="/event-cash-handling">Event cash handling</a>, <a href="/construction-site-petty-cash">Construction site petty cash</a>, <a href="/who-has-the-cash-right-now">Who has the cash right now</a>, <a href="/cash-paid-out-log">Cash paid out log</a>.</p>
+        <p style="text-align: center;">See <a href="/spendnote-pricing">pricing</a> or visit our <a href="/spendnote-faq">FAQ</a> for more info.</p>
+    </div>
+
+<section class="sec sec-alt">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="kicker">Pricing</span>
+            <h2>Try everything. Pay nothing for 14 days.</h2>
+        </div>
+        <div class="price-card">
+            <div class="price-free">
+                <div>Free trial</div>
+                <div class="big">$0</div>
+                <p>14 days, full access.<br>No credit card needed.</p>
+                <a href="/spendnote-signup" class="btn btn-white" data-cta="pricing">Start free <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="price-after">
+                <h3>Then, if you love it</h3>
+                <div class="big">$19 <small>/ month</small></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited receipts, 2 cash boxes</li>
+                    <li><i class="fas fa-check"></i> Sign on screen or on paper</li>
+                    <li><i class="fas fa-check"></i> Your logo on every receipt</li>
+                    <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
+                    <li><i class="fas fa-check"></i> Daily cash report with cash count</li>
+                </ul>
+                <div class="note">Or $15.83/mo billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="wrap">
+        <h2>Every cash handoff, recorded and signed.</h2>
+        <p>Set up in two minutes. First receipt in thirty seconds. Every entry saved and searchable.</p>
+        <a href="/spendnote-signup" class="btn btn-white btn-big" data-cta="final">Start my free trial <i class="fas fa-arrow-right"></i></a>
+        <div class="micro">
+            <span><i class="fas fa-star"></i> 14 days free</span>
+            <span><i class="fas fa-star"></i> No credit card</span>
+            <span><i class="fas fa-star"></i> Cancel anytime</span>
+        </div>
+    </div>
+</section>
+</main>
+    <footer class="app-footer">
+        <div class="app-footer-container">
+            <div class="app-footer-top">
+                <div class="app-footer-brand">
+                    <a href="/" class="app-footer-brand-logo">
+                        <svg width="29" height="29" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+                        <span>SpendNote</span>
+                    </a>
+                    <p class="app-footer-brand-desc">
+                        Complete cash visibility for your team.<br>Instant receipts, full history.
+                    </p>
+                </div>
+                <div class="app-footer-right">
+                    <div class="app-footer-links-simple">
+                        <a href="/#features">Features</a>
+                        <a href="/spendnote-pricing">Pricing</a>
+                        <a href="/spendnote-faq">FAQ</a>
+                        <a href="/spendnote-resources">Resources</a>
+                        <a href="/spendnote-terms">Terms</a>
+                        <a href="/spendnote-privacy">Privacy</a>
+                        <a href="/spendnote-about">About</a>
+                        <a href="https://www.youtube.com/@SpendNote" target="_blank" rel="me noopener">YouTube</a>
+                        <a href="https://play.google.com/store/apps/details?id=app.spendnote" target="_blank" rel="noopener">Android app</a>
+                    </div>
+                    <div class="app-footer-tools"><span class="app-footer-tools-label">Free tools</span><a href="/cash-receipt-template">Cash Receipt</a><a href="/petty-cash-receipt-generator">Petty Cash Receipt</a><a href="/cash-handoff-receipt">Cash Handover Form</a><a href="/daily-cash-report-template">Daily Cash Report</a><a href="/cash-count-sheet-template">Cash Count Sheet</a><a href="/petty-cash-replenishment-form">Replenishment Form</a><a href="/spendnote-resources#free-tools">All free tools</a></div>
+                    <div class="app-footer-brand-disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Cash handoff documentation only. Not a tax or accounting tool.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="app-footer-bottom">
+                <div class="app-footer-copyright">
+                    2026 SpendNote. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+<div class="m-cta" id="mCta"><a href="#maker" class="btn btn-go btn-big" data-cta="sticky-maker">Settle an advance &mdash; free</a></div>
+<script src="/assets/js/free-advance-settlement.js?v=1" defer></script>
+<script src="/assets/js/lp.js?v=3" defer></script>
+</body>
+</html>
