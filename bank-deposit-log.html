@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/assets/js/twa-guard.js?v=20261201-twa"></script>
+    <meta charset="UTF-8">
+    <script src="/assets/js/consent.js?v=20261201-twa"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Record each bank deposit when the bag is sealed: cash, checks, bag number, who counted it and who took it. Match it to the bank slip. Print it, all sign.">
+    <link rel="canonical" href="https://spendnote.app/bank-deposit-log">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spendnote.app/bank-deposit-log">
+    <meta property="og:title" content="Bank Deposit Log: Who Counted It, Who Took It, What Arrived">
+    <meta property="og:description" content="Record each bank deposit when the bag is sealed: cash, checks, bag number, who counted it and who took it. Match it to the bank slip. Print it, all sign.">
+    <meta property="og:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-pdf.webp">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://spendnote.app/bank-deposit-log">
+    <meta property="twitter:title" content="Bank Deposit Log: Who Counted It, Who Took It, What Arrived">
+    <meta property="twitter:description" content="Record each bank deposit when the bag is sealed: cash, checks, bag number, who counted it and who took it. Match it to the bank slip. Print it, all sign.">
+    <meta property="twitter:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-pdf.webp">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+    <title>Bank Deposit Log: Who Counted It, Who Took It, What Arrived</title>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bank Deposit Record",
+  "url": "https://spendnote.app/bank-deposit-log",
+  "description": "Fill in the cash and checks in the bag, the bag number, who counted it, who checked it and who took it to the bank. Add the amount the bank confirmed and see the difference. Print it or save a PDF. No sign-up.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Cash and checks total for each deposit bag",
+    "Bag or slip number, counted by, checked by, taken to the bank by",
+    "Bank-confirmed amount and the difference",
+    "Three signature lines",
+    "Print or save as PDF from the print window",
+    "No sign-up required"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "SpendNote",
+    "url": "https://spendnote.app"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bank Deposit Log: Who Counted It, Who Took It, What Arrived",
+  "description": "Record every bank deposit when the bag is sealed, with who counted it and who took it, then match it to what the bank confirmed.",
+  "image": [
+    "https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-pdf.webp"
+  ],
+  "datePublished": "2026-12-09T15:00:00+00:00",
+  "dateModified": "2026-12-09T15:00:00+00:00",
+  "author": {
+    "@type": "Organization",
+    "name": "SpendNote"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SpendNote",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://spendnote.app/assets/images/spendnote-logo-horizontal-1024.png"
+    }
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should a bank deposit log include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The date and the sales it covers, the cash and checks in the bag, the bag or deposit slip number, who counted it, who checked it, who took it to the bank and when, and later the amount the bank confirmed with any difference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should the deposit be written down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the bag is sealed, before it leaves the building. Written down at the bank, or the next day, the log only shows what someone remembers. Written at the sealing, it shows what went into the bag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the bank confirms a different amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look at the sheet: the count, the bag number, who carried it and when. Ask the bank to check the bag against that number, recount the day if you can, and write what you find in the notes the same day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should the same person count the deposit and take it to the bank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It works best when one person counts and a second person checks the count, even in a small shop. Whoever takes the bag signs for it too, so it is clear who had it between the shop and the bank."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as the bank&rsquo;s deposit slip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The deposit slip is the bank's form. This sheet is your own record of the handoff: who counted the cash, who took it and what the bank later confirmed. It is not an accounting record or a bank statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can each location have its own deposit record?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In SpendNote each location has its own cash box, and every deposit is logged from that box. The Standard plan has 2 cash boxes; Pro has unlimited cash boxes and 3 users."
+      }
+    }
+  ]
+}
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261107-footer">
+    <style>
+        body { background: var(--bg); min-height: 100vh; }
+        .seo-content { max-width: 700px; margin: 0 auto; padding: 2.5rem var(--page-gutter); }
+        .seo-content h2 { font-size: 1.625rem; font-weight: 800; margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text); }
+        .seo-content h2:first-of-type { margin-top: 0; }
+        .seo-content p { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 1.25rem; color: var(--text-muted); }
+        .seo-content ul { margin: 1.5rem 0; padding-left: 1.5rem; }
+        .seo-content li { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 0.75rem; color: var(--text-muted); }
+        .seo-content strong { color: var(--text); font-weight: 600; }
+        .seo-content a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .seo-content a:hover { text-decoration: underline; }
+        .use-case-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin: 1.5rem 0; }
+        .use-case-box h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text); }
+        .use-case-box p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+        .receipt-showcase { margin: 2rem 0 2.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+        .receipt-showcase img { display: block; width: 100%; max-width: 520px; margin: 0 auto; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.12); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1); }
+        .receipt-showcase figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.9rem; color: var(--text-muted); }
+        .settle-formula { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin: 1.5rem 0; font-weight: 700; color: var(--text); text-align: center; font-size: 1.05rem; }
+        .ex-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.98rem; }
+        .ex-table th, .ex-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); text-align: left; color: var(--text-muted); }
+        .ex-table th { color: var(--text); font-weight: 700; }
+        .ex-table td.num, .ex-table th.num { text-align: right; white-space: nowrap; }
+        .ex-table tr.total td { font-weight: 800; color: var(--text); border-top: 2px solid var(--text); }
+        .top-disclaimer { background: #fffbeb; border: 2px solid #f59e0b; border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin: 0 0 2rem 0; }
+        .top-disclaimer h3 { margin: 0 0 .5rem 0; font-size: 1rem; font-weight: 800; color: #78350f; display: flex; align-items: center; gap: 8px; }
+        .top-disclaimer h3 i { color: #f59e0b; }
+        .top-disclaimer p { font-size: .95rem; line-height: 1.65; color: #92400e; margin: 0; }
+        .top-disclaimer strong { color: #78350f; }
+        .cta-box { background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-radius: var(--radius-xl); padding: 2rem; text-align: center; margin: 2.5rem 0; color: white; }
+        .cta-box h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.75rem; color: white; }
+        .cta-box p { font-size: 1rem; margin-bottom: 1.25rem; opacity: 0.95; color: white; }
+        .cta-box .btn { background: white; color: var(--primary); font-weight: 700; padding: 0.875rem 2rem; font-size: 1rem; border-radius: var(--radius-lg); border: none; cursor: pointer; transition: all 0.2s; display: inline-block; text-decoration: none; }
+        .cta-box .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+        .disclaimer-box { background: #fffbeb; border: 1px solid #f59e0b; border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin: 2rem 0; }
+        .disclaimer-box p { font-size: 0.95rem; line-height: 1.6; color: #92400e; margin: 0; }
+        .disclaimer-box strong { color: #78350f; }
+        .faq-section { margin-top: 2.5rem; }
+        .faq-section h2 { margin-bottom: 1.5rem; }
+        .faq-item { margin-bottom: 1.5rem; }
+        .faq-item h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+        .faq-item p { font-size: 1rem; line-height: 1.6; color: var(--text-muted); margin: 0; }
+        .fr-r-sigs.dl-r-sigs { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        @media screen and (max-width: 480px) { .fr-r-sigs.dl-r-sigs { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) {
+            .seo-content { padding: 2rem var(--page-gutter); }
+            .cta-box { padding: 1.75rem 1.25rem; }
+        }
+        @media (max-width: 480px) {
+            .seo-content { padding: 1.5rem 1rem; }
+            .cta-box { padding: 1.25rem 1rem; }
+            .cta-box .btn { width: 100%; text-align: center; }
+            .ex-table { font-size: 0.9rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/css/lp.css?v=19">
+    <link rel="stylesheet" href="/assets/css/seo-lp.css?v=1">
+    <link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">
+    <link rel="stylesheet" href="/assets/css/free-cash-report.css?v=1">
+</head>
+<body class="seo-x" data-lp="seo-bank-deposit-log">
+
+
+    <nav class="site-nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+                <span>SpendNote</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/spendnote-pricing">Pricing</a></li>
+                <li><a href="/spendnote-faq">FAQ</a></li>
+                <li><a href="/spendnote-login" class="btn btn-secondary">Log in</a></li>
+                <li><a href="/spendnote-signup" class="btn btn-primary">Sign up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <h1>Bank Deposit Log: From the Register to the Bank, Signed</h1>
+            <p class="hero-lead">The cash goes into a bag, and someone takes it to the bank. Record it when the bag is sealed. When the bank slip comes back, you see in seconds whether the amounts match, and who had the bag in between.</p>
+            <div class="hero-cta">
+                <a href="#maker" class="btn btn-go btn-big" data-cta="hero-maker">Record a deposit now <i class="fas fa-arrow-down"></i></a>
+                <a href="/spendnote-signup" class="btn btn-ghost btn-big" data-cta="hero">Try SpendNote free</a>
+            </div>
+            <div class="micro">
+                <span><i class="fas fa-check-circle"></i> Free sheet, no sign-up</span>
+                <span><i class="fas fa-check-circle"></i> No spreadsheet</span>
+                <span><i class="fas fa-check-circle"></i> Works on your phone</span>
+            </div>
+        </div>
+        <div class="seo-visual">
+            <figure class="seo-shot">
+                <img src="assets/images/seo/spendnote-signed-cash-receipt-pdf.webp" alt="Signed cash receipt as a PDF, showing who handed over the cash and who received it" fetchpriority="high">
+                <figcaption>The person who takes the deposit signs for it, so it is clear who had the bag.</figcaption>
+            </figure>
+            <div class="seo-chip seo-chip-1"><span class="ic"><i class="fas fa-building-columns"></i></span><span>Bag to bank<small>who had it, and when</small></span></div>
+            <div class="seo-chip seo-chip-2"><span class="ic"><i class="fas fa-gift"></i></span><span>Free deposit record<small>right below, no sign-up</small></span></div>
+        </div>
+    </div>
+</section>
+<section class="fr-sec" id="maker">
+    <div class="wrap">
+        <div class="fr-head">
+            <span class="kicker">Free tool &middot; no sign-up</span>
+            <h2>Record a bank deposit right now</h2>
+            <p>Fill it in when the bag is sealed, print it for the signatures, and add the bank&rsquo;s amount when the slip comes back.</p>
+        </div>
+        <div id="freeDepositLog"></div>
+        <noscript><p style="text-align:center">Turn on JavaScript to use the deposit record.</p></noscript>
+    </div>
+</section>
+
+    <div class="seo-content">
+
+        <h2>What a Bank Deposit Log Is For</h2>
+
+        <p><strong>A bank deposit log records each deposit from the moment the cash is counted to the moment the bank confirms it: how much went into the bag, who counted it, who took it, and what arrived.</strong> If the bank shows less than you sent, the log tells you where to look.</p>
+
+        <ul>
+            <li><strong>Date and sales covered</strong>, for example Friday&rsquo;s takings deposited on Saturday.</li>
+            <li><strong>Cash and checks</strong> in the bag, and the total.</li>
+            <li><strong>Bag or deposit slip number.</strong></li>
+            <li><strong>Counted by, checked by, taken to the bank by</strong>, with the time.</li>
+            <li><strong>Amount the bank confirmed</strong> and the difference, filled in when the slip comes back.</li>
+        </ul>
+
+        <h2>Example: $1,200 in the Bag, $1,150 at the Bank</h2>
+
+        <table class="ex-table">
+            <tbody>
+                <tr><th>Sales covered</th><td>Friday, Oct 16</td></tr>
+                <tr><th>Cash in the bag</th><td class="num">$1,200.00</td></tr>
+                <tr><th>Bag number</th><td>004417</td></tr>
+                <tr><th>Counted by / checked by</th><td>Ana (closing manager) / Theo (shift lead)</td></tr>
+                <tr><th>Taken to the bank by</th><td>Theo, Saturday 9:40 am</td></tr>
+                <tr><th>Bank confirmed</th><td class="num">$1,150.00</td></tr>
+                <tr class="total"><td>Difference</td><td class="num">$50.00 less</td></tr>
+            </tbody>
+        </table>
+
+        <p>Without the sheet, Monday starts with a guess: was it the count, the bag, or the bank? With it, you know the count was checked by two people, the bag number, who carried it and when. That is a five-minute call to the bank about bag 004417, not a week of &ldquo;I&rsquo;m sure it was right&rdquo;.</p>
+
+        <h2>Where Deposits Go Wrong</h2>
+
+        <ul>
+            <li><strong>Written down after the bank.</strong> Then the log shows what someone remembers, not what went into the bag. Write it at the sealing.</li>
+            <li><strong>One person counts, seals and carries.</strong> If the bank is short, nobody else can say what was in the bag.</li>
+            <li><strong>No bag or slip number.</strong> The bank can only trace a bag you can name.</li>
+            <li><strong>Nobody checks the bank slip.</strong> A difference found a month later is very hard to explain.</li>
+            <li><strong>Several locations, one inbox of photos.</strong> Each store sends a picture of a slip, and nobody can see at a glance which deposits are still open.</li>
+        </ul>
+
+        <h2>More Than One Location</h2>
+
+        <p>When you can&rsquo;t be at every close, the deposit is where cash is easiest to lose track of. In SpendNote each location has its own cash box, so every deposit is logged from the place it came from, and you see all of them on one screen.</p>
+
+        <figure class="receipt-showcase">
+            <img src="assets/images/seo/spendnote-dashboard-multiple-cash-boxes-overview.webp" alt="SpendNote dashboard with several cash boxes, one per location, each with its balance" loading="lazy">
+            <figcaption>One cash box per location, with every deposit in its history.</figcaption>
+        </figure>
+
+        <h2>How It Works in SpendNote</h2>
+
+        <p><strong>Step 1:</strong> At close, log the deposit as cash out of the location&rsquo;s cash box, with the bag number in the note: <em>&ldquo;Bank deposit, bag 004417&rdquo;</em>.</p>
+        <p><strong>Step 2:</strong> The person counting and the person taking the bag both sign on screen. The receipt shows who handed over the cash and who received it, with the time.</p>
+        <p><strong>Step 3:</strong> When the bank slip comes back, compare it with the receipt. If it differs, you already know who had the bag and when.</p>
+
+        <div class="cta-box">
+            <h3>Hand Over the Next Deposit with a Signature</h3>
+            <p>Every deposit signed by the person who counted it and the person who took it, for every location. 14 days free, no credit card.</p>
+            <a href="/spendnote-signup" class="btn">Sign Your First Cash Handoff</a>
+        </div>
+
+        <div class="disclaimer-box">
+            <p><strong>Important:</strong> SpendNote records who handed over the deposit, who received it and how much. It is not a bank deposit slip, a bank statement or an accounting record, and it does not connect to your bank. Follow your bank&rsquo;s guidance on how to transport and drop deposits.</p>
+        </div>
+
+        <h2>Related Pages</h2>
+
+        <ul>
+            <li><strong>Counting the drawer before the deposit</strong> &rarr; <a href="/cash-drawer-reconciliation">cash drawer reconciliation</a>.</li>
+            <li><strong>The whole day: opening balance, cash in and out</strong> &rarr; <a href="/daily-cash-report-template">daily cash report</a>.</li>
+            <li><strong>Two people for every count</strong> &rarr; <a href="/two-person-cash-count-policy">two-person cash count policy</a>.</li>
+        </ul>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>What should a bank deposit log include?</h3>
+                <p>The date and the sales it covers, the cash and checks in the bag, the bag or deposit slip number, who counted it, who checked it, who took it to the bank and when, and later the amount the bank confirmed with any difference.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>When should the deposit be written down?</h3>
+                <p>When the bag is sealed, before it leaves the building. Written down at the bank, or the next day, the log only shows what someone remembers. Written at the sealing, it shows what went into the bag.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>What if the bank confirms a different amount?</h3>
+                <p>Look at the sheet: the count, the bag number, who carried it and when. Ask the bank to check the bag against that number, recount the day if you can, and write what you find in the notes the same day.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Should the same person count the deposit and take it to the bank?</h3>
+                <p>It works best when one person counts and a second person checks the count, even in a small shop. Whoever takes the bag signs for it too, so it is clear who had it between the shop and the bank.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Is this the same as the bank&rsquo;s deposit slip?</h3>
+                <p>No. The deposit slip is the bank&rsquo;s form. This sheet is your own record of the handoff: who counted the cash, who took it and what the bank later confirmed. It is not an accounting record or a bank statement.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can each location have its own deposit record?</h3>
+                <p>Yes. In SpendNote each location has its own cash box, and every deposit is logged from that box. The Standard plan has 2 cash boxes; Pro has unlimited cash boxes and 3 users.</p>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem;">Also see: <a href="/cash-drawer-reconciliation">Cash drawer reconciliation</a>, <a href="/daily-cash-report-template">Daily cash report</a>, <a href="/two-person-cash-count-policy">Two-person cash count policy</a>, <a href="/cash-handoff-receipt">Cash handover form</a>, <a href="/manage-petty-cash-remotely">Manage cash remotely</a>.</p>
+        <p style="text-align: center;">See <a href="/spendnote-pricing">pricing</a> or visit our <a href="/spendnote-faq">FAQ</a> for more info.</p>
+    </div>
+
+<section class="sec sec-alt">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="kicker">Pricing</span>
+            <h2>Try everything. Pay nothing for 14 days.</h2>
+        </div>
+        <div class="price-card">
+            <div class="price-free">
+                <div>Free trial</div>
+                <div class="big">$0</div>
+                <p>14 days, full access.<br>No credit card needed.</p>
+                <a href="/spendnote-signup" class="btn btn-white" data-cta="pricing">Start free <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="price-after">
+                <h3>Then, if you love it</h3>
+                <div class="big">$19 <small>/ month</small></div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Unlimited receipts, 2 cash boxes</li>
+                    <li><i class="fas fa-check"></i> Sign on screen or on paper</li>
+                    <li><i class="fas fa-check"></i> Your logo on every receipt</li>
+                    <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
+                    <li><i class="fas fa-check"></i> Daily cash report with cash count</li>
+                </ul>
+                <div class="note">Or $15.83/mo billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="final">
+    <div class="wrap">
+        <h2>Every cash handoff, recorded and signed.</h2>
+        <p>Set up in two minutes. First receipt in thirty seconds. Every entry saved and searchable.</p>
+        <a href="/spendnote-signup" class="btn btn-white btn-big" data-cta="final">Start my free trial <i class="fas fa-arrow-right"></i></a>
+        <div class="micro">
+            <span><i class="fas fa-star"></i> 14 days free</span>
+            <span><i class="fas fa-star"></i> No credit card</span>
+            <span><i class="fas fa-star"></i> Cancel anytime</span>
+        </div>
+    </div>
+</section>
+</main>
+    <footer class="app-footer">
+        <div class="app-footer-container">
+            <div class="app-footer-top">
+                <div class="app-footer-brand">
+                    <a href="/" class="app-footer-brand-logo">
+                        <svg width="29" height="29" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#059669"/><path d="M32 12c-2.2 0-4 1.8-4 4v2h-6c-2.2 0-4 1.8-4 4v24c0 2.2 1.8 4 4 4h20c2.2 0 4-1.8 4-4V22c0-2.2-1.8-4-4-4h-6v-2c0-2.2-1.8-4-4-4zm0 3c.6 0 1 .4 1 1v3h-2v-3c0-.6.4-1 1-1zm-10 6h20c.6 0 1 .4 1 1v24c0 .6-.4 1-1 1H22c-.6 0-1-.4-1-1V22c0-.6.4-1 1-1z" fill="#fff"/><rect x="25" y="27" width="14" height="2" rx="1" fill="#fff"/><rect x="25" y="32" width="10" height="2" rx="1" fill="#fff"/><rect x="25" y="37" width="12" height="2" rx="1" fill="#fff"/></svg>
+                        <span>SpendNote</span>
+                    </a>
+                    <p class="app-footer-brand-desc">
+                        Complete cash visibility for your team.<br>Instant receipts, full history.
+                    </p>
+                </div>
+                <div class="app-footer-right">
+                    <div class="app-footer-links-simple">
+                        <a href="/#features">Features</a>
+                        <a href="/spendnote-pricing">Pricing</a>
+                        <a href="/spendnote-faq">FAQ</a>
+                        <a href="/spendnote-resources">Resources</a>
+                        <a href="/spendnote-terms">Terms</a>
+                        <a href="/spendnote-privacy">Privacy</a>
+                        <a href="/spendnote-about">About</a>
+                        <a href="https://www.youtube.com/@SpendNote" target="_blank" rel="me noopener">YouTube</a>
+                        <a href="https://play.google.com/store/apps/details?id=app.spendnote" target="_blank" rel="noopener">Android app</a>
+                    </div>
+                    <div class="app-footer-tools"><span class="app-footer-tools-label">Free tools</span><a href="/cash-receipt-template">Cash Receipt</a><a href="/petty-cash-receipt-generator">Petty Cash Receipt</a><a href="/cash-handoff-receipt">Cash Handover Form</a><a href="/daily-cash-report-template">Daily Cash Report</a><a href="/cash-count-sheet-template">Cash Count Sheet</a><a href="/petty-cash-replenishment-form">Replenishment Form</a><a href="/spendnote-resources#free-tools">All free tools</a></div>
+                    <div class="app-footer-brand-disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Cash handoff documentation only. Not a tax or accounting tool.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="app-footer-bottom">
+                <div class="app-footer-copyright">
+                    2026 SpendNote. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+<div class="m-cta" id="mCta"><a href="#maker" class="btn btn-go btn-big" data-cta="sticky-maker">Record a deposit &mdash; free</a></div>
+<script src="/assets/js/free-deposit-log.js?v=1" defer></script>
+<script src="/assets/js/lp.js?v=3" defer></script>
+</body>
+</html>
