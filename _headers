@@ -30,6 +30,10 @@ https://spendnote.pages.dev/*
 https://go.spendnote.app/*
   X-Robots-Tag: noindex
 
+# Google indexed the sitemap as a page; it is still read as a sitemap with this header.
+/sitemap.xml
+  X-Robots-Tag: noindex
+
 # Cold email landing pages: reached only from our emails.
 /for/*
   X-Robots-Tag: noindex
