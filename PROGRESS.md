@@ -112,7 +112,10 @@ If a chat thread freezes / context is lost: in the new thread say:
 - GSC „Feltérképezve – nincs indexelve” 4 oldal javítva: `petty-cash-software` 301 → `petty-cash-app` (egyedi részek átvéve, cím „App & Software”); `how-to-start-petty-cash-box` beállítási útmutató lett (könyvelési nyitó tétel + nyomtatható setup checklist); `contractor-advance-payment-receipt` előleg-nyugta lett (ár / befizetve / hátralék példa, jóváírás a végszámlán, kaliforniai BPC 7159.5 előleg-plafon forrással); `two-person-cash-count-policy` ellentmondás javítva (független második számolás), nyomtatható count sheet, túlígérés („signed count receipt”) kivéve.
 - GSC többi sora átnézve: átirányítások, noindex app-oldalak, `www` alternatívák, `/login` robots-tiltás – mind szándékos. `spendnote-about` „felfedezve”: csak indexelést kell kérni.
 
-**Nyitott:** döntés `small-business-cash-receipt` → `cash-receipt-template` összevonásról (felhasználó); GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése: 5 megnyitott oldal + how-to-start, contractor-advance, two-person, petty-cash-app, spendnote-about.
+- `small-business-cash-receipt` 301 → `cash-receipt-template` (1 megj./hó, 86. hely; főleg SpendNote-reklám volt). Átvéve: „Cash receipts in a small business” szakasz. 15 belső link átírva (főoldal 2×), resources frissítve.
+- Google Ads: a fiókszintű „Petty Cash Software” webhelylink végső URL-jét a felhasználónak kell átírnia `/petty-cash-app`-ra (most 301-en át működik).
+
+**Nyitott:** GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése: 5 megnyitott oldal + how-to-start, contractor-advance, two-person, petty-cash-app, spendnote-about.
 
 ## Where we are now (last updated: 2026-10-17 — ingyenes nyugtakitöltő, logócsere, Ads 10 USD/nap, schema, YouTube, termékfrissítő levél)
 

@@ -40,3 +40,7 @@
 # Petty cash software merged into the app page (2026-12-11)
 /petty-cash-software /petty-cash-app 301
 /petty-cash-software.html /petty-cash-app 301
+
+# Small business cash receipt merged into the cash receipt template (2026-12-11)
+/small-business-cash-receipt /cash-receipt-template 301
+/small-business-cash-receipt.html /cash-receipt-template 301
