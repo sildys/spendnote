@@ -3,9 +3,22 @@
     if (!root) return;
 
     var lp = document.body.getAttribute('data-lp') || 'unknown';
-    var STORE = 'sn_free_receipt_v1';
-    var titles = { cash: 'Cash Receipt', deposit: 'Deposit Receipt', petty: 'Petty Cash Receipt' };
-    var defaultTitle = root.getAttribute('data-title') || titles[root.getAttribute('data-kind')] || titles.cash;
+    var kind = root.getAttribute('data-kind');
+    var H = kind === 'handover';
+    var STORE = 'sn_free_receipt_v1' + (H ? '_handover' : '');
+    var titles = { cash: 'Cash Receipt', deposit: 'Deposit Receipt', petty: 'Petty Cash Receipt', handover: 'Cash Handover Form' };
+    var defaultTitle = root.getAttribute('data-title') || titles[kind] || titles.cash;
+    var L = H ? {
+        title: 'Form title', no: 'Form no.', from: 'Handed over by', to: 'Received by', forField: 'Cash box / till',
+        forKey: 'Cash box / till', amount: 'Amount handed over', total: 'Amount handed over',
+        sigFrom: 'Handed over by (signature)', sigTo: 'Received by (signature)', foot: ' \u00b7 free cash handover form at spendnote.app',
+        phFrom: 'e.g. Anna Brooks (morning shift)', phTo: 'e.g. Ben Walsh (evening shift)', phFor: 'e.g. Front till'
+    } : {
+        title: 'Receipt title', no: 'Receipt no.', from: 'Received from (payer)', to: 'Received by', forField: 'For (description)',
+        forKey: 'For', amount: 'Amount', total: 'Total received',
+        sigFrom: 'Paid by (signature)', sigTo: 'Received by (signature)', foot: ' \u00b7 free cash receipt maker at spendnote.app',
+        phFrom: 'e.g. Jordan Blake', phTo: 'e.g. Maria Lopez', phFor: 'e.g. Cleaning, October 14'
+    };
 
     function track(name, params) {
         if (typeof gtag === 'function') {
@@ -24,16 +37,18 @@
         '<div class="fr-grid">' +
             '<form class="fr-form" id="frForm" autocomplete="off" novalidate>' +
                 '<div class="fr-row fr-row-keep">' +
-                    '<div class="fr-field"><label for="fr-title">Receipt title</label><input id="fr-title" name="title" maxlength="40"></div>' +
-                    '<div class="fr-field"><label for="fr-no">Receipt no.</label><input id="fr-no" name="no" maxlength="16"></div>' +
+                    '<div class="fr-field"><label for="fr-title">' + L.title + '</label><input id="fr-title" name="title" maxlength="40"></div>' +
+                    '<div class="fr-field"><label for="fr-no">' + L.no + '</label><input id="fr-no" name="no" maxlength="16"></div>' +
                 '</div>' +
                 '<div class="fr-row">' +
-                    '<div class="fr-field"><label for="fr-from">Received from (payer)</label><input id="fr-from" name="from" maxlength="60" placeholder="e.g. Jordan Blake"></div>' +
-                    '<div class="fr-field"><label for="fr-to">Received by</label><input id="fr-to" name="to" maxlength="60" placeholder="e.g. Maria Lopez"></div>' +
+                    '<div class="fr-field"><label for="fr-from">' + L.from + '</label><input id="fr-from" name="from" maxlength="60" placeholder="' + L.phFrom + '"></div>' +
+                    '<div class="fr-field"><label for="fr-to">' + L.to + '</label><input id="fr-to" name="to" maxlength="60" placeholder="' + L.phTo + '"></div>' +
                 '</div>' +
-                '<div class="fr-field"><label for="fr-for">For (description)</label><input id="fr-for" name="for" maxlength="90" placeholder="e.g. Cleaning, October 14"></div>' +
+                (H ? '<div class="fr-row">' : '') +
+                '<div class="fr-field"><label for="fr-for">' + L.forField + '</label><input id="fr-for" name="for" maxlength="90" placeholder="' + L.phFor + '"></div>' +
+                (H ? '<div class="fr-field"><label for="fr-time">Time</label><input id="fr-time" name="time" type="time"></div></div>' : '') +
                 '<div class="fr-row">' +
-                    '<div class="fr-field"><label for="fr-amount">Amount</label><div class="fr-amount">' +
+                    '<div class="fr-field"><label for="fr-amount">' + L.amount + '</label><div class="fr-amount">' +
                         '<select id="fr-cur" name="cur" aria-label="Currency"><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="CA$">CA$</option><option value="A$">A$</option><option value="₹">₹</option><option value="">Other</option></select>' +
                         '<input id="fr-amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" maxlength="14">' +
                     '</div></div>' +
@@ -133,11 +148,16 @@
         meta.appendChild(el('br'));
         meta.appendChild(document.createTextNode('Date: '));
         meta.appendChild(el('b', null, fmtDate(d.date) || '____________'));
+        if (H) {
+            meta.appendChild(el('br'));
+            meta.appendChild(document.createTextNode('Time: '));
+            meta.appendChild(el('b', null, d.time || '________'));
+        }
         top.appendChild(meta);
         r.appendChild(top);
 
         var parties = el('div', 'fr-r-parties');
-        [['Received from', d.from], ['Received by', d.to]].forEach(function (p) {
+        [[H ? 'Handed over by' : 'Received from', d.from], ['Received by', d.to]].forEach(function (p) {
             var c = el('div');
             c.appendChild(el('div', 'fr-r-k', p[0]));
             c.appendChild(val(p[1]));
@@ -145,7 +165,7 @@
         });
         r.appendChild(parties);
 
-        r.appendChild(el('div', 'fr-r-k', 'For'));
+        r.appendChild(el('div', 'fr-r-k', L.forKey));
         var line = el('div', 'fr-r-line');
         line.appendChild(val(d.for));
         r.appendChild(line);
@@ -155,20 +175,25 @@
         r.appendChild(el('p', 'fr-r-words', n == null ? '' : 'Amount in words: ' + toWords(n)));
 
         var total = el('div', 'fr-r-total');
-        total.appendChild(el('span', null, 'Total received'));
+        total.appendChild(el('span', null, L.total));
         total.appendChild(el('strong', null, amountText || '________'));
         r.appendChild(total);
-        r.appendChild(el('div', 'fr-r-method', 'Paid in: Cash'));
+        if (H) {
+            r.appendChild(el('div', 'fr-r-method', '\u2610 Counted together by both people before signing'));
+            r.appendChild(el('div', 'fr-r-method', 'Difference against expected (if any): ______________'));
+        } else {
+            r.appendChild(el('div', 'fr-r-method', 'Paid in: Cash'));
+        }
 
         var sigs = el('div', 'fr-r-sigs');
-        sigs.appendChild(el('div', 'fr-r-sig', 'Paid by (signature)'));
-        sigs.appendChild(el('div', 'fr-r-sig', 'Received by (signature)'));
+        sigs.appendChild(el('div', 'fr-r-sig', L.sigFrom));
+        sigs.appendChild(el('div', 'fr-r-sig', L.sigTo));
         r.appendChild(sigs);
 
         var foot = el('div', 'fr-r-foot');
         foot.appendChild(document.createTextNode('Made with '));
         foot.appendChild(el('b', null, 'SpendNote'));
-        foot.appendChild(document.createTextNode(' \u00b7 free cash receipt maker at spendnote.app'));
+        foot.appendChild(document.createTextNode(L.foot));
         r.appendChild(foot);
         return r;
     }
@@ -177,7 +202,7 @@
         return {
             title: f.title.value.trim(), no: f.no.value.trim(), from: f.from.value.trim(), to: f.to.value.trim(),
             for: f['for'].value.trim(), cur: f.cur.value, amount: f.amount.value.trim(), date: f.date.value,
-            two: f.two.checked
+            time: H ? f.time.value : '', two: f.two.checked
         };
     }
 
@@ -202,6 +227,10 @@
         if (s && s.cur != null) f.cur.value = s.cur;
         f.two.checked = !s || s.two !== false;
         f.date.value = today();
+        if (H) {
+            var n = new Date();
+            f.time.value = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+        }
     }
 
     function nextNumber(no) {
