@@ -173,7 +173,7 @@
 
         var n = parseAmount(d.amount);
         var amountText = n == null ? '' : (d.cur || '') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        r.appendChild(el('p', 'fr-r-words', n == null ? '' : 'Amount in words: ' + toWords(n)));
+        if (!H) r.appendChild(el('p', 'fr-r-words', n == null ? '' : 'Amount in words: ' + toWords(n)));
 
         var total = el('div', 'fr-r-total');
         total.appendChild(el('span', null, L.total));
