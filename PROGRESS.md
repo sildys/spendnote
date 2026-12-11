@@ -108,7 +108,11 @@ If a chat thread freezes / context is lost: in the new thread say:
 - Webhely-szintű szám-audit (`tmp/audit_*.py` a repón kívül): `how-to-start` $300-as mix ($237 volt) javítva; `construction-site-petty-cash` float-tartomány összhangba hozva ($300–$750); a feltöltés logikája mindenhol: float − megszámolt készpénz, eltérés over/short-ként.
 - Pro-funkciók jelölése ahol hiányzott (szerepkörök, korlátlan kassza, email nyugta): digital-petty-cash-book, manage-remotely, app-vs-excel, cash-drawer, cash-deposit, event, office-expense, audit-checklist, petty-cash-app, cash-handoff, petty-cash-software.
 
-**Nyitott:** döntés `petty-cash-software` → `petty-cash-app` és `small-business-cash-receipt` → `cash-receipt-template` összevonásról (felhasználó); GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése az 5 új oldalra.
+- `2b4d10e`: `/sitemap.xml` `X-Robots-Tag: noindex` (a Google oldalként indexelte).
+- GSC „Feltérképezve – nincs indexelve” 4 oldal javítva: `petty-cash-software` 301 → `petty-cash-app` (egyedi részek átvéve, cím „App & Software”); `how-to-start-petty-cash-box` beállítási útmutató lett (könyvelési nyitó tétel + nyomtatható setup checklist); `contractor-advance-payment-receipt` előleg-nyugta lett (ár / befizetve / hátralék példa, jóváírás a végszámlán, kaliforniai BPC 7159.5 előleg-plafon forrással); `two-person-cash-count-policy` ellentmondás javítva (független második számolás), nyomtatható count sheet, túlígérés („signed count receipt”) kivéve.
+- GSC többi sora átnézve: átirányítások, noindex app-oldalak, `www` alternatívák, `/login` robots-tiltás – mind szándékos. `spendnote-about` „felfedezve”: csak indexelést kell kérni.
+
+**Nyitott:** döntés `small-business-cash-receipt` → `cash-receipt-template` összevonásról (felhasználó); GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése: 5 megnyitott oldal + how-to-start, contractor-advance, two-person, petty-cash-app, spendnote-about.
 
 ## Where we are now (last updated: 2026-10-17 — ingyenes nyugtakitöltő, logócsere, Ads 10 USD/nap, schema, YouTube, termékfrissítő levél)
 
