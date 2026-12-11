@@ -44,3 +44,13 @@
 # Small business cash receipt merged into the cash receipt template (2026-12-11)
 /small-business-cash-receipt /cash-receipt-template 301
 /small-business-cash-receipt.html /cash-receipt-template 301
+
+# Overlapping pages merged to stop cannibalization (2026-12-11)
+/boss-cant-see-where-cash-goes /manage-petty-cash-remotely 301
+/boss-cant-see-where-cash-goes.html /manage-petty-cash-remotely 301
+/who-has-the-cash-right-now /manage-petty-cash-remotely 301
+/who-has-the-cash-right-now.html /manage-petty-cash-remotely 301
+/who-took-money-from-cash-box /petty-cash-does-not-balance 301
+/who-took-money-from-cash-box.html /petty-cash-does-not-balance 301
+/cash-discrepancy-between-shifts /cash-drawer-reconciliation 301
+/cash-discrepancy-between-shifts.html /cash-drawer-reconciliation 301

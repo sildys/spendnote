@@ -113,7 +113,14 @@ If a chat thread freezes / context is lost: in the new thread say:
 - GSC többi sora átnézve: átirányítások, noindex app-oldalak, `www` alternatívák, `/login` robots-tiltás – mind szándékos. `spendnote-about` „felfedezve”: csak indexelést kell kérni.
 
 - `small-business-cash-receipt` 301 → `cash-receipt-template` (1 megj./hó, 86. hely; főleg SpendNote-reklám volt). Átvéve: „Cash receipts in a small business” szakasz. 15 belső link átírva (főoldal 2×), resources frissítve.
-- Google Ads: a fiókszintű „Petty Cash Software” webhelylink végső URL-jét a felhasználónak kell átírnia `/petty-cash-app`-ra (most 301-en át működik).
+- **Kannibalizáció-takarítás (teljes webhely):**
+  - 4 átfedő oldal összevonva (301): `boss-cant-see-where-cash-goes` + `who-has-the-cash-right-now` → `manage-petty-cash-remotely` (új „Who Has the Cash Right Now?” és „What Changes When You Can See It” szakasz; két valótlan állítás kivéve: nincs automatikus e-mail a tulajdonosnak, és nincs nyugtafotó-csatolás); `who-took-money-from-cash-box` → `petty-cash-does-not-balance` („Who Took the Money?” szakasz, $80-as példa, void-nyom); `cash-discrepancy-between-shifts` → `cash-drawer-reconciliation` („Cash Short at Shift Change?” átadási rutin; a FAQ-séma eddig nem egyezett a látható GYIK-kel, most egyezik).
+  - `petty-cash-reconciliation` újraírva valódi eljárásra (képlet, 7 lépés, $200-os példa $3.50 hiánnyal, gyakoriság, over/short).
+  - `office-expense-reimbursement-form` újraírva: valódi költségtérítés (saját pénzből fizetett → visszafizetés), nyomtatható űrlap; a cím többé nem „Track Advances”.
+  - Duplikált részek kivéve: policy-példák a security-tips és where-to-keep oldalról (a security-példa napi számolást írt, a policy hetit); éjszakai tárolás csak a where-to-keep oldalon; custodian napi/heti lista helyett felelősségi lista (a régi a bizonylatok összegét írta feltöltésnek); how-to-manage figyelmeztető jelei nem ismétlik a security oldalét; security 7. tipp nem tiltja többé az üzleti előleget (csak a bérelőleget).
+  - 11 duplikált GYIK-kérdés törölve (látható + séma); a témagazdák listája a `.cursor/rules/seo-noindex-guard.mdc`-ben.
+  - Kisebb: cash-paid-out-log leírás, digital-petty-cash-book cím (tartalomhoz igazítva), cash-float H2 + link a what-is oldalra, event FAQ-séma = látható GYIK, „free account” → 14 napos próba (event, petty-cash-app), app-vs-google-sheets „every app” általánosítás.
+- Megmaradt, szándékosan: a handyman/tutor/babysitter nyugtaoldalak 13–21%-ban közös sablonszöveget tartalmaznak (különböző keresésekre céloznak, nem kannibalizáció). `cash-receipt-template` vs `cash-payment-received-proof`: GSC lekérdezés-adat kell a döntéshez.
 
 **Nyitott:** GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése: 5 megnyitott oldal + how-to-start, contractor-advance, two-person, petty-cash-app, spendnote-about.
 

@@ -6,21 +6,21 @@
     <script src="/assets/js/consent.js?v=20261201-twa"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="How to reconcile petty cash, step by step: count the cash, add up the receipts, compare to the expected float, and document any difference.">
+    <meta name="description" content="How to reconcile petty cash: count the cash, total the receipts, check they add up to the float, and record any over or short. Worked example included.">
     <link rel="canonical" href="https://spendnote.app/petty-cash-reconciliation">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://spendnote.app/petty-cash-reconciliation">
     <meta property="og:title" content="Petty Cash Reconciliation: Step-by-Step Guide">
-    <meta property="og:description" content="How to reconcile petty cash, step by step: count the cash, add up the receipts, compare to the expected float, and document any difference.">
+    <meta property="og:description" content="How to reconcile petty cash: count the cash, total the receipts, check they add up to the float, and record any over or short. Worked example included.">
     <meta property="og:image" content="https://spendnote.app/assets/images/seo/spendnote-office-petty-cash-transactions-dashboard.webp">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://spendnote.app/petty-cash-reconciliation">
     <meta property="twitter:title" content="Petty Cash Reconciliation: Step-by-Step Guide">
-    <meta property="twitter:description" content="How to reconcile petty cash, step by step: count the cash, add up the receipts, compare to the expected float, and document any difference.">
+    <meta property="twitter:description" content="How to reconcile petty cash: count the cash, total the receipts, check they add up to the float, and record any over or short. Worked example included.">
     <meta property="twitter:image" content="https://spendnote.app/assets/images/seo/spendnote-office-petty-cash-transactions-dashboard.webp">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -33,10 +33,10 @@
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Petty Cash Reconciliation: Step-by-Step Guide",
-      "description": "How to reconcile petty cash, step by step: count the cash, add up the receipts, compare to the expected float, and document any difference.",
+      "description": "How to reconcile petty cash: count the cash, total the receipts, check they add up to the float, and record any over or short. Worked example included.",
       "image": "https://spendnote.app/assets/images/seo/spendnote-office-petty-cash-transactions-dashboard.webp",
       "datePublished": "2026-03-05",
-      "dateModified": "2026-05-02",
+      "dateModified": "2026-12-11",
       "author": { "@type": "Organization", "name": "SpendNote", "url": "https://spendnote.app" },
       "publisher": {
         "@type": "Organization",
@@ -49,28 +49,48 @@
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Does SpendNote automatically reconcile my petty cash?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. You still need to physically count your cash. But SpendNote gives you the exact digital record (running balance and transaction log) to compare against, making reconciliation much faster."
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is petty cash reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Checking that the cash in the box plus the receipts paid out since the last top-up add up to the fixed float. If they do, every dollar is accounted for. If they don't, the difference is recorded as over or short and explained before the box is topped up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you reconcile petty cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop payouts, count the cash by denomination, and total every receipt since the last top-up. Cash counted plus receipts should equal the float. Record the result with the date and two signatures, explain any difference, then top up by the float minus the cash counted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should petty cash be reconciled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weekly suits most small businesses. Reconcile daily if the box moves a lot or several people use it, and always before a top-up and at month-end. A surprise count by someone other than the custodian now and then keeps the routine honest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if petty cash is over or short?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write the difference down as over or short on the reconciliation, with a note. Don't cover a shortage from your own pocket or take out an overage. A few dollars is usually a counting or change error; a larger or repeated gap needs a proper look at the records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SpendNote automatically reconcile my petty cash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You still count the cash yourself. SpendNote keeps the running balance from every logged transaction, so you have the expected amount to count against, and the daily cash report gives you a printed sheet for the count, the over or short and both signatures."
+          }
         }
-      }, {
-        "@type": "Question",
-        "name": "Can I export reconciliation reports?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Filter transactions by date range and cash box, then export to CSV or generate a summary PDF report for your records."
-        }
-      }, {
-        "@type": "Question",
-        "name": "What if I find a discrepancy?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Review your transaction log in SpendNote to verify all cash handoffs were recorded. If a transaction was recorded incorrectly, an admin can void it (with a reason) and create a corrected entry. The void stays in your audit trail."
-        }
-      }]
+      ]
     }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -504,6 +524,7 @@
                 gap: 1.5rem;
             }
         }
+        .rp-example{margin:1.5rem 0 1.75rem;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);overflow-x:auto}.rp-example table{width:100%;border-collapse:collapse;font-size:1rem}.rp-example th,.rp-example td{padding:.6rem 1rem;border-bottom:1px solid var(--border);text-align:left;color:var(--text)}.rp-example th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}.rp-example .num{text-align:right;white-space:nowrap}.rp-example tr.sub td{font-weight:700;border-top:2px solid var(--text)}.rp-example tr.key td{font-weight:800;color:var(--primary);border-bottom:none;background:rgba(5,150,105,.06)}
     </style>
     <link rel="stylesheet" href="/assets/css/lp.css?v=19">
     <link rel="stylesheet" href="/assets/css/seo-lp.css?v=1">
@@ -533,7 +554,7 @@
     <div class="wrap">
         <div>
             <h1>Petty Cash Reconciliation: Complete Procedure Guide</h1>
-            <p class="hero-lead">Every transaction updates your running balance instantly — visible to the right people on your team.</p>
+            <p class="hero-lead">Count the cash, add up the receipts, and check that together they make the float. The procedure, a worked example, and what to do when it&rsquo;s over or short.</p>
             <div class="hero-cta">
                 <a href="/spendnote-signup" class="btn btn-go btn-big" data-cta="hero">Reconcile in 5 Minutes <i class="fas fa-arrow-right"></i></a>
                 <a href="/spendnote-pricing" class="btn btn-ghost btn-big">See pricing</a>
@@ -550,59 +571,85 @@
 
     <!-- MAIN CONTENT -->
     <div class="seo-content">
-        <h2>Petty Cash Reconciliation with SpendNote</h2>
-        <p>Petty cash reconciliation means verifying your physical cash matches your records. SpendNote is a lightweight tool for small teams—it doesn't automate the physical count, but it gives you the exact digital record you need: every IN and OUT transaction logged with timestamps, parties, amounts, and running balances.</p>
+        <h2>What Is Petty Cash Reconciliation?</h2>
+        <p>Petty cash reconciliation is checking that the cash in the box and the receipts paid out since the last top-up add up to the fixed amount the box started with, the float. If they do, every dollar is accounted for. If they don&rsquo;t, the difference is recorded as over or short and explained before anyone tops up the box.</p>
 
-        <h2>Simple Tracking for Small Teams</h2>
-        <p>Every cash handoff receipt you create builds your transaction history automatically. Here's what you get:</p>
+        <div class="callout-note"><strong>The check in one line:</strong> cash counted + receipts since the last top-up = float. Put the other way round: float &minus; receipts = the cash that should be in the box.</div>
+
+        <h2>How to Reconcile Petty Cash, Step by Step</h2>
+        <ol>
+            <li><strong>Stop payouts for the count.</strong> No cash goes in or out until you&rsquo;re done, or the numbers move under you.</li>
+            <li><strong>Count the cash by denomination.</strong> Bills and coins separately, twice, ideally with a second person. A <a href="/cash-count-sheet-template">cash count sheet</a> makes recounts quick.</li>
+            <li><strong>Total the receipts since the last top-up.</strong> Every receipt or voucher in the box. If someone holds an advance that isn&rsquo;t settled yet, list their signed advance slip separately; see <a href="/cash-advance-reconciliation">cash advance reconciliation</a>.</li>
+            <li><strong>Add cash and receipts, then compare with the float.</strong> Equal means the box balances.</li>
+            <li><strong>Record the result.</strong> Date, cash counted, receipts total, over or short, and the signatures of the person who counted and the person who checked.</li>
+            <li><strong>Explain any difference before you top up.</strong> A few dollars is usually a counting or change error. A larger or repeated gap needs a proper look: <a href="/petty-cash-does-not-balance">petty cash doesn&rsquo;t balance</a> walks through where it usually comes from.</li>
+            <li><strong>Top up back to the float.</strong> The top-up is the float minus the cash counted. Record it on a <a href="/petty-cash-replenishment-form">petty cash replenishment form</a>, approved by someone other than the custodian.</li>
+        </ol>
+
+        <h2>Worked Example: A $200 Float</h2>
+        <p>An office runs a $200 petty cash box. At the weekly check the box holds four receipts and some cash:</p>
+        <div class="rp-example">
+            <table>
+                <thead><tr><th>Item</th><th class="num">Amount</th></tr></thead>
+                <tbody>
+                    <tr><td>Office supplies</td><td class="num">$27.40</td></tr>
+                    <tr><td>Postage</td><td class="num">$14.60</td></tr>
+                    <tr><td>Cleaning products</td><td class="num">$32.00</td></tr>
+                    <tr><td>Courier</td><td class="num">$18.00</td></tr>
+                    <tr class="sub"><td>Receipts total</td><td class="num">$92.00</td></tr>
+                    <tr><td>Cash counted in the box</td><td class="num">$104.50</td></tr>
+                    <tr class="sub"><td>Cash + receipts</td><td class="num">$196.50</td></tr>
+                    <tr><td>Float</td><td class="num">$200.00</td></tr>
+                    <tr class="key"><td>Short</td><td class="num">$3.50</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The $3.50 goes on the record as short, with a note, signed by the person who counted and the person who checked. It is not quietly covered from someone&rsquo;s pocket. The top-up is $200 &minus; $104.50 = <strong>$95.50</strong>: the $92.00 of receipts plus the $3.50 shortage, which brings the box back to $200. If the box is short again next week, that pattern is the real finding.</p>
+
+        <h2>How Often to Reconcile, and Who Does It</h2>
+        <ul>
+            <li><strong>Weekly</strong> suits most small businesses. <strong>Daily</strong> if the box moves a lot or several people take cash from it.</li>
+            <li><strong>Always</strong> before a top-up and at month-end, so the books get a clean figure.</li>
+            <li><strong>The custodian counts, someone else checks.</strong> The person who looks after the box shouldn&rsquo;t be the only one who signs it off. See the <a href="/petty-cash-custodian">petty cash custodian</a> role.</li>
+            <li><strong>Now and then, a surprise count</strong> by someone other than the custodian. The <a href="/petty-cash-audit-checklist">petty cash audit checklist</a> covers the fuller review.</li>
+        </ul>
+
+        <h2>Over or Short: What to Record</h2>
+        <p><strong>Short:</strong> write the amount down with a note and both signatures. Don&rsquo;t top it up from your own money; that hides the problem and the next count looks fine when it isn&rsquo;t.</p>
+        <p><strong>Over:</strong> record that too. Extra cash usually means change that was never handed back or a payout that wasn&rsquo;t taken, so it points to a missing or wrong entry just as a shortage does. Leave it in the box and on the record.</p>
+
+        <h2>Reconciling with SpendNote</h2>
+        <p>SpendNote doesn&rsquo;t count the cash for you. What it removes is the adding up: every payout and top-up is logged with a receipt as it happens, so the cash box&rsquo;s running balance is already the amount that should be in the box.</p>
 
         <figure style="margin: 1.75rem 0; text-align: center;">
             <img src="assets/images/seo/spendnote-office-petty-cash-transactions-dashboard.webp"
                  alt="Petty cash reconciliation transaction history dashboard with running balance"
                  loading="lazy"
                  style="width: 100%; max-width: 680px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);">
-            <figcaption style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.7rem;">Complete transaction log with running balance for easy reconciliation.</figcaption>
+            <figcaption style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.7rem;">The running balance is the expected cash. Count the box against it.</figcaption>
         </figure>
 
         <div class="feature-grid">
             <div class="feature-card">
-                <h3><i class="fas fa-list-ol"></i> Complete Transaction Log</h3>
-                <p>Every receipt (IN or OUT) is logged automatically. Filter by date range to see all transactions for your reconciliation period.</p>
+                <h3><i class="fas fa-balance-scale"></i> Expected Cash, Already Calculated</h3>
+                <p>Each cash box shows its running balance from every logged transaction. Count the box and compare.</p>
             </div>
             <div class="feature-card">
-                <h3><i class="fas fa-balance-scale"></i> Running Balance</h3>
-                <p>Each cash box shows its current balance based on all IN and OUT transactions. This is your expected cash on hand.</p>
+                <h3><i class="fas fa-file-alt"></i> Daily Cash Report</h3>
+                <p>Print a day with opening balance, cash in, cash out and expected closing balance, plus a cash count section for the over or short and both signatures.</p>
             </div>
             <div class="feature-card">
-                <h3><i class="fas fa-file-export"></i> Downloadable Transaction Record</h3>
-                <p>Export filtered transactions to CSV or generate a PDF for your records. Simple, no reporting complexity.</p>
+                <h3><i class="fas fa-file-export"></i> Period Export</h3>
+                <p>Filter by date range and cash box, then export to CSV or PDF as the record of the period you reconciled.</p>
             </div>
             <div class="feature-card">
-                <h3><i class="fas fa-ban"></i> Original Entry Stays Visible</h3>
-                <p>If a mistake is corrected, the original record remains visible for transparency. No deletions, just clear history.</p>
+                <h3><i class="fas fa-ban"></i> Corrections Stay Visible</h3>
+                <p>A wrong entry is voided with a reason and re-entered. The void stays in the history, so the record can&rsquo;t be quietly changed.</p>
             </div>
         </div>
 
-        <figure style="margin: 1.75rem 0; text-align: center;">
-            <img src="assets/images/seo/spendnote-signed-cash-receipt-pdf.webp"
-                 alt="PDF cash receipt template for petty cash reconciliation documentation"
-                 loading="lazy"
-                 style="width: 100%; max-width: 680px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);">
-            <figcaption style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.7rem;">Clean PDF receipts for reconciliation documentation and audit trail.</figcaption>
-        </figure>
-
-        <h2>Your Reconciliation Workflow</h2>
-        <ol>
-            <li><strong>Count Physical Cash</strong> - Count the bills and coins in your petty cash box</li>
-            <li><strong>Check SpendNote Balance</strong> - View your cash box's running balance (based on all logged transactions)</li>
-            <li><strong>Compare</strong> - Your counted cash should match the running balance shown in SpendNote</li>
-            <li><strong>Print the Daily Cash Report</strong> - For a single day, print the daily cash report: opening balance, cash in, cash out and expected closing balance, with lines to write in the counted cash, the over / short and both signatures</li>
-            <li><strong>Export Report</strong> - Generate a PDF or CSV export of all transactions for the period as your reconciliation documentation</li>
-            <li><strong>Investigate Discrepancies</strong> - If physical cash doesn't match, review the transaction log to find missing or incorrect entries</li>
-            <li><strong>Top Up the Fund</strong> - Once the count is explained, bring the box back to its float and record it on a <a href="/petty-cash-replenishment-form">petty cash replenishment form</a></li>
-        </ol>
-
-        <p>Doing the same reconciliation across two or three sites? The same logic scales: see how the <a href="/petty-cash-app" style="color: inherit; font-weight: inherit; text-decoration: underline;">cloud-based petty cash tool for multi-site teams</a> keeps a separate running balance per location, all on one dashboard.</p>
+        <p>Running two or three boxes? Each one keeps its own balance, all on one dashboard: see the <a href="/petty-cash-app">petty cash app</a>.</p>
 
         <div class="cta-box">
             <h3>Every Transaction Already Receipted &mdash; Reconciliation is a 5-Minute Job</h3>
@@ -611,17 +658,13 @@
         </div>
 
         <h2>Petty Cash Reconciliation FAQ</h2>
-        <p><strong>Does SpendNote automatically reconcile my petty cash?</strong><br>No. You still need to physically count your cash. But SpendNote gives you the exact digital record (running balance and transaction log) to compare against, making reconciliation much faster.</p>
-        <p><strong>Can I export reconciliation reports?</strong><br>Yes. Filter transactions by date range and cash box, then export to CSV or generate a summary PDF report for your records.</p>
-        <p><strong>What if I find a discrepancy?</strong><br>Review your transaction log in SpendNote to verify all cash handoffs were recorded. If a transaction was recorded incorrectly, an admin can void it (with a reason) and create a corrected entry. The void stays in your audit trail.</p>
+        <p><strong>What is petty cash reconciliation?</strong><br>Checking that the cash in the box plus the receipts paid out since the last top-up add up to the fixed float. If they do, every dollar is accounted for. If they don&rsquo;t, the difference is recorded as over or short and explained before the box is topped up.</p>
+        <p><strong>How do you reconcile petty cash?</strong><br>Stop payouts, count the cash by denomination, and total every receipt since the last top-up. Cash counted plus receipts should equal the float. Record the result with the date and two signatures, explain any difference, then top up by the float minus the cash counted.</p>
+        <p><strong>How often should petty cash be reconciled?</strong><br>Weekly suits most small businesses. Reconcile daily if the box moves a lot or several people use it, and always before a top-up and at month-end. A surprise count by someone other than the custodian now and then keeps the routine honest.</p>
+        <p><strong>What if petty cash is over or short?</strong><br>Write the difference down as over or short on the reconciliation, with a note. Don&rsquo;t cover a shortage from your own pocket or take out an overage. A few dollars is usually a counting or change error; a larger or repeated gap needs a proper look at the records.</p>
+        <p><strong>Does SpendNote automatically reconcile my petty cash?</strong><br>No. You still count the cash yourself. SpendNote keeps the running balance from every logged transaction, so you have the expected amount to count against, and the daily cash report gives you a printed sheet for the count, the over or short and both signatures.</p>
 
-        <div class="cta-box">
-            <h3>Simple Cash Tracking, One Receipt at a Time</h3>
-            <p>Every receipt you sign and print becomes part of your transaction record. Clear, lightweight, no accounting complexity. 14 days free, no credit card.</p>
-            <a href="/spendnote-signup" class="btn">Create First Receipt</a>
-        </div>
-
-        <p style="margin-top: 2rem; text-align: center;">Also see: <a href="/petty-cash-voucher-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">How to fill out a petty cash voucher</a>, <a href="/cash-advance-reconciliation" style="color: inherit; font-weight: inherit; text-decoration: underline;">Cash advance reconciliation</a>, <a href="/office-expense-reimbursement-form" style="color: inherit; font-weight: inherit; text-decoration: underline;">Office expense reimbursement form</a>, <a href="/digital-petty-cash-book" style="color: inherit; font-weight: inherit; text-decoration: underline;">Digital petty cash book</a>, <a href="/petty-cash-receipt-generator" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash receipt generator</a>, <a href="/petty-cash-does-not-balance" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash doesn't balance</a>, <a href="/petty-cash-audit-checklist" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash audit checklist</a>, <a href="/daily-cash-report-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">Daily cash report template</a>, <a href="/cash-count-sheet-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">Cash count sheet template</a>, <a href="/petty-cash-replenishment-form" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash replenishment form</a>, <a href="/petty-cash-app" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash app</a>.</p>
+        <p style="margin-top: 2rem; text-align: center;">Also see: <a href="/petty-cash-voucher-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">How to fill out a petty cash voucher</a>, <a href="/cash-advance-reconciliation" style="color: inherit; font-weight: inherit; text-decoration: underline;">Cash advance reconciliation</a>, <a href="/office-expense-reimbursement-form" style="color: inherit; font-weight: inherit; text-decoration: underline;">Office expense reimbursement form</a>, <a href="/digital-petty-cash-book" style="color: inherit; font-weight: inherit; text-decoration: underline;">Digital petty cash book</a>, <a href="/petty-cash-receipt-generator" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash receipt generator</a>, <a href="/petty-cash-does-not-balance" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash doesn't balance</a>, <a href="/petty-cash-audit-checklist" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash audit checklist</a>, <a href="/daily-cash-report-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">Daily cash report template</a>, <a href="/cash-count-sheet-template" style="color: inherit; font-weight: inherit; text-decoration: underline;">Cash count sheet template</a>, <a href="/petty-cash-replenishment-form" style="color: inherit; font-weight: inherit; text-decoration: underline;">Petty cash replenishment form</a>, <a href="/how-to-manage-petty-cash-small-business" style="color: inherit; font-weight: inherit; text-decoration: underline;">How to manage petty cash</a>.</p>
 
         <p style="text-align: center;">Need more info? Visit our <a href="/spendnote-pricing">pricing page</a> or <a href="/spendnote-faq">FAQ</a>.</p>
     </div>

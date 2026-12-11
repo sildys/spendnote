@@ -36,7 +36,7 @@
       "description": "End-of-shift cash drawer reconciliation, step by step. Track daily cash in and out, reconcile your drawer at shift end, and keep a clean audit trail — no spreadsheet needed.",
       "image": "https://spendnote.app/assets/images/seo/spendnote-office-petty-cash-transactions-dashboard.webp",
       "datePublished": "2026-02-27",
-      "dateModified": "2026-10-25",
+      "dateModified": "2026-12-11",
       "author": { "@type": "Organization", "name": "SpendNote", "url": "https://spendnote.app" },
       "publisher": {
         "@type": "Organization",
@@ -63,34 +63,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is cash drawer reconciliation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cash drawer reconciliation is the process of counting the physical cash in your drawer at the end of a shift or day and comparing it to the expected amount based on recorded transactions. Any difference (overage or shortage) is documented."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How often should you reconcile a cash drawer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At minimum, reconcile at the end of every shift. High-volume cash businesses often reconcile at both the start and end of each shift to establish a clear opening float and closing count."
+            "text": "At minimum, at the end of every shift. High-volume cash operations often do a mid-shift count too. The key is consistency: if you reconcile every shift, discrepancies are easy to isolate."
           }
         },
         {
           "@type": "Question",
-          "name": "What causes cash drawer discrepancies?",
+          "name": "What's an acceptable cash drawer variance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Common causes include incorrect change given, unrecorded transactions, math errors in manual logs, theft, or misrouted cash (e.g. cash put in wrong register). A documented receipt for every transaction eliminates most of these."
+            "text": "Most businesses set a tolerance of $1–$5 per shift for small discrepancies. Anything above that requires investigation and documentation. Recurring small variances in the same direction are a red flag even if they stay under the threshold."
           }
         },
         {
           "@type": "Question",
-          "name": "Can SpendNote help with cash drawer reconciliation?",
+          "name": "Why does cash come up short at shift change?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. SpendNote tracks every cash-in and cash-out transaction with receipts. At the end of a shift, your transaction history gives you the exact expected balance. You can export to CSV or filter by date and cash box for reconciliation."
+            "text": "Usually a documentation gap during the handover: a payout made by one shift but logged by the next, a small expense nobody logged, wrong change, or a miscount. Counting together and signing the handover amount shows on which side of the change the gap happened."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should cash be counted at shift change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The outgoing and incoming person count together, denomination by denomination, while no cash moves. They write down one agreed total and both sign it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need special software for cash drawer reconciliation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You need a documented record of every cash transaction. SpendNote gives you that. A spreadsheet works too — the difference is that SpendNote generates a receipt at the time of each transaction, so the documentation happens as you work, not as a separate step."
           }
         }
       ]
@@ -266,8 +274,18 @@
 
         <div class="use-case-box">
             <h3>Timing Errors</h3>
-            <p>A transaction from the previous shift recorded in the current one, or vice versa. Timestamped receipts eliminate ambiguity.</p>
+            <p>Shift A pays out cash at 2:55 PM but hasn&rsquo;t logged it yet. Shift B arrives at 3:00 PM, counts, and finds the drawer short. Nothing is missing; the entry is late. Timestamped entries show which shift each one belongs to.</p>
         </div>
+
+        <h2>Cash Short at Shift Change?</h2>
+        <p>Shift change is where most drawer gaps start: one person stops tracking, another starts, and something falls between them. The outgoing person counts $480, the incoming one counts $470, and without a shared count nobody can say who was right. A short handover routine closes that gap:</p>
+        <ol class="step-list">
+            <li><span><strong>Freeze the drawer.</strong> No cash moves while the handover count is happening. Five minutes of discipline saves an hour of searching.</span></li>
+            <li><span><strong>Count together.</strong> The outgoing and incoming person count side by side on a <a href="/cash-count-sheet-template">cash count sheet</a> and agree on one number.</span></li>
+            <li><span><strong>Sign the handover.</strong> Both sign a <a href="/cash-handoff-receipt">cash handoff receipt</a> for that amount. If the drawer is short later, you know it happened after the handover.</span></li>
+            <li><span><strong>Check late entries first.</strong> If the count is off, look at transactions logged just before or after the change of shift. That is where &ldquo;phantom&rdquo; shortages come from.</span></li>
+        </ol>
+        <p>If the same shift keeps coming up short, look at the process before the people: more transactions, more change given, newer staff. For a recurring gap in a petty cash box rather than a till, see <a href="/petty-cash-does-not-balance">petty cash doesn&rsquo;t balance</a>.</p>
 
         <div class="cta-box">
             <h3>Close Every Shift With Receipts Already in Place</h3>
@@ -292,13 +310,19 @@
         <p><strong>How often should you reconcile a cash drawer?</strong><br>
         At minimum, at the end of every shift. High-volume cash operations often do a mid-shift count too. The key is consistency: if you reconcile every shift, discrepancies are easy to isolate.</p>
 
-        <p><strong>What's an acceptable cash drawer variance?</strong><br>
+        <p><strong>What&rsquo;s an acceptable cash drawer variance?</strong><br>
         Most businesses set a tolerance of $1–$5 per shift for small discrepancies. Anything above that requires investigation and documentation. Recurring small variances in the same direction are a red flag even if they stay under the threshold.</p>
+
+        <p><strong>Why does cash come up short at shift change?</strong><br>
+        Usually a documentation gap during the handover: a payout made by one shift but logged by the next, a small expense nobody logged, wrong change, or a miscount. Counting together and signing the handover amount shows on which side of the change the gap happened.</p>
+
+        <p><strong>How should cash be counted at shift change?</strong><br>
+        The outgoing and incoming person count together, denomination by denomination, while no cash moves. They write down one agreed total and both sign it.</p>
 
         <p><strong>Do I need special software for cash drawer reconciliation?</strong><br>
         No. You need a documented record of every cash transaction. SpendNote gives you that. A spreadsheet works too — the difference is that SpendNote generates a receipt at the time of each transaction, so the documentation happens as you work, not as a separate step.</p>
 
-        <p style="margin-top: 2rem;">Also see: <a href="/bank-deposit-log">Bank deposit log</a>, <a href="/cash-float-vs-petty-cash">Cash float vs petty cash</a>, <a href="/cash-handoff-receipt">Cash handoff receipt</a>, <a href="/cash-discrepancy-between-shifts">Cash discrepancy between shifts</a>, <a href="/petty-cash-does-not-balance">Petty cash doesn't balance</a>, <a href="/digital-petty-cash-book">Digital petty cash book</a>, <a href="/petty-cash-how-much-to-keep">How much petty cash to keep</a>, <a href="/daily-cash-report-template">Daily cash report template</a>, <a href="/cash-count-sheet-template">Cash count sheet template</a>, <a href="/two-person-cash-count-policy">Two-person cash count policy</a>.</p>
+        <p style="margin-top: 2rem;">Also see: <a href="/bank-deposit-log">Bank deposit log</a>, <a href="/cash-float-vs-petty-cash">Cash float vs petty cash</a>, <a href="/cash-handoff-receipt">Cash handoff receipt</a>, <a href="/petty-cash-does-not-balance">Petty cash doesn't balance</a>, <a href="/digital-petty-cash-book">Digital petty cash book</a>, <a href="/petty-cash-how-much-to-keep">How much petty cash to keep</a>, <a href="/daily-cash-report-template">Daily cash report template</a>, <a href="/cash-count-sheet-template">Cash count sheet template</a>, <a href="/two-person-cash-count-policy">Two-person cash count policy</a>.</p>
         <p style="text-align: center;">See <a href="/spendnote-pricing">pricing</a> or visit our <a href="/spendnote-faq">FAQ</a> for more info.</p>
     </div>
 

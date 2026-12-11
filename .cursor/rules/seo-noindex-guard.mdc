@@ -34,7 +34,35 @@ Both must contain `content="index, follow"`. Anything else (`noindex`, `noindex,
 
 All SEO content pages are `index, follow`. Only app, account and utility pages are `noindex` (dashboard, login/signup, settings, transaction/contact/cash-box screens, receipt print/PDF/email views, password reset, invite, offline, 404, open-billing/open-pricing, privacy/terms). Linking to those from content pages is fine only for real navigation (log in, sign up, pricing).
 
-Merged pages: `petty-cash-voucher-sample` and `how-to-fill-out-petty-cash-voucher` 301 to `/petty-cash-voucher-template` (see `_redirects`). Never link to the old URLs; use `/petty-cash-voucher-template`.
+Merged pages (301 in `_redirects`; never link to the old URLs):
+- `petty-cash-voucher-sample`, `how-to-fill-out-petty-cash-voucher` → `/petty-cash-voucher-template`
+- `petty-cash-software` → `/petty-cash-app`
+- `small-business-cash-receipt` → `/cash-receipt-template`
+- `boss-cant-see-where-cash-goes`, `who-has-the-cash-right-now` → `/manage-petty-cash-remotely`
+- `who-took-money-from-cash-box` → `/petty-cash-does-not-balance`
+- `cash-discrepancy-between-shifts` → `/cash-drawer-reconciliation`
+
+## Topic owners (avoid cannibalization)
+
+One page owns each question. Other pages give one sentence and link to the owner; they don't repeat the section or the FAQ.
+
+| Topic | Owner |
+|---|---|
+| Reconciliation procedure, how often to count, over/short | `/petty-cash-reconciliation` |
+| Diagnosing a shortage, who took the money, lost receipt | `/petty-cash-does-not-balance` |
+| Till/drawer close, shift handover gaps | `/cash-drawer-reconciliation` |
+| Top-up request and amount | `/petty-cash-replenishment-form` |
+| Float size, per-payment limit | `/petty-cash-how-much-to-keep` |
+| Storage, overnight, who gets the key | `/where-to-keep-petty-cash` |
+| Written rules / policy wording | `/petty-cash-policy-template` |
+| Theft, fraud, warning signs of fraud | `/petty-cash-security-tips` |
+| Custodian role and handover | `/petty-cash-custodian` |
+| Owner's weekly routine | `/how-to-manage-petty-cash-small-business` |
+| Seeing balances / who has the cash remotely, phone use | `/manage-petty-cash-remotely` |
+| Proof of cash payment | `/cash-payment-received-proof` |
+| Employee paid own money, paid back | `/office-expense-reimbursement-form` |
+
+Before adding an FAQ or H2, check that no other indexed page already answers the same question.
 
 The list above goes stale: always run the sweep below instead of trusting it.
 
