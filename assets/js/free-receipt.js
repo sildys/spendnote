@@ -67,7 +67,7 @@
                 '<div id="frPreview"></div>' +
                 '<div class="fr-upsell" id="frUpsell">' +
                     '<div><h3 id="frUpsellTitle">Writing receipts every week?</h3>' +
-                    '<p>SpendNote numbers and saves every receipt, adds your logo and keeps a running cash balance. Find any receipt in seconds.</p></div>' +
+                    '<p>With SpendNote both sides sign on screen, right on your phone, so there is nothing to print. Every receipt is numbered, saved with your logo and searchable.</p></div>' +
                     '<a href="/spendnote-signup" class="btn btn-white" data-cta="maker-upsell">Try it free for 14 days <i class="fas fa-arrow-right"></i></a>' +
                 '</div>' +
             '</div>' +
@@ -85,30 +85,6 @@
     var form = document.getElementById('frForm');
     var preview = document.getElementById('frPreview');
     var f = form.elements;
-
-    var ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-    var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-    function under1000(n) {
-        var out = [];
-        if (n >= 100) { out.push(ONES[Math.floor(n / 100)] + ' hundred'); n %= 100; }
-        if (n >= 20) { out.push(TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : '')); }
-        else if (n > 0) { out.push(ONES[n]); }
-        return out.join(' ');
-    }
-    function toWords(num) {
-        if (!isFinite(num) || num < 0 || num >= 1e12) return '';
-        var whole = Math.floor(num);
-        var cents = Math.round((num - whole) * 100);
-        if (cents === 100) { whole += 1; cents = 0; }
-        var parts = [];
-        [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand'], [1, '']].forEach(function (u) {
-            var chunk = Math.floor(whole / u[0]) % 1000;
-            if (chunk) parts.push(under1000(chunk) + (u[1] ? ' ' + u[1] : ''));
-        });
-        var words = parts.length ? parts.join(' ') : 'zero';
-        words = words.charAt(0).toUpperCase() + words.slice(1);
-        return words + ' and ' + String(cents).padStart(2, '0') + '/100';
-    }
 
     function parseAmount(v) {
         var s = String(v || '').replace(/[^0-9.,]/g, '');
@@ -173,7 +149,6 @@
 
         var n = parseAmount(d.amount);
         var amountText = n == null ? '' : (d.cur || '') + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        if (!H) r.appendChild(el('p', 'fr-r-words', n == null ? '' : 'Amount in words: ' + toWords(n)));
 
         var total = el('div', 'fr-r-total');
         total.appendChild(el('span', null, L.total));
@@ -287,7 +262,7 @@
         render();
 
         var up = document.getElementById('frUpsell');
-        document.getElementById('frUpsellTitle').textContent = 'Done! Want every receipt saved and numbered for you?';
+        document.getElementById('frUpsellTitle').textContent = 'Done! Next time skip the printer: both sides can sign on screen in SpendNote.';
         up.classList.remove('fr-pop');
         void up.offsetWidth;
         up.classList.add('fr-pop');
