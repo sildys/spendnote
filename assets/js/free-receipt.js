@@ -9,13 +9,13 @@
     var titles = { cash: 'Cash Receipt', deposit: 'Deposit Receipt', petty: 'Petty Cash Receipt', handover: 'Cash Handover Form' };
     var defaultTitle = root.getAttribute('data-title') || titles[kind] || titles.cash;
     var L = H ? {
-        title: 'Form title', no: 'Form no.', from: 'Handed over by', to: 'Received by', forField: 'Cash box / till',
-        forKey: 'Cash box / till', amount: 'Amount handed over', total: 'Amount handed over',
-        sigFrom: 'Handed over by (signature)', sigTo: 'Received by (signature)', foot: ' \u00b7 free cash handover form at spendnote.app',
-        phFrom: 'e.g. Anna Brooks (morning shift)', phTo: 'e.g. Ben Walsh (evening shift)', phFor: 'e.g. Front till'
+        title: 'Form title', no: 'Form no.', from: 'From (handing over)', to: 'To (receiving)', forField: 'Description',
+        forKey: 'Description', amount: 'Amount handed over', total: 'Total handed over', fromKey: 'From', toKey: 'To',
+        sigFrom: 'Issued by', sigTo: 'Received by', foot: ' \u00b7 free cash handover form at spendnote.app',
+        phFrom: 'e.g. Anna Brooks (morning shift)', phTo: 'e.g. Ben Walsh (evening shift)', phFor: 'e.g. Till float at shift change'
     } : {
         title: 'Receipt title', no: 'Receipt no.', from: 'Received from (payer)', to: 'Received by', forField: 'For (description)',
-        forKey: 'For', amount: 'Amount', total: 'Total received',
+        forKey: 'For', amount: 'Amount', total: 'Total received', fromKey: 'Received from', toKey: 'Received by',
         sigFrom: 'Paid by (signature)', sigTo: 'Received by (signature)', foot: ' \u00b7 free cash receipt maker at spendnote.app',
         phFrom: 'e.g. Jordan Blake', phTo: 'e.g. Maria Lopez', phFor: 'e.g. Cleaning, October 14'
     };
@@ -46,7 +46,7 @@
                 '</div>' +
                 (H ? '<div class="fr-row">' : '') +
                 '<div class="fr-field"><label for="fr-for">' + L.forField + '</label><input id="fr-for" name="for" maxlength="90" placeholder="' + L.phFor + '"></div>' +
-                (H ? '<div class="fr-field"><label for="fr-time">Time</label><input id="fr-time" name="time" type="time"></div></div>' : '') +
+                (H ? '<div class="fr-field"><label for="fr-box">Cash box</label><input id="fr-box" name="box" maxlength="40" placeholder="e.g. Front till"></div></div>' : '') +
                 '<div class="fr-row">' +
                     '<div class="fr-field"><label for="fr-amount">' + L.amount + '</label><div class="fr-amount">' +
                         '<select id="fr-cur" name="cur" aria-label="Currency"><option value="$">$</option><option value="€">€</option><option value="£">£</option><option value="CA$">CA$</option><option value="A$">A$</option><option value="₹">₹</option><option value="">Other</option></select>' +
@@ -54,6 +54,7 @@
                     '</div></div>' +
                     '<div class="fr-field"><label for="fr-date">Date</label><input id="fr-date" name="date" type="date"></div>' +
                 '</div>' +
+                (H ? '<div class="fr-field"><label for="fr-notes">Notes</label><input id="fr-notes" name="notes" maxlength="120" placeholder="e.g. Counted together, $2 short against expected"></div>' : '') +
                 '<label class="fr-check"><input type="checkbox" id="fr-two" name="two" checked> Print 2 copies on one page (one for each side)</label>' +
                 '<div class="fr-actions">' +
                     '<button type="submit" class="btn btn-go btn-big" id="frPrintBtn"><i class="fas fa-print"></i> Print or save as PDF</button>' +
@@ -150,14 +151,14 @@
         meta.appendChild(el('b', null, fmtDate(d.date) || '____________'));
         if (H) {
             meta.appendChild(el('br'));
-            meta.appendChild(document.createTextNode('Time: '));
-            meta.appendChild(el('b', null, d.time || '________'));
+            meta.appendChild(document.createTextNode('Cash box: '));
+            meta.appendChild(el('b', null, d.box || '__________'));
         }
         top.appendChild(meta);
         r.appendChild(top);
 
         var parties = el('div', 'fr-r-parties');
-        [[H ? 'Handed over by' : 'Received from', d.from], ['Received by', d.to]].forEach(function (p) {
+        [[L.fromKey, d.from], [L.toKey, d.to]].forEach(function (p) {
             var c = el('div');
             c.appendChild(el('div', 'fr-r-k', p[0]));
             c.appendChild(val(p[1]));
@@ -179,8 +180,12 @@
         total.appendChild(el('strong', null, amountText || '________'));
         r.appendChild(total);
         if (H) {
-            r.appendChild(el('div', 'fr-r-method', '\u2610 Counted together by both people before signing'));
-            r.appendChild(el('div', 'fr-r-method', 'Difference against expected (if any): ______________'));
+            var notesKey = el('div', 'fr-r-k', 'Notes');
+            notesKey.style.marginTop = '16px';
+            r.appendChild(notesKey);
+            var notes = el('div', 'fr-r-line');
+            notes.appendChild(val(d.notes));
+            r.appendChild(notes);
         } else {
             r.appendChild(el('div', 'fr-r-method', 'Paid in: Cash'));
         }
@@ -202,7 +207,7 @@
         return {
             title: f.title.value.trim(), no: f.no.value.trim(), from: f.from.value.trim(), to: f.to.value.trim(),
             for: f['for'].value.trim(), cur: f.cur.value, amount: f.amount.value.trim(), date: f.date.value,
-            time: H ? f.time.value : '', two: f.two.checked
+            box: H ? f.box.value.trim() : '', notes: H ? f.notes.value.trim() : '', two: f.two.checked
         };
     }
 
@@ -228,8 +233,8 @@
         f.two.checked = !s || s.two !== false;
         f.date.value = today();
         if (H) {
-            var n = new Date();
-            f.time.value = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+            f.box.value = (s && s.box) || '';
+            f.notes.value = '';
         }
     }
 
@@ -277,6 +282,7 @@
         f.no.value = nextNumber(d.no);
         f['for'].value = '';
         f.amount.value = '';
+        if (H) f.notes.value = '';
         save();
         render();
 
