@@ -98,6 +98,18 @@ If a chat thread freezes / context is lost: in the new thread say:
 - [ ] **AUDIT-L6** Sentry environment tagging és release címkézés finomítása.
 - [ ] **AUDIT-L7** Contact list pagination nagy adathalmazra.
 
+## SEO-takarítás és tartalmi pontosítás (2026-12-11)
+
+**Háttér:** GSC május vs. december: a megjelenések az egész petty cash klaszterben esnek (pl. how-much 844 → 25, cash-float 358 → 24, where-to-keep 160 → 8), tehát nagyrészt site-szintű csökkenés. A nulla megjelenésű oldalak technikailag rendben (200, index, canonical, sitemap); indexelési állapotot a GSC „Oldalak” jelentése dönti el (a felhasználótól kérve).
+
+**Élesítve:**
+- `0e7fab0`: `/petty-cash-how-much-to-keep` címletmatek javítva (a $500-as példa és a $300-as mix hibás volt; ChatGPT jelezte), egy ellenőrzött $100/$200/$300/$500 táblázat; a címből kikerült a „Cash Float Example” (kannibalizáció a `/cash-float-vs-petty-cash`-sel). Ez a commit véletlenül a két voucher-oldal törlését is vitte, a 301-ek a következő commitban jöttek.
+- Nagy csomag: 5 noindex oldal újraírva és indexelhető (`what-is-petty-cash` definíció, `how-to-manage-petty-cash-small-business` rutin, `petty-cash-voucher-template` kitöltővel, `petty-cash-log-template` nyomtatható naplóval, `petty-cash-policy-template` nyomtatható mintaszabályzattal); `petty-cash-voucher-sample` és `how-to-fill-out-petty-cash-voucher` 301 → voucher-template; 9 app-oldal (dashboard, 404, receipt/PDF/email nézetek, jelszó-reset stb.) `noindex, nofollow`; resources hub + szövegközi linkek.
+- Webhely-szintű szám-audit (`tmp/audit_*.py` a repón kívül): `how-to-start` $300-as mix ($237 volt) javítva; `construction-site-petty-cash` float-tartomány összhangba hozva ($300–$750); a feltöltés logikája mindenhol: float − megszámolt készpénz, eltérés over/short-ként.
+- Pro-funkciók jelölése ahol hiányzott (szerepkörök, korlátlan kassza, email nyugta): digital-petty-cash-book, manage-remotely, app-vs-excel, cash-drawer, cash-deposit, event, office-expense, audit-checklist, petty-cash-app, cash-handoff, petty-cash-software.
+
+**Nyitott:** döntés `petty-cash-software` → `petty-cash-app` és `small-business-cash-receipt` → `cash-receipt-template` összevonásról (felhasználó); GSC görbe a how-much oldalról (május vége vagy nov. 7 utáni esés); GSC-ben indexelés kérése az 5 új oldalra.
+
 ## Where we are now (last updated: 2026-10-17 — ingyenes nyugtakitöltő, logócsere, Ads 10 USD/nap, schema, YouTube, termékfrissítő levél)
 
 ### Ma élesítve (commitok a main-en)

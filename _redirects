@@ -30,3 +30,9 @@
 /cash-boxes /spendnote-cash-box-list.html 200
 /privacy /spendnote-privacy.html 200
 /terms /spendnote-terms.html 200
+
+# Voucher pages merged into one (2026-12-11)
+/petty-cash-voucher-sample /petty-cash-voucher-template 301
+/petty-cash-voucher-sample.html /petty-cash-voucher-template 301
+/how-to-fill-out-petty-cash-voucher /petty-cash-voucher-template 301
+/how-to-fill-out-petty-cash-voucher.html /petty-cash-voucher-template 301

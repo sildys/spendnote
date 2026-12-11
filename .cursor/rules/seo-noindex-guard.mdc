@@ -30,17 +30,13 @@ Both must contain `content="index, follow"`. Anything else (`noindex`, `noindex,
 | `index, follow` | `noindex, *`    | ❌ Find an indexable replacement target, or skip |
 | `noindex, *`    | any            | ❌ Skip — nothing flows from a noindex page |
 
-## Known noindex pages (audit baseline, 2026-04-25)
+## Current state (2026-12-11)
 
-These are intentionally `noindex` and **must not be linked TO** from indexable pages:
-- `petty-cash-voucher-template.html`
-- `petty-cash-voucher-sample.html`
-- `cash-receipt-template.html`
-- `petty-cash-log-template.html`
-- `what-is-petty-cash.html`
-- `how-to-manage-petty-cash-small-business.html`
+All SEO content pages are `index, follow`. Only app, account and utility pages are `noindex` (dashboard, login/signup, settings, transaction/contact/cash-box screens, receipt print/PDF/email views, password reset, invite, offline, 404, open-billing/open-pricing, privacy/terms). Linking to those from content pages is fine only for real navigation (log in, sign up, pricing).
 
-If you need a "voucher" target, link to `how-to-fill-out-petty-cash-voucher.html` (indexable) instead.
+Merged pages: `petty-cash-voucher-sample` and `how-to-fill-out-petty-cash-voucher` 301 to `/petty-cash-voucher-template` (see `_redirects`). Never link to the old URLs; use `/petty-cash-voucher-template`.
+
+The list above goes stale: always run the sweep below instead of trusting it.
 
 ## When in doubt
 
