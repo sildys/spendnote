@@ -34,7 +34,7 @@
       "@type": "WebApplication",
       "name": "Cash Advance Settlement Sheet",
       "url": "https://spendnote.app/cash-advance-reconciliation",
-      "description": "Fill in the advance, what was spent and the cash handed back. The sheet shows whether it is settled, short or owed to the person who held the cash. Print it or save a PDF. No sign-up.",
+      "description": "Fill in the advance, what was spent and the cash handed back. The sheet shows whether it is settled or how much is not accounted for. Print it or save a PDF. No sign-up.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript",
@@ -46,7 +46,7 @@
       },
       "featureList": [
         "Advance amount, purchases and cash handed back on one sheet",
-        "Shows settled, not accounted for, or owed to the holder",
+        "Shows settled or how much is not accounted for",
         "Signature lines for the person handing back and the person receiving",
         "Print or save as PDF from the print window",
         "Choice of currency",
@@ -94,15 +94,15 @@
           "name": "What is cash advance reconciliation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is either missing cash or money the person paid out of their own pocket."
+            "text": "It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is cash nobody has accounted for yet: a missing receipt, a forgotten purchase or missing money."
           }
         },
         {
           "@type": "Question",
-          "name": "What if they spent more than the advance?",
+          "name": "What if they paid for something with their own money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then nothing comes back and the result is money owed to the person who held the cash. Write the amount on the sheet, pay it back, and give them a receipt for that payment too, so the advance closes at zero."
+            "text": "That is not part of the advance, because nobody can spend more cash than they were handed. Pay them back separately as a reimbursement, with its own receipt, and keep the advance sheet to the cash that was actually handed over."
           }
         },
         {
@@ -287,7 +287,7 @@
 
         <div class="settle-formula">Advance &minus; what was spent &minus; cash handed back = 0</div>
 
-        <p>If the result is more than zero, some cash is not accounted for. If it is less than zero, the person who held the cash paid the difference out of their own pocket, and you owe it to them.</p>
+        <p>If the result is more than zero, some cash is not accounted for. It cannot go below zero: nobody can spend more cash than they were handed. If someone paid extra with their own money, that is a separate reimbursement, not part of the advance; see the <a href="/office-expense-reimbursement-form">office expense reimbursement form</a>.</p>
 
         <h2>Example: A $1,000 Float for a Shoot Day</h2>
 
@@ -310,7 +310,7 @@
 
         <p>$1,000 minus $813.50 means <strong>$186.50 should come back</strong>. The assistant hands back $186.50, both sign, and the advance is settled.</p>
 
-        <p>If only $176.50 comes back, the sheet shows <strong>$10.00 not accounted for</strong>. Usually that is a taxi with no receipt. Write it on the sheet with a note, and the producer signs off on it. If the day ran over and the assistant spent $1,040, the sheet shows <strong>$40.00 owed to the assistant</strong>, so they get it back instead of quietly absorbing it.</p>
+        <p>If only $176.50 comes back, the sheet shows <strong>$10.00 not accounted for</strong>. Usually that is a taxi with no receipt. Write it on the sheet with a note, and the producer signs off on it.</p>
 
         <h2>Who Hands Out Cash Like This</h2>
 
@@ -345,7 +345,7 @@
             <li><strong>&ldquo;I&rsquo;ll bring the change tomorrow.&rdquo;</strong> Tomorrow there is a new advance, and the two blur together. Settle one before the next goes out.</li>
             <li><strong>Receipts in a pocket, amounts in someone&rsquo;s head.</strong> Writing each purchase down when it happens takes seconds; rebuilding the day from memory at night takes much longer.</li>
             <li><strong>Nobody signs when the cash comes back.</strong> A week later the person who returned it has nothing to show, and the person who received it isn&rsquo;t sure of the amount.</li>
-            <li><strong>Out-of-pocket spending goes unrecorded.</strong> When the advance runs out and someone pays the rest themselves, write it down, or they end up quietly paying for your shoot.</li>
+            <li><strong>Out-of-pocket spending goes unrecorded.</strong> When the advance runs out and someone pays the rest with their own money, pay it back as a separate reimbursement, or they end up quietly paying for your shoot.</li>
         </ul>
 
         <h2>Several Employees Holding Company Cash at Once</h2>
@@ -361,11 +361,11 @@
             <tbody>
                 <tr><td>Dan</td><td class="num">$600.00</td><td class="num">$512.40</td><td class="num">$87.60</td><td>Settled</td></tr>
                 <tr><td>Rosa</td><td class="num">$400.00</td><td class="num">$318.75</td><td class="num">$71.25</td><td>$10.00 short</td></tr>
-                <tr><td>Kim</td><td class="num">$250.00</td><td class="num">$263.10</td><td class="num">$0.00</td><td>You owe $13.10</td></tr>
+                <tr><td>Kim</td><td class="num">$250.00</td><td class="num">$231.40</td><td class="num">$18.60</td><td>Settled</td></tr>
             </tbody>
         </table>
 
-        <p>Dan is settled. Rosa&rsquo;s $10.00 is not accounted for: it is the missing taxi receipt from the shoot example all over again: find the receipt or write a note and sign it off before her next advance goes out. Kim paid $13.10 out of her own pocket, so you pay her back and her advance closes at zero.</p>
+        <p>Dan and Kim are settled. Rosa&rsquo;s $10.00 is not accounted for: it is the missing taxi receipt from the shoot example all over again: find the receipt or write a note and sign it off before her next advance goes out.</p>
 
         <p>What keeps this under control:</p>
 
@@ -430,12 +430,12 @@
 
             <div class="faq-item">
                 <h3>What is cash advance reconciliation?</h3>
-                <p>It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is either missing cash or money the person paid out of their own pocket.</p>
+                <p>It is checking that a cash advance is fully accounted for: the advance minus what was spent minus the cash handed back should come to zero. If it does, the advance is settled. If not, the difference is cash nobody has accounted for yet: a missing receipt, a forgotten purchase or missing money.</p>
             </div>
 
             <div class="faq-item">
-                <h3>What if they spent more than the advance?</h3>
-                <p>Then nothing comes back and the result is money owed to the person who held the cash. Write the amount on the sheet, pay it back, and give them a receipt for that payment too, so the advance closes at zero.</p>
+                <h3>What if they paid for something with their own money?</h3>
+                <p>That is not part of the advance, because nobody can spend more cash than they were handed. Pay them back separately as a reimbursement, with its own receipt, and keep the advance sheet to the cash that was actually handed over.</p>
             </div>
 
             <div class="faq-item">
@@ -555,7 +555,7 @@
         </div>
     </footer>
 <div class="m-cta" id="mCta"><a href="#maker" class="btn btn-go btn-big" data-cta="sticky-maker">Settle an advance &mdash; free</a></div>
-<script src="/assets/js/free-advance-settlement.js?v=1" defer></script>
+<script src="/assets/js/free-advance-settlement.js?v=2" defer></script>
 <script src="/assets/js/lp.js?v=3" defer></script>
 </body>
 </html>

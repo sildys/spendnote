@@ -232,7 +232,7 @@
         var s = el('div', 'cr-r-summary');
         s.appendChild(sumLine('Advance given', d.advance == null ? '' : money(d.advance, d.cur)));
         s.appendChild(sumLine('\u2212 Total spent', d.spent == null ? '' : money(d.spent, d.cur)));
-        var dueLabel = d.due != null && d.due < -0.004 ? '= Spent over the advance' : '= Cash that should come back';
+        var dueLabel = d.due != null && d.due < -0.004 ? '= More than was handed over' : '= Cash that should come back';
         s.appendChild(sumLine(dueLabel, d.due == null ? '' : money(Math.abs(d.due), d.cur), 'cr-r-key'));
         s.appendChild(sumLine('Cash handed back', d.returned == null ? '' : money(d.returned, d.cur)));
         var resText = '';
@@ -240,7 +240,7 @@
         if (d.open != null) {
             if (Math.abs(d.open) < 0.005) { resText = 'Settled'; resCls = 'cr-ok'; }
             else if (d.open > 0) { resText = 'Not accounted for ' + money(d.open, d.cur); resCls = 'cr-bad'; }
-            else { resText = 'Owed to ' + (d.to ? d.to.split(',')[0] : 'the holder') + ' ' + money(-d.open, d.cur); resCls = 'cr-warn'; }
+            else { resText = 'Check the amounts: ' + money(-d.open, d.cur) + ' more than was handed over'; resCls = 'cr-warn'; }
         }
         s.appendChild(sumLine('Result', resText, 'cr-r-key ' + resCls));
         r.appendChild(s);
