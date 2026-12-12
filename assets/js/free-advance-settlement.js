@@ -45,6 +45,11 @@
                     '<div class="fr-field"><label for="as-back">Cash handed back</label><input id="as-back" name="back" type="text" inputmode="decimal" placeholder="Leave empty to fill in by hand" maxlength="14"></div>' +
                 '</div>' +
                 '<div class="cr-group">' +
+                    '<div class="cr-group-head"><span><i class="fas fa-plus-circle"></i> Extra cash given later</span><span class="cr-sum" id="asExtraSum"></span></div>' +
+                    '<div id="asExtra"></div>' +
+                    '<button type="button" class="cr-add" id="asAddExtra"><i class="fas fa-plus"></i> Add cash given later</button>' +
+                '</div>' +
+                '<div class="cr-group">' +
                     '<div class="cr-group-head"><span><i class="fas fa-receipt"></i> What was spent</span><span class="cr-sum" id="asSpentSum"></span></div>' +
                     '<div id="asLines"></div>' +
                     '<button type="button" class="cr-add" id="asAdd"><i class="fas fa-plus"></i> Add a purchase</button>' +
@@ -71,6 +76,7 @@
     var preview = document.getElementById('frPreview');
     var f = form.elements;
     var list = document.getElementById('asLines');
+    var extraList = document.getElementById('asExtra');
 
     function parseAmount(v) {
         var s = String(v || '').replace(/[^0-9.,-]/g, '');
@@ -101,14 +107,15 @@
         return e;
     }
 
-    function addLine(desc, amount) {
+    function addLine(desc, amount, target) {
+        var into = target || list;
         var row = el('div', 'cr-line');
         var d = el('input');
         d.type = 'text';
         d.maxLength = 60;
         d.className = 'cr-desc';
-        d.placeholder = 'e.g. Props, hardware store';
-        d.setAttribute('aria-label', 'Purchase description');
+        d.placeholder = into === extraList ? 'e.g. Wed, Oct 16: more for parking' : 'e.g. Props, hardware store';
+        d.setAttribute('aria-label', into === extraList ? 'Extra cash description' : 'Purchase description');
         d.value = desc || '';
         var a = el('input');
         a.type = 'text';
@@ -116,7 +123,7 @@
         a.inputMode = 'decimal';
         a.className = 'cr-amt';
         a.placeholder = '0.00';
-        a.setAttribute('aria-label', 'Amount');
+        a.setAttribute('aria-label', into === extraList ? 'Extra cash amount' : 'Amount');
         a.value = amount || '';
         var x = el('button', 'cr-del');
         x.type = 'button';
@@ -125,13 +132,13 @@
         row.appendChild(d);
         row.appendChild(a);
         row.appendChild(x);
-        list.appendChild(row);
+        into.appendChild(row);
         return row;
     }
 
-    function readLines() {
+    function readLines(target) {
         var out = [];
-        list.querySelectorAll('.cr-line').forEach(function (r) {
+        (target || list).querySelectorAll('.cr-line').forEach(function (r) {
             out.push({ desc: r.querySelector('.cr-desc').value.trim(), amount: r.querySelector('.cr-amt').value.trim() });
         });
         return out;
@@ -141,19 +148,24 @@
         var d = {
             title: f.title.value.trim(), date: f.date.value, to: f.to.value.trim(), by: f.by.value.trim(),
             purpose: f.purpose.value.trim(), given: f.given.value, cur: f.cur.value, adv: f.adv.value.trim(),
-            back: f.back.value.trim(), notes: f.notes.value.trim(), lines: readLines()
+            back: f.back.value.trim(), notes: f.notes.value.trim(), lines: readLines(), extra: readLines(extraList)
         };
         d.advance = parseAmount(d.adv);
-        var any = false;
-        d.spent = d.lines.reduce(function (s, l) {
-            var n = parseAmount(l.amount);
-            if (n == null) return s;
-            any = true;
-            return s + n;
-        }, 0);
-        if (!any) d.spent = null;
+        function total(lines) {
+            var any = false;
+            var t = lines.reduce(function (s, l) {
+                var n = parseAmount(l.amount);
+                if (n == null) return s;
+                any = true;
+                return s + n;
+            }, 0);
+            return any ? t : null;
+        }
+        d.spent = total(d.lines);
+        d.extraTotal = total(d.extra);
+        d.handed = d.advance == null ? null : d.advance + (d.extraTotal || 0);
         d.returned = parseAmount(d.back);
-        d.due = d.advance == null ? null : d.advance - (d.spent || 0);
+        d.due = d.handed == null ? null : d.handed - (d.spent || 0);
         d.open = (d.due == null || d.returned == null) ? null : d.due - d.returned;
         return d;
     }
@@ -202,6 +214,29 @@
         advRow.appendChild(blankOr(d.advance == null ? '' : money(d.advance, d.cur), 'cr-r-strong'));
         r.appendChild(advRow);
 
+        var extraRows = d.extra.filter(function (l) { return l.desc || l.amount; });
+        if (extraRows.length) {
+            var ew = el('div', 'cr-r-block');
+            var et = el('table', 'cr-r-table');
+            var eh = el('tr');
+            eh.appendChild(el('th', null, 'Extra cash given later'));
+            eh.appendChild(el('th', 'cr-r-num', 'Amount'));
+            et.appendChild(eh);
+            extraRows.forEach(function (l) {
+                var tr = el('tr');
+                var n = parseAmount(l.amount);
+                tr.appendChild(el('td', null, l.desc || ''));
+                tr.appendChild(el('td', 'cr-r-num', n == null ? '' : money(n, d.cur)));
+                et.appendChild(tr);
+            });
+            var ef = el('tr', 'cr-r-total-row');
+            ef.appendChild(el('td', null, 'Total extra cash'));
+            ef.appendChild(el('td', 'cr-r-num', d.extraTotal == null ? '' : money(d.extraTotal, d.cur)));
+            et.appendChild(ef);
+            ew.appendChild(et);
+            r.appendChild(ew);
+        }
+
         var wrap = el('div', 'cr-r-block');
         var t = el('table', 'cr-r-table');
         var head = el('tr');
@@ -231,6 +266,10 @@
 
         var s = el('div', 'cr-r-summary');
         s.appendChild(sumLine('Advance given', d.advance == null ? '' : money(d.advance, d.cur)));
+        if (extraRows.length || d.advance == null) {
+            s.appendChild(sumLine('+ Extra cash given later', d.extraTotal == null ? '' : money(d.extraTotal, d.cur)));
+            s.appendChild(sumLine('= Total handed over', d.handed == null || d.extraTotal == null ? '' : money(d.handed, d.cur)));
+        }
         s.appendChild(sumLine('\u2212 Total spent', d.spent == null ? '' : money(d.spent, d.cur)));
         var dueLabel = d.due != null && d.due < -0.004 ? '= More than was handed over' : '= Cash that should come back';
         s.appendChild(sumLine(dueLabel, d.due == null ? '' : money(Math.abs(d.due), d.cur), 'cr-r-key'));
@@ -267,6 +306,7 @@
     function render() {
         var d = data();
         document.getElementById('asSpentSum').textContent = d.spent == null ? '' : money(d.spent, d.cur);
+        document.getElementById('asExtraSum').textContent = d.extraTotal == null ? '' : money(d.extraTotal, d.cur);
         preview.innerHTML = '';
         preview.appendChild(buildSheet(d));
     }
@@ -276,7 +316,7 @@
         try {
             localStorage.setItem(STORE, JSON.stringify({
                 title: d.title, date: d.date, to: d.to, by: d.by, purpose: d.purpose, given: d.given,
-                cur: d.cur, adv: d.adv, back: d.back, notes: d.notes, lines: d.lines
+                cur: d.cur, adv: d.adv, back: d.back, notes: d.notes, lines: d.lines, extra: d.extra
             }));
         } catch (_) {}
     }
@@ -297,6 +337,8 @@
         f.notes.value = s.notes || '';
         list.innerHTML = '';
         (s.lines && s.lines.length ? s.lines : [{}, {}, {}]).forEach(function (l) { addLine(l.desc, l.amount); });
+        extraList.innerHTML = '';
+        (s.extra || []).forEach(function (l) { addLine(l.desc, l.amount, extraList); });
     }
 
     var started = false;
@@ -313,11 +355,23 @@
         render();
     });
 
+    document.getElementById('asAddExtra').addEventListener('click', function () {
+        addLine('', '', extraList).querySelector('.cr-desc').focus();
+        render();
+    });
+
     list.addEventListener('click', function (e) {
         var del = e.target.closest('.cr-del');
         if (!del) return;
         del.closest('.cr-line').remove();
         if (!list.children.length) addLine();
+        changed();
+    });
+
+    extraList.addEventListener('click', function (e) {
+        var del = e.target.closest('.cr-del');
+        if (!del) return;
+        del.closest('.cr-line').remove();
         changed();
     });
 
