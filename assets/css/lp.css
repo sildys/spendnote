@@ -492,6 +492,8 @@ main .btn-big, .m-cta .btn-big { padding: 1.15rem 2.1rem; font-size: 1.15rem; }
 .price-after li i { color: var(--g); margin-right: 0.45rem; }
 .price-after .note { margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
 .price-after .note a { color: var(--g-dark); font-weight: 700; }
+.price-after .pro-line { margin-top: 1rem; padding: 0.75rem 0.95rem; border-radius: 12px; background: var(--g-soft); font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
+.price-after .pro-line strong { color: var(--ink); }
 
 /* FAQ */
 .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 0.8rem; }

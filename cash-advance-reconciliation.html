@@ -6,21 +6,21 @@
     <script src="/assets/js/consent.js?v=20261201-twa"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <meta name="description" content="Cash handed out for a shoot, errands or to several employees? List what was spent, enter the cash that came back and see if it adds up. Both sides sign.">
     <link rel="canonical" href="https://spendnote.app/cash-advance-reconciliation">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://spendnote.app/cash-advance-reconciliation">
     <meta property="og:title" content="Cash Advance Reconciliation: Settlement Sheet You Can Print">
-    <meta property="og:description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <meta property="og:description" content="Cash handed out for a shoot, errands or to several employees? List what was spent, enter the cash that came back and see if it adds up. Both sides sign.">
     <meta property="og:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://spendnote.app/cash-advance-reconciliation">
     <meta property="twitter:title" content="Cash Advance Reconciliation: Settlement Sheet You Can Print">
-    <meta property="twitter:description" content="Cash handed out for a shoot, an event or errands? List what was spent, enter the cash that came back and see if it adds up. Print it and both sides sign.">
+    <meta property="twitter:description" content="Cash handed out for a shoot, errands or to several employees? List what was spent, enter the cash that came back and see if it adds up. Both sides sign.">
     <meta property="twitter:image" content="https://spendnote.app/assets/images/seo/spendnote-signed-cash-receipt-two-copies.webp">
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -144,6 +144,14 @@
             "@type": "Answer",
             "text": "Yes, on the Pro plan, which includes 3 users. They log each purchase as they go, and you see the balance of their cash box from wherever you are."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep track of cash given to several employees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give each person their own advance and settle all of them on the same day each week: what you gave, minus what was spent, minus what came back. Both sides sign when the cash goes out and when the leftover comes back, and no new advance goes out until the old one is settled. In SpendNote each person gets their own cash box, so you see on one screen how much each of them should still have."
+          }
         }
       ]
     }
@@ -202,9 +210,10 @@
             .cta-box { padding: 1.25rem 1rem; }
             .cta-box .btn { width: 100%; text-align: center; }
             .ex-table { font-size: 0.9rem; }
+            .seo-x .seo-content .ex-table th, .seo-x .seo-content .ex-table td { padding: 0.6rem 0.45rem; letter-spacing: 0; }
         }
     </style>
-    <link rel="stylesheet" href="/assets/css/lp.css?v=19">
+    <link rel="stylesheet" href="/assets/css/lp.css?v=20">
     <link rel="stylesheet" href="/assets/css/seo-lp.css?v=1">
     <link rel="stylesheet" href="/assets/css/free-receipt.css?v=2">
     <link rel="stylesheet" href="/assets/css/free-cash-report.css?v=1">
@@ -339,6 +348,37 @@
             <li><strong>Out-of-pocket spending goes unrecorded.</strong> When the advance runs out and someone pays the rest themselves, write it down, or they end up quietly paying for your shoot.</li>
         </ul>
 
+        <h2>Several Employees Holding Company Cash at Once</h2>
+
+        <p>The real headache starts when cash is out with several people at the same time: crew leads buying materials, a driver paying a cash-only supplier, an assistant running errands. Every week a good amount of your money sits in other people&rsquo;s pockets, and you are not there when it is spent.</p>
+
+        <p>The answer is the same settlement as above, run for each person on a fixed day. Here is one week at a small renovation company, with two crew leads, Dan and Rosa, and Kim in the office:</p>
+
+        <table class="ex-table">
+            <thead>
+                <tr><th>Who</th><th class="num">Given</th><th class="num">Spent</th><th class="num">Back</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Dan</td><td class="num">$600.00</td><td class="num">$512.40</td><td class="num">$87.60</td><td>Settled</td></tr>
+                <tr><td>Rosa</td><td class="num">$400.00</td><td class="num">$318.75</td><td class="num">$71.25</td><td>$10.00 short</td></tr>
+                <tr><td>Kim</td><td class="num">$250.00</td><td class="num">$263.10</td><td class="num">$0.00</td><td>You owe $13.10</td></tr>
+            </tbody>
+        </table>
+
+        <p>Dan is settled. Rosa&rsquo;s $10.00 is not accounted for: it is the missing taxi receipt from the shoot example all over again: find the receipt or write a note and sign it off before her next advance goes out. Kim paid $13.10 out of her own pocket, so you pay her back and her advance closes at zero.</p>
+
+        <p>What keeps this under control:</p>
+
+        <ul>
+            <li><strong>One advance per person, never a shared pot.</strong> If two people dip into the same cash, nobody can be held to a number.</li>
+            <li><strong>A ceiling per person.</strong> Hand out what the week needs, not &ldquo;enough to be safe&rdquo;. A smaller advance is settled faster and hurts less if something goes wrong.</li>
+            <li><strong>One settle day for everyone.</strong> Every Friday, every open advance is settled. No new advance until the old one is closed.</li>
+            <li><strong>Signatures both ways.</strong> When the cash goes out and when the leftover comes back. That is what ends the &ldquo;I gave it back to you&rdquo; argument.</li>
+            <li><strong>Differences dealt with the same week.</strong> A $10 gap explained on Friday is a note. The same gap found a month later is a suspicion.</li>
+        </ul>
+
+        <p>In SpendNote each person gets their own cash box, for example <em>&ldquo;Dan, materials&rdquo;</em>, and every box shows its balance on one screen, so you know at any moment how much cash each person should still have. Checking those balances while you are off site is covered in <a href="/manage-petty-cash-remotely">managing petty cash remotely</a>. With three people holding cash you need the Pro plan ($29/month): unlimited cash boxes, and 3 users included, for example you and two crew leads, each logging from their own phone. Each extra user is $5/month on monthly billing. Standard has 1 user and 2 cash boxes.</p>
+
         <h2>How It Works in SpendNote</h2>
 
         <p><strong>Step 1:</strong> Create a cash box for the advance, for example <em>&ldquo;Shoot float, Maria&rdquo;</em>. Log the advance going in. Both of you sign on screen, so the handoff itself is on record.</p>
@@ -422,6 +462,11 @@
                 <h3>Can the person holding the cash log purchases from their own phone?</h3>
                 <p>Yes, on the Pro plan, which includes 3 users. They log each purchase as they go, and you see the balance of their cash box from wherever you are.</p>
             </div>
+
+            <div class="faq-item">
+                <h3>How do I keep track of cash given to several employees?</h3>
+                <p>Give each person their own advance and settle all of them on the same day each week: what you gave, minus what was spent, minus what came back. Both sides sign when the cash goes out and when the leftover comes back, and no new advance goes out until the old one is settled. In SpendNote each person gets their own cash box, so you see on one screen how much each of them should still have.</p>
+            </div>
         </div>
 
         <p style="margin-top: 2rem;">Also see: <a href="/employee-cash-advance-receipt">Employee cash advance receipt</a>, <a href="/event-cash-handling">Event cash handling</a>, <a href="/construction-site-petty-cash">Construction site petty cash</a>, <a href="/manage-petty-cash-remotely">Who has the cash right now</a>, <a href="/cash-paid-out-log">Cash paid out log</a>.</p>
@@ -445,13 +490,14 @@
                 <h3>Then, if you love it</h3>
                 <div class="big">$19 <small>/ month</small></div>
                 <ul>
-                    <li><i class="fas fa-check"></i> Unlimited receipts, 2 cash boxes</li>
+                    <li><i class="fas fa-check"></i> 1 user, 2 cash boxes, unlimited receipts</li>
                     <li><i class="fas fa-check"></i> Sign on screen or on paper</li>
                     <li><i class="fas fa-check"></i> Your logo on every receipt</li>
                     <li><i class="fas fa-check"></i> Print, PDF &amp; CSV export</li>
                     <li><i class="fas fa-check"></i> Daily cash report with cash count</li>
                 </ul>
                 <div class="note">Or $15.83/mo billed yearly. Cancel anytime. <a href="/spendnote-pricing">All plans</a></div>
+                <div class="pro-line"><strong>Several people handling the cash?</strong> Pro is $29/month: 3 users with their own logins, unlimited cash boxes and role-based permissions.</div>
             </div>
         </div>
     </div>

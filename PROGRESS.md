@@ -98,6 +98,14 @@ If a chat thread freezes / context is lost: in the new thread say:
 - [ ] **AUDIT-L6** Sentry environment tagging és release címkézés finomítása.
 - [ ] **AUDIT-L7** Contact list pagination nagy adathalmazra.
 
+## Ár, belső linkek, főoldal (2026-12-12)
+
+- Az általános árblokk (48 SEO-oldal): a Standard sora „1 user, 2 cash boxes, unlimited receipts”, alatta Pro-sáv ($29/hó, 3 felhasználó, korlátlan kassza, jogosultságok). `.pro-line` a `lp.css`-ben, `lp.css?v=20`.
+- `/cash-advance-reconciliation`: új szakasz „Several Employees Holding Company Cash at Once” (Dan/Rosa/Kim heti példa, ellenőrzött számok), új GYIK + JSON-LD. Ez az oldal a gazdája a „több alkalmazottnál lévő céges pénz elszámoltatása” témának; külön oldalt erre nem nyitunk (kannibalizáció a manage-remotely-val).
+- Belső linkek: cash-advance-reconciliation +3, bank-deposit-log +5, field-cash-collection-log +2 (Related Resources kártyák, Also see sorok).
+- Főoldal H1: „Know who has the cash, what they spent & what's left”; a `<title>` változatlan.
+- Ingyenes kitöltők: az összeg betűvel mindenhonnan kikerült (az app nem tudja, nyelvváltáskor nem fordítható); az átadási lap az app nyugtájának mezőit követi.
+
 ## SEO-takarítás és tartalmi pontosítás (2026-12-11)
 
 **Háttér:** GSC május vs. december: a megjelenések az egész petty cash klaszterben esnek (pl. how-much 844 → 25, cash-float 358 → 24, where-to-keep 160 → 8), tehát nagyrészt site-szintű csökkenés. A nulla megjelenésű oldalak technikailag rendben (200, index, canonical, sitemap); indexelési állapotot a GSC „Oldalak” jelentése dönti el (a felhasználótól kérve).
